@@ -429,11 +429,15 @@ async function run(driver, caps, values, steps) {
         dev.hasCapability('thermostat_mode') &&
         dev.hasCapability('onoff.boost'),
     );
+    check(
+      'thermostat normal: mode STOP (hvacMode NORMAL) shows as off',
+      dev.caps.get('onoff') === false,
+    );
     await dev.listeners.onoff(true);
     check(
-      'thermostat normal: onoff → hvacMode again',
+      'thermostat normal: on → hvacMode NORMAL and its last mode back',
       JSON.stringify(ctl.puts.splice(0)) ===
-        '[{"name":"hvacMode","value":"NORMAL"}]',
+        '[{"name":"hvacMode","value":"NORMAL"},{"name":"authorization","value":"COOLING"}]',
     );
     if (dev.errors.length)
       check('thermostat: no errors', false, dev.errors.join('; '));
@@ -780,6 +784,50 @@ async function run(driver, caps, values, steps) {
     );
   }
   {
+    // The gateway echoes a written mode (~0.7 s) before the thermostat refuses it (seen live,
+    // 2026-10-14 21:2x): heat against a heat pump that forces cooling must still put cooling
+    // back, show it, and not remember heat.
+    const Klass = require(`${B}/drivers/thermostat/device.js`);
+    const values = {
+      temperature: 24,
+      setpoint: 16,
+      authorization: 'COOLING',
+      thermicLevel: null,
+      localMode: 'NORMAL',
+    };
+    const gateway = delta8000(values, 'COOLING');
+    let ctl = null;
+    ctl = fakeController(values, ZONE_META, '6b_Delta8000', (name, value) => {
+      if (name === 'comfortMode')
+        ctl.sub({ name: 'authorization', value, validity: 'upToDate' });
+      gateway(name, value);
+    });
+    const dev = new Klass(
+      { id: 'e', mac: 'M', deviceId: 5, endpointId: 5 },
+      {},
+      [...THERMO_CAPS],
+      {},
+    );
+    await dev.onInit();
+    await tick();
+    let error = null;
+    await dev.listeners.thermostat_mode('heat').catch((err) => {
+      error = err.message;
+    });
+    await tick();
+    check(
+      'zone thermostat, echoed mode: heat refused → cooling back, shown and remembered',
+      error === 'thermostat.mode_refused_heat' &&
+        values.authorization === 'COOLING' &&
+        dev.caps.get('onoff') === true &&
+        dev.caps.get('thermostat_mode') === 'cool' &&
+        dev.getStoreValue('systemMode') === 'COOLING',
+      `${error} ${values.authorization} ${dev.caps.get(
+        'thermostat_mode',
+      )} ${dev.getStoreValue('systemMode')}`,
+    );
+  }
+  {
     // The same zone used as a valve switch (switch_mode cool, e.g. an air inlet).
     const Klass = require(`${B}/drivers/thermostat/device.js`);
     const ctl = fakeController(
@@ -932,11 +980,17 @@ async function run(driver, caps, values, steps) {
     );
     const { thermostatModes } = require(`${B}/tydom/mappings.js`);
     check(
-      'modes: Tybox heating only → heat / off (no cool, no auto)',
+      'modes: Tybox heating only → heat (off is its on/off, no cool, no auto)',
       thermostatModes([
         m('hvacMode', 'rw', ['NORMAL', 'STOP', 'ANTI_FROST']),
         m('authorization', 'rw', ['STOP', 'HEATING']),
-      ]).join() === 'heat,off',
+      ]).join() === 'heat',
+    );
+    check(
+      'modes: no on/off of its own → off stays a mode',
+      thermostatModes([
+        m('authorization', 'rw', ['STOP', 'HEATING', 'COOLING', 'AUTO']),
+      ]).join() === 'heat,cool,auto,off',
     );
     check(
       "modes: nothing known → Homey's own list",

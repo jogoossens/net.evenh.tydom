@@ -163,6 +163,9 @@ class Thermostat extends Device {
   private describedSystem = false;
   // Modes offered in Homey (empty: Homey's own list).
   private offeredModes: string[] = [];
+  // Last comfortMode write: the gateway first echoes the written mode (~0.7 s), before the
+  // thermostat answers — not a mode to show or to remember.
+  private modeWrittenAt = 0;
   private sensorFaults: {
     defect: boolean;
     shortCut: boolean;
@@ -432,6 +435,7 @@ class Thermostat extends Device {
   ): Promise<boolean> {
     const { deviceId, endpointId } = this.getData();
     this.log(`Mode ${mode} (comfortMode, the whole system)`);
+    this.modeWrittenAt = Date.now();
     await this.api.putData(deviceId, endpointId, 'comfortMode', mode);
     await this.pause(CONFIRM_SETTLE_MS);
     this.refreshOtherThermostats();
@@ -449,7 +453,9 @@ class Thermostat extends Device {
       (await this.resumeAndConfirm(setpoint));
     if (accepted) {
       await this.setStoreValue('systemMode', mode);
-      await this.showSystemMode();
+      const shown = tydomAuthorizationToHomeyMode(mode);
+      if (shown && this.offeredModes.includes(shown))
+        await this.setCapabilityValue('thermostat_mode', shown);
     } else {
       this.log(`Mode ${mode} refused: the zone stays stopped`);
     }
@@ -552,9 +558,10 @@ class Thermostat extends Device {
   /** onoff from the gateway's state: hvacMode where it exists, else thermicLevel and authorization. */
   private async refreshOnOff() {
     if (!this.hasCapability('onoff')) return;
+    // Off is a mode STOP too (the mode list has no off when there is an on/off).
     const on =
       this.switchMode === 'no' && this.hasHvacMode
-        ? this.lastHvacMode !== 'STOP'
+        ? this.lastHvacMode !== 'STOP' && this.lastAuthorization !== 'STOP'
         : this.zoneIsOn();
     await this.setCapabilityValue('onoff', on);
   }
@@ -676,11 +683,21 @@ class Thermostat extends Device {
       await this.setZoneOn(value);
       return;
     }
-    await this.api
-      .updateThermostatState(deviceId, endpointId, value)
-      .then(async () => {
-        await this.setCapabilityValue('onoff', value);
-      });
+    await this.api.updateThermostatState(deviceId, endpointId, value);
+    // Its mode stopped too (e.g. on the thermostat): back to the one it last had.
+    if (value && this.lastAuthorization === 'STOP') {
+      const mode =
+        (this.getStoreValue('systemMode') as string | null) ??
+        homeyModeToTydomAuthorization(this.offeredModes[0] ?? 'heat') ??
+        'HEATING';
+      this.log(`On: authorization STOP → ${mode}`);
+      await this.api.updateThermostatMode(
+        deviceId,
+        endpointId,
+        mode as 'HEATING' | 'COOLING' | 'AUTO',
+      );
+    }
+    await this.setCapabilityValue('onoff', value);
   }
 
   private async setThermostatMode(value: string) {
@@ -695,15 +712,17 @@ class Thermostat extends Device {
       if (settable && this.usesComfortMode()) {
         const was = await this.readState();
         if (await this.writeSystemMode(tydomValue)) return;
-        // Refused: the system stopped. Put back the mode it had, if it ran, and say why.
-        const previous =
-          was.authorization === 'HEATING' || was.authorization === 'COOLING'
-            ? was.authorization
-            : (this.getStoreValue('systemMode') as string | null);
+        // Refused: the system stopped. If it ran, bring it back in the mode it accepts (the
+        // other one: authorization may lag or echo the refused one) and say why.
         const ran =
           was.authorization !== 'STOP' || !Thermostat.stopped(was.thermicLevel);
-        if (ran && previous && previous !== tydomValue)
-          await this.writeSystemMode(previous);
+        const others = this.offeredModes
+          .map((id) => homeyModeToTydomAuthorization(id))
+          .filter((m) => m && m !== tydomValue && m !== 'STOP');
+        for (const other of ran ? others : []) {
+          // eslint-disable-next-line no-await-in-loop -- one after the other
+          if (await this.writeSystemMode(other as string)) break;
+        }
         // eslint-disable-next-line no-underscore-dangle -- Homey's i18n
         throw new Error(this.homey.__(`thermostat.mode_refused_${value}`));
       } else if (tydomValue === 'STOP') {
@@ -870,10 +889,13 @@ class Thermostat extends Device {
           const mode = tydomAuthorizationToHomeyMode(
             <string>newRemoteState.value,
           );
-          // The mode to bring a stopped system back with.
+          const echo = Date.now() - this.modeWrittenAt < CONFIRM_SETTLE_MS;
+          // The mode to bring a stopped system (or thermostat) back with.
           if (
+            !echo &&
             (this.lastAuthorization === 'HEATING' ||
-              this.lastAuthorization === 'COOLING') &&
+              this.lastAuthorization === 'COOLING' ||
+              this.lastAuthorization === 'AUTO') &&
             this.getStoreValue('systemMode') !== this.lastAuthorization
           )
             await this.setStoreValue('systemMode', this.lastAuthorization);
@@ -886,6 +908,7 @@ class Thermostat extends Device {
             mode &&
             offered &&
             !stale &&
+            !echo &&
             this.hasCapability('thermostat_mode')
           )
             await this.setCapabilityValue('thermostat_mode', mode);
