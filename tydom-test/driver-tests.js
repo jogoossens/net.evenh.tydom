@@ -51,6 +51,9 @@ class FakeDevice {
     if (!this.caps.has(c)) throw new Error(`no cap ${c}`);
     this.caps.set(c, v);
   }
+  async setCapabilityOptions(c, o) {
+    this.options = { ...(this.options || {}), [c]: o };
+  }
   registerCapabilityListener(c, fn) {
     this.listeners[c] = fn;
   }
@@ -575,6 +578,11 @@ async function run(driver, caps, values, steps) {
     await dev.onInit();
     await tick();
     check(
+      'zone thermostat: on/off and mode titled as zone / all zones',
+      dev.options?.onoff?.title?.en === 'Zone on/off' &&
+        dev.options?.thermostat_mode?.title?.en === 'Mode (all zones)',
+    );
+    check(
       'zone thermostat: on, setpoint 21 remembered',
       dev.caps.get('onoff') === true &&
         dev.getStoreValue('resumeSetpoint') === 21,
@@ -738,6 +746,80 @@ async function run(driver, caps, values, steps) {
     );
     if (dev.errors.length)
       check('stand-alone Tybox 5000: no errors', false, dev.errors.join('; '));
+  }
+
+  {
+    // A zone without a writable setpoint (a programmer, as a TYDOM1 Calybox reports it):
+    // back on through its last thermicLevel instead of a setpoint.
+    const Klass = require(`${B}/drivers/thermostat/device.js`);
+    const ctl = fakeController(
+      { temperature: 20, authorization: 'HEATING', thermicLevel: 'ECO' },
+      [
+        {
+          name: 'authorization',
+          permission: 'r',
+          enum_values: ['STOP', 'HEATING'],
+        },
+        {
+          name: 'comfortMode',
+          permission: 'w',
+          enum_values: ['STOP', 'HEATING'],
+        },
+        {
+          name: 'thermicLevel',
+          permission: 'rw',
+          enum_values: ['ECO', 'COMFORT', 'STOP', 'ANTI_FROST', 'AUTO'],
+        },
+      ],
+    );
+    const dev = new Klass(
+      { id: 'p', mac: 'M', deviceId: 9, endpointId: 9 },
+      {},
+      [...THERMO_CAPS],
+      {},
+    );
+    await dev.onInit();
+    await tick();
+    await dev.listeners.onoff(false);
+    await ctl.sub({
+      name: 'thermicLevel',
+      value: 'STOP',
+      validity: 'upToDate',
+    });
+    await tick();
+    ctl.puts.splice(0);
+    await dev.listeners.onoff(true);
+    check(
+      'zone without setpoint: on → back to its last level (ECO)',
+      JSON.stringify(ctl.puts.splice(0)) ===
+        '[{"name":"thermicLevel","value":"ECO"}]',
+    );
+    if (dev.errors.length)
+      check('zone without setpoint: no errors', false, dev.errors.join('; '));
+  }
+  {
+    // The decision itself on recorded metadata shapes (see tydom-test/replay-traces.js).
+    const { thermostatControl } = require(`${B}/tydom/mappings.js`);
+    const m = (name, permission, enumValues) => ({
+      name,
+      permission,
+      ...(enumValues ? { enum_values: enumValues } : {}),
+    });
+    const tybox = thermostatControl([
+      m('hvacMode', 'rw', ['NORMAL', 'STOP', 'ANTI_FROST']),
+      m('authorization', 'rw', ['STOP', 'HEATING']),
+      m('thermicLevel', 'rw', ['ECO', 'COMFORT', 'STOP', 'ANTI_FROST']),
+      m('setpoint', 'rw'),
+    ]);
+    check(
+      'control: Tybox with hvacMode stays on hvacMode/authorization',
+      !tybox.zone,
+    );
+    const delta = thermostatControl(ZONE_META);
+    check(
+      'control: Delta 8000 zone → thermicLevel + comfortMode, resume by setpoint',
+      delta.zone && delta.comfortMode && delta.resumeBySetpoint,
+    );
   }
 
   console.log(results.join('\n'));

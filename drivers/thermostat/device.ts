@@ -3,6 +3,7 @@ import _ from 'lodash';
 import TydomController from '../../tydom/controller';
 import DeviceLink from '../../tydom/device-link';
 import { TydomDataElement } from '../../tydom/typings';
+import { ThermostatControl, thermostatControl } from '../../tydom/mappings';
 
 // Max derogation duration (minutes). 65535 ≈ 45 days — effectively "no auto-off"
 // for a manually-toggled boost.
@@ -32,6 +33,37 @@ const BOOST_SETPOINT_COOLING = 10;
 //   "5_Tybox_serie5000". Which zone is the Master (thermostat setting CF05) isn't visible.
 //   Without `comfortMode`, a thermostat with these registers can only stop and resume.
 const ZONE_RESUME_FALLBACK_SETPOINT = 20;
+// Titles on a zone, where on/off is the zone and the mode the whole system.
+const ZONE_ONOFF_TITLE = {
+  en: 'Zone on/off',
+  nl: 'Zone aan/uit',
+  da: 'Zone til/fra',
+  de: 'Zone ein/aus',
+  es: 'Zona encendida/apagada',
+  fr: 'Zone marche/arrêt',
+  it: 'Zona acceso/spento',
+  no: 'Sone på/av',
+  sv: 'Zon på/av',
+  pl: 'Strefa wł./wył.',
+  ru: 'Зона вкл./выкл.',
+  ko: '구역 켜기/끄기',
+  ar: 'تشغيل/إيقاف المنطقة',
+};
+const SYSTEM_MODE_TITLE = {
+  en: 'Mode (all zones)',
+  nl: 'Stand (alle zones)',
+  da: 'Tilstand (alle zoner)',
+  de: 'Modus (alle Zonen)',
+  es: 'Modo (todas las zonas)',
+  fr: 'Mode (toutes les zones)',
+  it: 'Modalità (tutte le zone)',
+  no: 'Modus (alle soner)',
+  sv: 'Läge (alla zoner)',
+  pl: 'Tryb (wszystkie strefy)',
+  ru: 'Режим (все зоны)',
+  ko: '모드 (모든 구역)',
+  ar: 'الوضع (كل المناطق)',
+};
 const RECONCILE_DELAY_MS = 10_000;
 const SYSTEM_MODE_DELAY_MS = 120_000;
 type SwitchMode = 'no' | 'cool' | 'heat';
@@ -47,6 +79,7 @@ class Thermostat extends Device {
   private lastHvacMode = 'NORMAL';
   private hasHvacMode = false;
   private lastThermicLevel: string | null = null;
+  private lastActiveThermicLevel: string | null = null;
   // Requested mode, shown until the gateway reports it (other zones take up to ~2 min).
   private pendingSystemMode: { mode: string; until: number } | null = null;
   private describedSystem = false;
@@ -163,33 +196,34 @@ class Thermostat extends Device {
     await this.setCapabilityValue('onoff', on);
   }
 
-  /** The mode can be written through `comfortMode` (see the note at the top). */
-  private usesComfortMode(): boolean {
-    const { deviceId, endpointId } = this.getData();
-    const comfortMode = this.api
-      .getEndpointMeta(deviceId, endpointId)
-      .find((m) => m.name === 'comfortMode');
-    return (
-      !!comfortMode &&
-      comfortMode.permission.includes('w') &&
-      (comfortMode.enum_values ?? []).includes('STOP')
-    );
+  /**
+   * On a zone, on/off and mode act on different things (the zone, the whole system): say
+   * so in their titles.
+   */
+  private async labelZoneControls() {
+    const control = this.control();
+    if (!control.zone || this.switchMode !== 'no') return;
+    if (this.hasCapability('onoff'))
+      await this.setCapabilityOptions('onoff', { title: ZONE_ONOFF_TITLE });
+    if (control.comfortMode && this.hasCapability('thermostat_mode')) {
+      await this.setCapabilityOptions('thermostat_mode', {
+        title: SYSTEM_MODE_TITLE,
+      });
+    }
   }
 
-  /** Zone thermostat of a multizone system: on/off is `thermicLevel`, see the note at the top. */
-  private usesThermicLevel(): boolean {
+  /** How this thermostat is driven, from the gateway's metadata (mappings.ts). */
+  private control(): ThermostatControl {
     const { deviceId, endpointId } = this.getData();
-    const meta = this.api.getEndpointMeta(deviceId, endpointId);
-    const writable = (name: string) =>
-      !!meta.find((m) => m.name === name)?.permission.includes('w');
-    const thermicLevel = meta.find((m) => m.name === 'thermicLevel');
-    return (
-      !!thermicLevel &&
-      writable('thermicLevel') &&
-      (thermicLevel.enum_values ?? []).includes('STOP') &&
-      !writable('hvacMode') &&
-      !writable('authorization')
-    );
+    return thermostatControl(this.api.getEndpointMeta(deviceId, endpointId));
+  }
+
+  private usesComfortMode(): boolean {
+    return this.control().comfortMode;
+  }
+
+  private usesThermicLevel(): boolean {
+    return this.control().zone;
   }
 
   /** Zone of the Delta 8000 multizone system: its mode is the whole system's (see the note at the top). */
@@ -213,7 +247,8 @@ class Thermostat extends Device {
    */
   private async setZoneOn(on: boolean, setpoint?: number) {
     const { deviceId, endpointId } = this.getData();
-    if (on) {
+    const control = this.control();
+    if (on && control.resumeBySetpoint) {
       const target =
         setpoint ??
         (this.getStoreValue('resumeSetpoint') as number | null) ??
@@ -221,6 +256,20 @@ class Thermostat extends Device {
         ZONE_RESUME_FALLBACK_SETPOINT;
       this.log(`Zone on: setpoint ${target}`);
       await this.api.updateThermostatTemperature(deviceId, endpointId, target);
+    } else if (on) {
+      // No writable setpoint (e.g. a programmer): back to the level it had, else comfort.
+      const levels = control.resumeLevels;
+      const level =
+        (this.lastActiveThermicLevel &&
+          levels.includes(this.lastActiveThermicLevel) &&
+          this.lastActiveThermicLevel) ||
+        (levels.includes('COMFORT') ? 'COMFORT' : levels[0]);
+      if (!level) {
+        this.log('Zone on: no setpoint or level to resume with');
+        return;
+      }
+      this.log(`Zone on: thermicLevel ${level}`);
+      await this.api.putData(deviceId, endpointId, 'thermicLevel', level);
     } else {
       this.log('Zone off: thermicLevel STOP');
       await this.api.putData(deviceId, endpointId, 'thermicLevel', 'STOP');
@@ -346,6 +395,7 @@ class Thermostat extends Device {
               : 'not in a multizone system'
           }`,
         );
+        await this.labelZoneControls();
       }
       const data = await this.api.getDeviceState(deviceId, endpointId);
       // eslint-disable-next-line no-await-in-loop -- apply in the gateway's order
@@ -557,6 +607,12 @@ class Thermostat extends Device {
       case 'thermicLevel':
         this.lastThermicLevel =
           newRemoteState.value === null ? null : <string>newRemoteState.value;
+        if (
+          this.lastThermicLevel &&
+          this.lastThermicLevel !== 'STOP' &&
+          this.lastThermicLevel !== 'ANTI_FROST'
+        )
+          this.lastActiveThermicLevel = this.lastThermicLevel;
         await this.refreshOnOff();
         break;
       case 'authorization':

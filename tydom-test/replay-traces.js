@@ -139,6 +139,8 @@ const MAPPED = {
   }),
 };
 const samples = new Map();
+// How the thermostat driver would drive each recorded thermostat (mappings.thermostatControl).
+const controls = [];
 
 const rows = new Map();
 const seen = new Set();
@@ -178,6 +180,23 @@ for (const file of fs.readdirSync(dir).filter((f) => f.startsWith('traces'))) {
       row.count += 1;
       row.gateways.add(snap.product);
       rows.set(key, row);
+      if (category === 9) {
+        const c = mappings.thermostatControl(metadata);
+        let path = 'hvacMode/authorization';
+        if (c.zone && c.comfortMode)
+          path = 'zone: thermicLevel on/off, comfortMode mode';
+        else if (c.zone) path = 'zone: thermicLevel on/off only';
+        const resume = c.resumeBySetpoint
+          ? 'setpoint'
+          : `thermicLevel ${c.resumeLevels.join('/') || '—'}`;
+        controls.push(
+          `${snap.product.padEnd(11)} ${(
+            ep.widget_behavior?.tutorial_id ||
+            ep.last_usage ||
+            ''
+          ).padEnd(28)} ${path}${c.zone ? `; resume: ${resume}` : ''}`,
+        );
+      }
       const recorded = values.get(`${ep.id_device}:${ep.id_endpoint}`);
       if (MAPPED[category] && recorded) {
         const list = samples.get(category) || [];
@@ -204,3 +223,5 @@ for (const [category, list] of samples) {
   );
   list.forEach((line) => console.log(`  ${line}`));
 }
+console.log('\nTHERMOSTAT — control path from recorded metadata:');
+controls.forEach((line) => console.log(`  ${line}`));

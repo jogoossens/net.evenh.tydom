@@ -45,3 +45,42 @@ export const pilotWireMode = (v: EndpointValues) =>
 
 export const thermicLevelFor = (mode: string) =>
   Object.keys(PILOT_WIRE_MODES).find((k) => PILOT_WIRE_MODES[k] === mode);
+
+// Thermostat control path, from the gateway's metadata for the endpoint (see the note in
+// drivers/thermostat/device.ts):
+// - zone: on/off is thermicLevel (STOP), because neither hvacMode nor authorization can be
+//   written — zones of a multizone system such as Delta 8000;
+// - comfortMode: the mode can be written through comfortMode (a zone passes it on to the
+//   other zones of its system);
+// - a stopped zone comes back by writing its setpoint, or — without a writable setpoint,
+//   e.g. a programmer — by writing one of resumeLevels to thermicLevel.
+export type MetaElement = {
+  name: string;
+  permission: string;
+  enum_values?: string[];
+};
+export type ThermostatControl = {
+  zone: boolean;
+  comfortMode: boolean;
+  resumeBySetpoint: boolean;
+  resumeLevels: string[];
+};
+export const thermostatControl = (meta: MetaElement[]): ThermostatControl => {
+  const find = (name: string) => meta.find((m) => m.name === name);
+  const writable = (name: string) => !!find(name)?.permission.includes('w');
+  const values = (name: string) => find(name)?.enum_values ?? [];
+  const zone =
+    writable('thermicLevel') &&
+    values('thermicLevel').includes('STOP') &&
+    !writable('hvacMode') &&
+    !writable('authorization');
+  return {
+    zone,
+    comfortMode:
+      zone && writable('comfortMode') && values('comfortMode').includes('STOP'),
+    resumeBySetpoint: writable('setpoint'),
+    resumeLevels: values('thermicLevel').filter(
+      (level) => level !== 'STOP' && level !== 'ANTI_FROST',
+    ),
+  };
+};
