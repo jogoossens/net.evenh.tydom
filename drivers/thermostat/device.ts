@@ -24,6 +24,11 @@ const BOOST_SETPOINT_COOLING = 10;
 //   general stop a Master thermostat gives (the thermostats then show OFF and report
 //   authorization STOP), heat/cool the system's direction. The gateway passes a system
 //   change on to the zones after ~90 s.
+//   Which thermostats form that system comes from /configs/file: the Tydom app sets
+//   zones up with widget_behavior.tutorial_id "6b_Delta8000". A stand-alone Tybox 5000
+//   ("5_Tybox_serie5000") has the same registers but isn't in the system: there mode off
+//   only stops that thermostat, and heat/cool can't be chosen (a receiver input decides).
+//   Which zone is the Master (thermostat setting CF05) isn't visible to the gateway.
 const ZONE_RESUME_FALLBACK_SETPOINT = 20;
 const RECONCILE_DELAY_MS = 10_000;
 const SYSTEM_MODE_DELAY_MS = 120_000;
@@ -42,6 +47,7 @@ class Thermostat extends Device {
   private lastThermicLevel: string | null = null;
   // Requested system mode, shown until the gateway reports it (it takes ~90 s).
   private pendingSystemMode: { mode: string; until: number } | null = null;
+  private describedSystem = false;
   private sensorFaults: {
     defect: boolean;
     shortCut: boolean;
@@ -171,6 +177,20 @@ class Thermostat extends Device {
     );
   }
 
+  /** Zone of the Delta 8000 multizone system: its mode is the whole system's (see the note at the top). */
+  private isSystemZone(): boolean {
+    const { deviceId, endpointId } = this.getData();
+    const zones = this.api.getSystemZones();
+    return (
+      this.usesThermicLevel() &&
+      zones.some(
+        (z) =>
+          z.id_device === Number(deviceId) &&
+          z.id_endpoint === Number(endpointId),
+      )
+    );
+  }
+
   /**
    * Turns a zone off (`thermicLevel` STOP) or back on by writing its setpoint — the last one
    * it had, since the gateway clears it on stop. Homey's state follows the gateway's report,
@@ -294,6 +314,24 @@ class Thermostat extends Device {
   private async seedInitialState() {
     const { deviceId, endpointId } = this.getData();
     try {
+      if (!this.describedSystem) {
+        this.describedSystem = true;
+        const product =
+          this.api.getEndpointConfig(deviceId, endpointId)?.widget_behavior
+            ?.tutorial_id ?? 'unknown';
+        const zones = this.api.getSystemZones().map((z) => z.name);
+        this.log(
+          `Product ${product}; ${
+            this.usesThermicLevel()
+              ? 'zone registers (thermicLevel)'
+              : 'hvacMode/authorization'
+          }; ${
+            this.isSystemZone()
+              ? `system zones: ${zones.join(', ')}`
+              : 'not in a multizone system'
+          }`,
+        );
+      }
       const data = await this.api.getDeviceState(deviceId, endpointId);
       // eslint-disable-next-line no-await-in-loop -- apply in the gateway's order
       for (const element of data) await this.onTydomStateChange(element);
@@ -333,6 +371,24 @@ class Thermostat extends Device {
     const { endpointId, deviceId } = this.getData();
     const tydomValue = homeyModeToTydomAuthorization(value);
     if (!tydomValue) return;
+    if (this.usesThermicLevel() && !this.isSystemZone()) {
+      // Stand-alone thermostat on a receiver: it can only stop or resume; heat/cool comes
+      // from the receiver's input.
+      if (tydomValue === 'STOP') {
+        await this.setZoneOn(false);
+      } else if (tydomValue === 'HEATING' || tydomValue === 'COOLING') {
+        this.log(
+          `Mode ${tydomValue}: decided by the receiver; only turning on`,
+        );
+        await this.setZoneOn(true);
+      } else {
+        this.homey.setTimeout(
+          () => this.seedInitialState(),
+          RECONCILE_DELAY_MS,
+        );
+      }
+      return;
+    }
     if (this.usesThermicLevel()) {
       // The mode is the whole system's: off is the general stop (as a Master thermostat
       // gives it), heat/cool its direction (a heat-pump input wins) — and turns this zone

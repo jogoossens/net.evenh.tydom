@@ -9,6 +9,7 @@ import {
   ControllerUpdatePayload,
   TydomAccessoryContext,
   TydomAccessoryUpdateContext,
+  TydomConfigEndpoint,
   TydomConfigResponse,
   TydomDataElement,
   TydomDeviceDataUpdateBody,
@@ -654,6 +655,36 @@ export default class TydomController extends EventEmitter {
       meta
         ?.find((d) => d.id === Number(deviceId))
         ?.endpoints.find((e) => e.id === Number(endpointId))?.metadata ?? []
+    );
+  }
+
+  /** The endpoint's entry in /configs/file (name, usage, product), or undefined before the first sync. */
+  public getEndpointConfig(
+    deviceId: number,
+    endpointId: number,
+  ): TydomConfigEndpoint | undefined {
+    // eslint-disable-next-line no-underscore-dangle
+    const { config } = this.state_ as unknown as {
+      config?: TydomConfigResponse;
+    };
+    return config?.endpoints.find(
+      (e) =>
+        e.id_device === Number(deviceId) &&
+        e.id_endpoint === Number(endpointId),
+    );
+  }
+
+  /**
+   * Zones of the Delta 8000 multizone system on this gateway (set up as such in the
+   * Tydom app): they share one heat/cool/stop mode, /home/hvac.
+   */
+  public getSystemZones(): TydomConfigEndpoint[] {
+    // eslint-disable-next-line no-underscore-dangle
+    const { config } = this.state_ as unknown as {
+      config?: TydomConfigResponse;
+    };
+    return (config?.endpoints ?? []).filter((e) =>
+      /delta ?8000/i.test(e.widget_behavior?.tutorial_id ?? ''),
     );
   }
 

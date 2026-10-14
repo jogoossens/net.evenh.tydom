@@ -79,7 +79,7 @@ const C = require(`${B}/tydom/controller`).default;
 
 // Fake gateway controller serving one endpoint's recorded values (and, optionally,
 // the gateway metadata of that endpoint).
-function fakeController(values, meta = []) {
+function fakeController(values, meta = [], product = '') {
   const ee = new (require('events'))();
   ee.ready = true;
   ee.puts = [];
@@ -98,6 +98,16 @@ function fakeController(values, meta = []) {
     ee.puts.push({ name: 'hvacMode', value: on ? 'NORMAL' : 'STOP' });
   };
   ee.getEndpointMeta = () => meta;
+  // One endpoint per fake controller: it is a system zone when set up as a Delta 8000 one.
+  const endpoint = (d, e) => ({
+    id_device: d,
+    id_endpoint: e,
+    name: 'zone',
+    widget_behavior: { tutorial_id: product },
+  });
+  ee.getEndpointConfig = (d, e) => endpoint(d, e);
+  ee.getSystemZones = () =>
+    /delta ?8000/i.test(product) ? [endpoint(5, 5), endpoint(7, 7)] : [];
   ee.setHomeHvacMode = async (mode) => {
     ee.puts.push({ name: 'home', value: mode });
   };
@@ -552,6 +562,7 @@ async function run(driver, caps, values, steps) {
         thermicLevel: null,
       },
       ZONE_META,
+      '6b_Delta8000',
     );
     const dev = new Klass(
       { id: 'z', mac: 'M', deviceId: 5, endpointId: 5 },
@@ -652,6 +663,7 @@ async function run(driver, caps, values, steps) {
         thermicLevel: null,
       },
       ZONE_META,
+      '5_Tybox_serie5000',
     );
     const dev = new Klass(
       { id: 'v', mac: 'M', deviceId: 6, endpointId: 6 },
@@ -674,6 +686,42 @@ async function run(driver, caps, values, steps) {
     );
     if (dev.errors.length)
       check('zone switch: no errors', false, dev.errors.join('; '));
+  }
+
+  {
+    // A stand-alone Tybox 5000 on a receiver: same registers, not in the system.
+    const Klass = require(`${B}/drivers/thermostat/device.js`);
+    const ctl = fakeController(
+      {
+        temperature: 22,
+        setpoint: 19,
+        authorization: 'HEATING',
+        thermicLevel: null,
+      },
+      ZONE_META,
+      '5_Tybox_serie5000',
+    );
+    const dev = new Klass(
+      { id: 'w', mac: 'M', deviceId: 8, endpointId: 8 },
+      {},
+      [...THERMO_CAPS],
+      {},
+    );
+    await dev.onInit();
+    await tick();
+    await dev.listeners.thermostat_mode('off');
+    check(
+      'stand-alone Tybox 5000: mode off → this thermostat only (no system stop)',
+      JSON.stringify(ctl.puts.splice(0)) ===
+        '[{"name":"thermicLevel","value":"STOP"}]',
+    );
+    await dev.listeners.thermostat_mode('cool');
+    check(
+      'stand-alone Tybox 5000: mode cool → only turned on (the receiver decides)',
+      JSON.stringify(ctl.puts.splice(0)) === '[{"name":"setpoint","value":19}]',
+    );
+    if (dev.errors.length)
+      check('stand-alone Tybox 5000: no errors', false, dev.errors.join('; '));
   }
 
   console.log(results.join('\n'));

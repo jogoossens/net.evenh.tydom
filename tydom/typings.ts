@@ -31,6 +31,9 @@ export type TydomConfigEndpoint = {
   name: string;
   first_usage: string;
   last_usage: string;
+  // Product the Tydom app set the endpoint up as, e.g. "6b_Delta8000" for a zone of a
+  // Delta 8000 multizone system or "5_Tybox_serie5000" for a stand-alone Tybox.
+  widget_behavior?: { tutorial_id?: string };
 };
 
 export type TydomConfigGroup = {
