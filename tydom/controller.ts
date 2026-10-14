@@ -16,6 +16,7 @@ import {
   TydomMetaElement,
   TydomMetaResponse,
   TydomPlatformConfig,
+  TydomEndpointData,
 } from './typings';
 import {
   asyncWait,
@@ -24,7 +25,6 @@ import {
   getTydomDeviceData,
   resolveEndpointCategory,
 } from './helpers';
-import { TydomEndpointData } from './typings';
 
 const DEFAULT_REFRESH_INTERVAL_SEC = 4 * 60 * 60; // 4 hours
 const CONNECT_TIMEOUT_MS = 20 * 1000;
@@ -406,12 +406,8 @@ export default class TydomController extends EventEmitter {
       this.config;
     this.log.debug(`Syncing state from hostname=${hostname}...`);
 
-    const config = await this.client.get<TydomConfigResponse>(
-      '/configs/file',
-    );
-    const groups = await this.client.get<TydomGroupsResponse>(
-      '/groups/file',
-    );
+    const config = await this.client.get<TydomConfigResponse>('/configs/file');
+    const groups = await this.client.get<TydomGroupsResponse>('/groups/file');
     const meta = await this.client.get<TydomMetaResponse>('/devices/meta');
 
     // Final outro handshake
@@ -430,6 +426,7 @@ export default class TydomController extends EventEmitter {
         this.log.debug('Failed interval refresh with err', err);
       }
     }, refreshInterval * 1000);
+    // eslint-disable-next-line no-underscore-dangle
     Object.assign(this.state_, { config, groups, meta });
     return { config, groups, meta };
   }
@@ -461,7 +458,9 @@ export default class TydomController extends EventEmitter {
         ({ metadata } = getEndpointDetailsFromMeta(endpoint, meta));
       } catch (err) {
         this.log.warn(
-          `Skipping endpoint deviceId=${deviceId} endpointId=${endpointId} ("${deviceName}"): ${err instanceof Error ? err.message : err}`,
+          `Skipping endpoint deviceId=${deviceId} endpointId=${endpointId} ("${deviceName}"): ${
+            err instanceof Error ? err.message : err
+          }`,
         );
         return;
       }
@@ -618,24 +617,20 @@ export default class TydomController extends EventEmitter {
     setpoint: number,
     minutes: number,
   ) {
-    await this.client.put(
-      `/devices/${deviceId}/endpoints/${endpointId}/data`,
-      [
-        { name: 'delaySetpoint', value: setpoint },
-        { name: 'delayThermicLevel', value: 'COMFORT' },
-        { name: 'timeDelay', value: minutes },
-      ],
-    );
+    await this.client.put(`/devices/${deviceId}/endpoints/${endpointId}/data`, [
+      { name: 'delaySetpoint', value: setpoint },
+      { name: 'delayThermicLevel', value: 'COMFORT' },
+      { name: 'timeDelay', value: minutes },
+    ]);
   }
 
   public async cancelThermostatDerogation(
     deviceId: string,
     endpointId: string,
   ) {
-    await this.client.put(
-      `/devices/${deviceId}/endpoints/${endpointId}/data`,
-      [{ name: 'timeDelay', value: 0 }],
-    );
+    await this.client.put(`/devices/${deviceId}/endpoints/${endpointId}/data`, [
+      { name: 'timeDelay', value: 0 },
+    ]);
   }
 
   public subscribeTo(id: string, fn: (update: TydomDataElement) => void) {

@@ -23,15 +23,23 @@ const BOOST_SETPOINT_COOLING = 10;
 const ZONE_RESUME_FALLBACK_SETPOINT = 20;
 const RECONCILE_DELAY_MS = 10_000;
 type SwitchMode = 'no' | 'cool' | 'heat';
-const THERMOSTAT_ONLY_CAPABILITIES = ['target_temperature', 'thermostat_mode', 'onoff.boost'];
+const THERMOSTAT_ONLY_CAPABILITIES = [
+  'target_temperature',
+  'thermostat_mode',
+  'onoff.boost',
+];
 
 class Thermostat extends Device {
   link!: DeviceLink;
-  private lastAuthorization: string = 'AUTO';
-  private lastHvacMode: string = 'NORMAL';
+  private lastAuthorization = 'AUTO';
+  private lastHvacMode = 'NORMAL';
   private hasHvacMode = false;
   private lastThermicLevel: string | null = null;
-  private sensorFaults: { defect: boolean; shortCut: boolean; openCirc: boolean } = {
+  private sensorFaults: {
+    defect: boolean;
+    shortCut: boolean;
+    openCirc: boolean;
+  } = {
     defect: false,
     shortCut: false,
     openCirc: false,
@@ -53,15 +61,14 @@ class Thermostat extends Device {
   async onInit() {
     this.switchMode = Thermostat.toSwitchMode(this.getSetting('switch_mode'));
     await this.applySwitchMode();
-    if (!this.hasCapability('alarm_battery')) {
+    if (!this.hasCapability('alarm_battery'))
       await this.addCapability('alarm_battery');
-    }
-    if (!this.hasCapability('alarm_generic.production')) {
+
+    if (!this.hasCapability('alarm_generic.production'))
       await this.addCapability('alarm_generic.production');
-    }
-    if (!this.hasCapability('alarm_generic.sensor')) {
+
+    if (!this.hasCapability('alarm_generic.sensor'))
       await this.addCapability('alarm_generic.sensor');
-    }
 
     this.registerListeners();
 
@@ -81,27 +88,36 @@ class Thermostat extends Device {
 
   // Switch mode hides setpoint/mode/boost; otherwise they're (re-)added.
   private async applySwitchMode() {
+    // Capability changes one at a time: Homey applies them in order.
+    /* eslint-disable no-await-in-loop */
     for (const capability of THERMOSTAT_ONLY_CAPABILITIES) {
-      if (this.switchMode === 'no' && !this.hasCapability(capability)) {
+      if (this.switchMode === 'no' && !this.hasCapability(capability))
         await this.addCapability(capability);
-      }
-      if (this.switchMode !== 'no' && this.hasCapability(capability)) {
+      if (this.switchMode !== 'no' && this.hasCapability(capability))
         await this.removeCapability(capability);
-      }
     }
+    /* eslint-enable no-await-in-loop */
   }
 
   // Listeners only for present capabilities, once each; re-run after the
   // switch-mode setting changes.
   private registerListeners() {
     const listen = (capability: string, fn: (value: any) => Promise<void>) => {
-      if (!this.hasCapability(capability) || this.registeredListeners.has(capability)) return;
+      if (
+        !this.hasCapability(capability) ||
+        this.registeredListeners.has(capability)
+      )
+        return;
       this.registerCapabilityListener(capability, fn);
       this.registeredListeners.add(capability);
     };
-    listen('target_temperature', (value: number) => this.setTargetTemperature(value));
+    listen('target_temperature', (value: number) =>
+      this.setTargetTemperature(value),
+    );
     listen('onoff', (value: boolean) =>
-      this.switchMode === 'no' ? this.setThermostatState(value) : this.setSwitch(value),
+      this.switchMode === 'no'
+        ? this.setThermostatState(value)
+        : this.setSwitch(value),
     );
     listen('thermostat_mode', (value: string) => this.setThermostatMode(value));
     listen('onoff.boost', (value: boolean) => this.setThermostatBoost(value));
@@ -116,8 +132,16 @@ class Thermostat extends Device {
     }
     if (on) {
       const cooling = this.switchMode === 'cool';
-      await this.api.updateThermostatMode(deviceId, endpointId, cooling ? 'COOLING' : 'HEATING');
-      await this.api.updateThermostatTemperature(deviceId, endpointId, cooling ? 10 : 30);
+      await this.api.updateThermostatMode(
+        deviceId,
+        endpointId,
+        cooling ? 'COOLING' : 'HEATING',
+      );
+      await this.api.updateThermostatTemperature(
+        deviceId,
+        endpointId,
+        cooling ? 10 : 30,
+      );
     } else {
       await this.api.updateThermostatMode(deviceId, endpointId, 'STOP');
     }
@@ -208,11 +232,13 @@ class Thermostat extends Device {
     // Absolute direction triggers (not mode-aware).
     try {
       if (difference > 0) {
-        await (this.homey.flow.getDeviceTriggerCard('temp_above_setpoint') as any)
-          .trigger(this, absoluteTokens, { difference });
+        await (
+          this.homey.flow.getDeviceTriggerCard('temp_above_setpoint') as any
+        ).trigger(this, absoluteTokens, { difference });
       } else if (difference < 0) {
-        await (this.homey.flow.getDeviceTriggerCard('temp_below_setpoint') as any)
-          .trigger(this, absoluteTokens, { difference: -difference });
+        await (
+          this.homey.flow.getDeviceTriggerCard('temp_below_setpoint') as any
+        ).trigger(this, absoluteTokens, { difference: -difference });
       }
     } catch (err) {
       this.error('Failed to fire absolute delta trigger:', err);
@@ -226,7 +252,8 @@ class Thermostat extends Device {
     // shortfall is positive when HVAC is under-performing:
     //   HEATING: room colder than setpoint (setpoint - measured)
     //   COOLING: room warmer than setpoint (measured - setpoint)
-    const shortfall = auth === 'HEATING' ? setpoint - measured : measured - setpoint;
+    const shortfall =
+      auth === 'HEATING' ? setpoint - measured : measured - setpoint;
     const modeTokens = {
       measured,
       setpoint,
@@ -235,13 +262,15 @@ class Thermostat extends Device {
     };
 
     try {
-      await (this.homey.flow.getDeviceTriggerCard('setpoint_unmet') as any)
-        .trigger(this, modeTokens, { shortfall });
+      await (
+        this.homey.flow.getDeviceTriggerCard('setpoint_unmet') as any
+      ).trigger(this, modeTokens, { shortfall });
 
       // "reached" fires when shortfall ≤ tolerance (i.e. target hit or passed).
       // Runlistener compares tolerance arg to -state.shortfall sign.
-      await (this.homey.flow.getDeviceTriggerCard('setpoint_reached') as any)
-        .trigger(this, { measured, setpoint, mode: auth }, { shortfall });
+      await (
+        this.homey.flow.getDeviceTriggerCard('setpoint_reached') as any
+      ).trigger(this, { measured, setpoint, mode: auth }, { shortfall });
     } catch (err) {
       this.error('Failed to fire mode-aware trigger:', err);
     }
@@ -259,6 +288,7 @@ class Thermostat extends Device {
     const { deviceId, endpointId } = this.getData();
     try {
       const data = await this.api.getDeviceState(deviceId, endpointId);
+      // eslint-disable-next-line no-await-in-loop -- apply in the gateway's order
       for (const element of data) await this.onTydomStateChange(element);
     } catch (err) {
       this.error('Failed to seed initial state:', err);
@@ -423,9 +453,9 @@ class Thermostat extends Device {
       case 'setpoint':
         if (newRemoteState.value !== null) {
           const sp = roundToOneDecimal(<number>newRemoteState.value);
-          if (this.hasCapability('target_temperature')) {
+          if (this.hasCapability('target_temperature'))
             await this.setCapabilityValue('target_temperature', sp);
-          }
+
           this.lastSetpoint = sp;
           // Remembered to turn a zone back on: the gateway clears the setpoint on stop. Not
           // while stopped, and not below the setpoint range (a system stop reports 7 °C).
@@ -458,9 +488,9 @@ class Thermostat extends Device {
           const mode = tydomAuthorizationToHomeyMode(
             <string>newRemoteState.value,
           );
-          if (mode && this.hasCapability('thermostat_mode')) {
+          if (mode && this.hasCapability('thermostat_mode'))
             await this.setCapabilityValue('thermostat_mode', mode);
-          }
+
           await this.refreshOnOff();
         }
         break;
@@ -470,7 +500,10 @@ class Thermostat extends Device {
       // so Homey reflects derogations triggered from anywhere (this app or
       // the Tydom mobile app).
       case 'tempoOn':
-        if (newRemoteState.value !== null && this.hasCapability('onoff.boost')) {
+        if (
+          newRemoteState.value !== null &&
+          this.hasCapability('onoff.boost')
+        ) {
           await this.setCapabilityValue(
             'onoff.boost',
             <boolean>newRemoteState.value,
@@ -478,10 +511,7 @@ class Thermostat extends Device {
         }
         break;
       case 'batteryCmdDefect':
-        await this.setCapabilityValue(
-          'alarm_battery',
-          !!newRemoteState.value,
-        );
+        await this.setCapabilityValue('alarm_battery', !!newRemoteState.value);
         break;
       case 'productionDefect':
         await this.setCapabilityValue(
@@ -541,11 +571,16 @@ function roundToOneDecimal(n: number) {
 
 function tydomAuthorizationToHomeyMode(value: string): string | null {
   switch (value) {
-    case 'HEATING': return 'heat';
-    case 'COOLING': return 'cool';
-    case 'AUTO': return 'auto';
-    case 'STOP': return 'off';
-    default: return null;
+    case 'HEATING':
+      return 'heat';
+    case 'COOLING':
+      return 'cool';
+    case 'AUTO':
+      return 'auto';
+    case 'STOP':
+      return 'off';
+    default:
+      return null;
   }
 }
 
@@ -553,11 +588,16 @@ function homeyModeToTydomAuthorization(
   value: string,
 ): 'HEATING' | 'COOLING' | 'AUTO' | 'STOP' | null {
   switch (value) {
-    case 'heat': return 'HEATING';
-    case 'cool': return 'COOLING';
-    case 'auto': return 'AUTO';
-    case 'off': return 'STOP';
-    default: return null;
+    case 'heat':
+      return 'HEATING';
+    case 'cool':
+      return 'COOLING';
+    case 'auto':
+      return 'AUTO';
+    case 'off':
+      return 'STOP';
+    default:
+      return null;
   }
 }
 

@@ -16,27 +16,60 @@ const t = () => new Date().toTimeString().slice(0, 8);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 (async () => {
-  const client = createClient({ hostname, username, password, followUpDebounce: 500, retryOnClose: false });
+  const client = createClient({
+    hostname,
+    username,
+    password,
+    followUpDebounce: 500,
+    retryOnClose: false,
+  });
   await client.connect();
   await client.get('/ping');
   const uri = `/devices/${device}/endpoints/${endpoint}/data`;
   const show = async (label) => {
     const d = await client.get(uri);
-    const pick = Object.fromEntries((d.data || []).filter((x) => /thermicLevel|localMode|authorization|setpoint|useMode/.test(x.name)).map((x) => [x.name, x.value]));
+    const pick = Object.fromEntries(
+      (d.data || [])
+        .filter((x) =>
+          /thermicLevel|localMode|authorization|setpoint|useMode/.test(x.name),
+        )
+        .map((x) => [x.name, x.value]),
+    );
     const home = await client.get('/home/hvac/data');
-    console.log(t(), label.padEnd(28), JSON.stringify(pick), 'home', JSON.stringify(home.mode));
+    console.log(
+      t(),
+      label.padEnd(28),
+      JSON.stringify(pick),
+      'home',
+      JSON.stringify(home.mode),
+    );
   };
   const put = (name, value) => client.put(uri, [{ name, value }]);
   await show('start');
   const homeBefore = (await client.get('/home/hvac/data')).mode;
-  await put('thermicLevel', 'STOP'); await sleep(5000); await show('zone thermicLevel STOP');
-  await sleep(WAIT); await show('after wait');
-  await put('thermicLevel', ''); await sleep(5000); await show('zone thermicLevel ""');
-  await sleep(WAIT); await show('after wait');
-  await client.put('/home/hvac/data', { mode: 'STOP' }); await sleep(5000); await show('home STOP');
-  await sleep(WAIT); await show('after wait');
-  await client.put('/home/hvac/data', { mode: homeBefore }); await sleep(5000); await show(`home ${homeBefore}`);
-  await sleep(WAIT); await show('after wait');
+  await put('thermicLevel', 'STOP');
+  await sleep(5000);
+  await show('zone thermicLevel STOP');
+  await sleep(WAIT);
+  await show('after wait');
+  await put('thermicLevel', '');
+  await sleep(5000);
+  await show('zone thermicLevel ""');
+  await sleep(WAIT);
+  await show('after wait');
+  await client.put('/home/hvac/data', { mode: 'STOP' });
+  await sleep(5000);
+  await show('home STOP');
+  await sleep(WAIT);
+  await show('after wait');
+  await client.put('/home/hvac/data', { mode: homeBefore });
+  await sleep(5000);
+  await show(`home ${homeBefore}`);
+  await sleep(WAIT);
+  await show('after wait');
   client.close();
   process.exit(0);
-})().catch((e) => { console.error(e); process.exit(1); });
+})().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

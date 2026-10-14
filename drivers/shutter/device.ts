@@ -1,7 +1,11 @@
 import { shutterPosition } from '../../tydom/mappings';
 import TydomDevice from '../../tydom/tydom-device';
 
-const COMMANDS: Record<string, string> = { up: 'UP', down: 'DOWN', idle: 'STOP' };
+const COMMANDS: Record<string, string> = {
+  up: 'UP',
+  down: 'DOWN',
+  idle: 'STOP',
+};
 
 class Shutter extends TydomDevice {
   protected async onTydomInit() {

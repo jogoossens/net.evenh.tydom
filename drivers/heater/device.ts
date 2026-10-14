@@ -9,8 +9,9 @@ class Heater extends TydomDevice {
       this.setMode(mode),
     );
     this.registerCapabilityListener('onoff', (on: boolean) => {
+      if (!on) return this.setMode('off');
       const current = pilotWireMode(this.values);
-      return this.setMode(on ? (current && current !== 'off' ? current : 'comfort') : 'off');
+      return this.setMode(current && current !== 'off' ? current : 'comfort');
     });
   }
 

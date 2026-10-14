@@ -8,7 +8,8 @@ export const normalizeHostname = (input: string): string | undefined => {
     .replace(/\/.*$/, ''); // "192.168.1.50/"
   if (!host) return undefined;
   // Bare IPv6 address (more than one colon) needs brackets in a URL.
-  if (!host.startsWith('[') && (host.match(/:/g) || []).length > 1) host = `[${host}]`;
+  if (!host.startsWith('[') && (host.match(/:/g) || []).length > 1)
+    host = `[${host}]`;
   try {
     return new URL(`https://${host}`).host ? host : undefined;
   } catch {

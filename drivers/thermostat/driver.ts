@@ -9,29 +9,33 @@ class ThermostatDriver extends Homey.Driver {
     // °C. Return true when it meets or exceeds the user-configured threshold.
     this.homey.flow
       .getDeviceTriggerCard('temp_above_setpoint')
-      .registerRunListener(async (args: { delta: number }, state: { difference: number }) => {
-        return state.difference >= args.delta;
-      });
+      .registerRunListener(
+        async (args: { delta: number }, state: { difference: number }) =>
+          state.difference >= args.delta,
+      );
     this.homey.flow
       .getDeviceTriggerCard('temp_below_setpoint')
-      .registerRunListener(async (args: { delta: number }, state: { difference: number }) => {
-        return state.difference >= args.delta;
-      });
+      .registerRunListener(
+        async (args: { delta: number }, state: { difference: number }) =>
+          state.difference >= args.delta,
+      );
 
     // Mode-aware: fires when the HVAC is under-performing by at least args.delta.
     this.homey.flow
       .getDeviceTriggerCard('setpoint_unmet')
-      .registerRunListener(async (args: { delta: number }, state: { shortfall: number }) => {
-        return state.shortfall >= args.delta;
-      });
+      .registerRunListener(
+        async (args: { delta: number }, state: { shortfall: number }) =>
+          state.shortfall >= args.delta,
+      );
 
     // Mode-aware: fires when the room has reached / passed the setpoint
     // within the tolerance (shortfall <= tolerance, including negative).
     this.homey.flow
       .getDeviceTriggerCard('setpoint_reached')
-      .registerRunListener(async (args: { tolerance: number }, state: { shortfall: number }) => {
-        return state.shortfall <= args.tolerance;
-      });
+      .registerRunListener(
+        async (args: { tolerance: number }, state: { shortfall: number }) =>
+          state.shortfall <= args.tolerance,
+      );
 
     this.homey.flow
       .getActionCard('boost_on')

@@ -9,11 +9,12 @@ process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
 
 // Tydom 1.0 speaks pre-RFC5746 TLS; modern Node rejects its renegotiation with
 // "unsafe legacy renegotiation disabled". Opt in to the legacy flag globally.
-const _origCreateSecureContext = tls.createSecureContext;
+const origCreateSecureContext = tls.createSecureContext;
 tls.createSecureContext = (options: tls.SecureContextOptions = {}) =>
-  _origCreateSecureContext({
+  origCreateSecureContext({
     ...options,
     secureOptions:
+      // eslint-disable-next-line no-bitwise -- OpenSSL option flags
       (options.secureOptions || 0) | constants.SSL_OP_LEGACY_SERVER_CONNECT,
   });
 
@@ -27,12 +28,16 @@ class TydomApp extends App {
     // Last line of defence: a stray rejected promise (e.g. inside
     // tydom-client) is logged instead of crashing the app — and, with a bad
     // saved setting, crashing again on every restart.
-    process.on('unhandledRejection', (reason) => this.error('Unhandled rejection:', reason));
+    process.on('unhandledRejection', (reason) =>
+      this.error('Unhandled rejection:', reason),
+    );
 
     const logger = new DefaultLogger(this.log, this.error, this.debug);
     // Gateways connect in the background; devices follow their gateway's
     // state, so nothing here waits for a connection.
-    this.gateways = new Gateways(this.homey, logger, () => this.attachDevices());
+    this.gateways = new Gateways(this.homey, logger, () =>
+      this.attachDevices(),
+    );
     this.gateways.init();
   }
 

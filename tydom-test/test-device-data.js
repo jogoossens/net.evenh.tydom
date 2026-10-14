@@ -5,7 +5,12 @@ const { createClient } = require('../node_modules/tydom-client');
 const { hostname, username, password } = loadCreds();
 
 (async () => {
-  const client = createClient({ hostname, username, password, followUpDebounce: 500 });
+  const client = createClient({
+    hostname,
+    username,
+    password,
+    followUpDebounce: 500,
+  });
   await client.connect();
   await new Promise((r) => setTimeout(r, 250));
   await client.get('/ping');
@@ -29,4 +34,7 @@ const { hostname, username, password } = loadCreds();
 
   client.close();
   process.exit(0);
-})().catch((e) => { console.error(e); process.exit(1); });
+})().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

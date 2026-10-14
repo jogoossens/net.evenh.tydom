@@ -31,7 +31,8 @@ export default class DeviceLink {
     api.on('ready', this.handleReady);
     api.on('unavailable', this.setUnavailable);
     if (api.ready) this.handleReady();
-    else this.setUnavailable(api.lastError || 'Connecting to your Tydom gateway…');
+    else
+      this.setUnavailable(api.lastError || 'Connecting to your Tydom gateway…');
   }
 
   detach() {

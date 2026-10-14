@@ -9,14 +9,32 @@ const { device, endpoint } = loadDevice();
 const SETPOINT = Number(process.env.SETPOINT || 21);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 (async () => {
-  const client = createClient({ hostname, username, password, followUpDebounce: 500, retryOnClose: false });
+  const client = createClient({
+    hostname,
+    username,
+    password,
+    followUpDebounce: 500,
+    retryOnClose: false,
+  });
   await client.connect();
   await client.get('/ping');
   const uri = `/devices/${device}/endpoints/${endpoint}/data`;
   const show = async (label) => {
     const d = await client.get(uri);
-    const pick = Object.fromEntries((d.data || []).filter((x) => /thermicLevel|localMode|authorization|^setpoint|coolSetpoint|heatSetpoint/.test(x.name)).map((x) => [x.name, x.value]));
-    console.log(new Date().toTimeString().slice(0, 8), label.padEnd(26), JSON.stringify(pick));
+    const pick = Object.fromEntries(
+      (d.data || [])
+        .filter((x) =>
+          /thermicLevel|localMode|authorization|^setpoint|coolSetpoint|heatSetpoint/.test(
+            x.name,
+          ),
+        )
+        .map((x) => [x.name, x.value]),
+    );
+    console.log(
+      new Date().toTimeString().slice(0, 8),
+      label.padEnd(26),
+      JSON.stringify(pick),
+    );
     return pick;
   };
   let s = await show('start');
@@ -33,4 +51,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   }
   client.close();
   process.exit(0);
-})().catch((e) => { console.error(e); process.exit(1); });
+})().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

@@ -122,7 +122,8 @@ export const getEndpointGroupIdFromGroups = (
   const group = (groups?.groups || []).find(({ devices }) =>
     devices.some(
       ({ id, endpoints }) =>
-        id === deviceId && endpoints.some(({ id }) => id === endpointId),
+        id === deviceId &&
+        endpoints.some(({ id: endpoint }) => endpoint === endpointId),
     ),
   );
   return group ? group.id : null;
@@ -208,16 +209,22 @@ export const resolveEndpointCategory = (
 ): Categories | null => {
   const { firstUsage, metadata } = options;
   const category = resolveCategory(options);
-  if (category === Categories.THERMOSTAT && !hasField(metadata, 'setpoint', 'heatSetpoint', 'coolSetpoint')) {
+  if (
+    category === Categories.THERMOSTAT &&
+    !hasField(metadata, 'setpoint', 'heatSetpoint', 'coolSetpoint')
+  ) {
     // Pilot-wire zones (e.g. RF 6600 FP) share first_usage "hvac" with real
     // thermostats but only carry a thermicLevel order, no setpoint.
-    return hasField(metadata, 'thermicLevel') ? Categories.PILOT_WIRE_HEATER : null;
+    return hasField(metadata, 'thermicLevel')
+      ? Categories.PILOT_WIRE_HEATER
+      : null;
   }
   // Awnings report position inverted; no driver (or recordings) for them yet.
   if (firstUsage === 'awning') return null;
   if (firstUsage === 'sensor' && category === null) {
     if (hasField(metadata, 'techSmokeDefect')) return Categories.SMOKE_SENSOR;
-    if (hasField(metadata, 'outTemperature')) return Categories.TEMPERATURE_SENSOR;
+    if (hasField(metadata, 'outTemperature'))
+      return Categories.TEMPERATURE_SENSOR;
   }
   return category;
 };
@@ -235,9 +242,9 @@ const resolveCategory = ({
   if (category) {
     // Support settings override
     if (Array.isArray(category)) {
-      const [_category, overrides] = category;
+      const [baseCategory, overrides] = category;
       Object.assign(settings, overrides);
-      return _category;
+      return baseCategory;
     }
     return category;
   }

@@ -13,9 +13,8 @@ class Light extends Device {
 
   async onInit() {
     // On/off-only receivers; lights paired before this have no flag and keep dim.
-    if (this.getStoreValue('dimmable') === false && this.hasCapability('dim')) {
+    if (this.getStoreValue('dimmable') === false && this.hasCapability('dim'))
       await this.removeCapability('dim');
-    }
 
     this.registerMultipleCapabilityListener(
       ['onoff', 'dim'].filter((c) => this.hasCapability(c)),
@@ -48,6 +47,7 @@ class Light extends Device {
     const { deviceId, endpointId } = this.getData();
     try {
       const data = await this.api.getDeviceState(deviceId, endpointId);
+      // eslint-disable-next-line no-await-in-loop -- apply in the gateway's order
       for (const element of data) await this.onTydomStateChange(element);
     } catch (err) {
       this.error('Failed to seed initial state:', err);
@@ -95,7 +95,7 @@ class Light extends Device {
     this.log('Light has been added');
   }
 
-  async onSettings({ oldSettings: {}, newSettings: {}, changedKeys: {}}): Promise<void> {
+  async onSettings(): Promise<void> {
     this.log('Light settings where changed');
   }
 

@@ -10,33 +10,43 @@ const DATA_URI = `/devices/${DEVICE}/endpoints/${ENDPOINT}/data`;
 
 async function readBoost(client) {
   const data = await client.get(DATA_URI);
-  const items = Array.isArray(data) ? data : (data.data || []);
+  const items = Array.isArray(data) ? data : data.data || [];
   const boost = items.find((i) => i.name === 'boostOn');
   const setpoint = items.find((i) => i.name === 'setpoint');
   const temp = items.find((i) => i.name === 'temperature');
   const hvac = items.find((i) => i.name === 'hvacMode');
   const auth = items.find((i) => i.name === 'authorization');
   console.log(
-    `  boostOn=${boost && boost.value} tempoOn=${(items.find((i)=>i.name==='tempoOn')||{}).value} timeDelay=${(items.find((i)=>i.name==='timeDelay')||{}).value} setpoint=${setpoint && setpoint.value} temp=${temp && temp.value} hvac=${hvac && hvac.value} auth=${auth && auth.value}`,
+    `  boostOn=${boost && boost.value} tempoOn=${
+      (items.find((i) => i.name === 'tempoOn') || {}).value
+    } timeDelay=${
+      (items.find((i) => i.name === 'timeDelay') || {}).value
+    } setpoint=${setpoint && setpoint.value} temp=${temp && temp.value} hvac=${
+      hvac && hvac.value
+    } auth=${auth && auth.value}`,
   );
   return boost ? boost.value : null;
 }
 
 (async () => {
   const client = createClient({
-    hostname: HOST, username: USER, password: PASS, followUpDebounce: 500,
+    hostname: HOST,
+    username: USER,
+    password: PASS,
+    followUpDebounce: 500,
   });
   client.on('message', (msg) => {
-    if (msg.uri === '/devices/data' && msg.method === 'PUT') {
+    if (msg.uri === '/devices/data' && msg.method === 'PUT')
       console.log('  [push]', JSON.stringify(msg.body).slice(0, 300));
-    }
   });
 
   await client.connect();
   await new Promise((r) => setTimeout(r, 300));
   await client.get('/ping');
 
-  console.log(`\n=== Initial state (device=${DEVICE} endpoint=${ENDPOINT}) ===`);
+  console.log(
+    `\n=== Initial state (device=${DEVICE} endpoint=${ENDPOINT}) ===`,
+  );
   await readBoost(client);
 
   console.log('\n=== PUT boostOn=true ===');
@@ -57,7 +67,9 @@ async function readBoost(client) {
 
   console.log('\n=== PUT boostOn=false (clean up) ===');
   try {
-    const resp = await client.put(DATA_URI, [{ name: 'boostOn', value: false }]);
+    const resp = await client.put(DATA_URI, [
+      { name: 'boostOn', value: false },
+    ]);
     console.log('PUT response:', JSON.stringify(resp).slice(0, 500));
   } catch (err) {
     console.log('PUT error:', err.message || err);
@@ -68,4 +80,7 @@ async function readBoost(client) {
 
   client.close();
   process.exit(0);
-})().catch((e) => { console.error('FATAL', e); process.exit(1); });
+})().catch((e) => {
+  console.error('FATAL', e);
+  process.exit(1);
+});

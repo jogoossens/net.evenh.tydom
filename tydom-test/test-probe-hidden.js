@@ -61,7 +61,11 @@ const { createClient } = require('../node_modules/tydom-client');
       const s = JSON.stringify(r);
       const isErr = s.includes('Error 404') || s.includes('"error":1');
       if (!isErr) {
-        console.log(`[OK ] ${p}  ${s.length}B  ${s.slice(0, 400)}${s.length > 400 ? '…' : ''}`);
+        console.log(
+          `[OK ] ${p}  ${s.length}B  ${s.slice(0, 400)}${
+            s.length > 400 ? '…' : ''
+          }`,
+        );
       }
     } catch (e) {
       // ignore
@@ -70,4 +74,7 @@ const { createClient } = require('../node_modules/tydom-client');
 
   c.close();
   process.exit(0);
-})().catch((e) => { console.error(e); process.exit(1); });
+})().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

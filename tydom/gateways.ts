@@ -77,8 +77,11 @@ export default class Gateways {
   }): TydomController {
     const mac = normalizeMac(entry.mac);
     const gateways = this.list();
-    const typed = entry.hostname ? normalizeHostname(entry.hostname) : undefined;
-    if (entry.hostname && !typed) throw new Error(invalidHostnameMessage(entry.hostname));
+    const typed = entry.hostname
+      ? normalizeHostname(entry.hostname)
+      : undefined;
+    if (entry.hostname && !typed)
+      throw new Error(invalidHostnameMessage(entry.hostname));
     const hostname = typed || this.addressFor(mac) || '';
     const existing = gateways.find((g) => g.mac === mac);
     if (existing) {
@@ -88,10 +91,12 @@ export default class Gateways {
       gateways.push({ name: '', mac, hostname, password: entry.password });
     }
     // Several gateways need names to tell their devices apart.
-    if (gateways.length > 1)
+    if (gateways.length > 1) {
       gateways.forEach((g, i) => {
+        // eslint-disable-next-line no-param-reassign -- fills in the list being built
         if (!g.name) g.name = `Tydom ${i + 1}`;
       });
+    }
     this.save(gateways);
     return TydomController.find(mac)!;
   }
@@ -104,8 +109,11 @@ export default class Gateways {
     const password = await tryReadLocalPassword(hostname, normalizeMac(mac));
     if (!password) return false;
     const controller = this.upsert({ mac, hostname, password });
-    if (!(await controller.waitUntilReady(READY_TIMEOUT_MS)))
-      throw new Error(controller.lastError || 'Could not connect to the gateway');
+    if (!(await controller.waitUntilReady(READY_TIMEOUT_MS))) {
+      throw new Error(
+        controller.lastError || 'Could not connect to the gateway',
+      );
+    }
     return true;
   }
 
@@ -134,6 +142,7 @@ export default class Gateways {
     const gateways = this.list();
     const missing = gateways.filter((g) => !g.hostname);
     missing.forEach((g) => {
+      // eslint-disable-next-line no-param-reassign -- fills in the list being applied
       g.hostname = this.addressFor(g.mac) || '';
     });
     if (missing.some((g) => g.hostname)) {

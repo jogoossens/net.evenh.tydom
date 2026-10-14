@@ -45,4 +45,29 @@ module.exports = {
       { checksVoidReturn: false },
     ],
   },
+  overrides: [
+    {
+      // Stand-alone Node scripts (CommonJS) that talk to a gateway step by step.
+      files: ['tydom-test/**/*.js'],
+      rules: {
+        '@typescript-eslint/no-var-requires': 'off',
+        'global-require': 'off',
+        'import/no-dynamic-require': 'off',
+        'no-await-in-loop': 'off',
+        'no-promise-executor-return': 'off',
+        'no-bitwise': 'off',
+      },
+    },
+    {
+      // Test harness that mimics Homey's Device internals (_data, _store, …).
+      files: ['tydom-test/driver-tests.js'],
+      rules: {
+        'no-underscore-dangle': 'off',
+        'max-classes-per-file': 'off',
+        'class-methods-use-this': 'off',
+        '@typescript-eslint/default-param-last': 'off',
+        'func-names': 'off',
+      },
+    },
+  ],
 };

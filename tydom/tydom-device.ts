@@ -29,6 +29,7 @@ export default abstract class TydomDevice extends Device {
   }
 
   // Register capability listeners here.
+  // eslint-disable-next-line class-methods-use-this -- hook for the drivers
   protected async onTydomInit(): Promise<void> {
     return Promise.resolve();
   }
@@ -51,7 +52,9 @@ export default abstract class TydomDevice extends Device {
   private async seed() {
     const { deviceId, endpointId } = this.getData();
     try {
-      await this.handleUpdates(await this.api.getDeviceState(deviceId, endpointId));
+      await this.handleUpdates(
+        await this.api.getDeviceState(deviceId, endpointId),
+      );
     } catch (err) {
       this.error('Failed to read initial state:', err);
     }

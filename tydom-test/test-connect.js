@@ -42,12 +42,19 @@ const { hostname, username, password } = loadCreds();
 
     console.log('[test] fetching /configs/file ...');
     const config = await client.get('/configs/file');
-    console.log('[test] config endpoints=%d groups=%d',
+    console.log(
+      '[test] config endpoints=%d groups=%d',
       Array.isArray(config.endpoints) ? config.endpoints.length : 0,
-      Array.isArray(config.groups) ? config.groups.length : 0);
+      Array.isArray(config.groups) ? config.groups.length : 0,
+    );
     for (const ep of config.endpoints || []) {
-      console.log('  - endpoint deviceId=%s endpointId=%s name="%s" firstUsage=%s',
-        ep.id_device, ep.id_endpoint, ep.name, ep.first_usage);
+      console.log(
+        '  - endpoint deviceId=%s endpointId=%s name="%s" firstUsage=%s',
+        ep.id_device,
+        ep.id_endpoint,
+        ep.name,
+        ep.first_usage,
+      );
     }
 
     console.log('[test] fetching /groups/file ...');
@@ -61,7 +68,9 @@ const { hostname, username, password } = loadCreds();
     console.log('[test] refreshing /refresh/all ...');
     await client.post('/refresh/all');
 
-    console.log('[test] ALL GOOD. Leaving socket open for 15s to observe push updates...');
+    console.log(
+      '[test] ALL GOOD. Leaving socket open for 15s to observe push updates...',
+    );
     await new Promise((r) => setTimeout(r, 15000));
     client.close();
     console.log('[test] closed cleanly.');
@@ -70,4 +79,7 @@ const { hostname, username, password } = loadCreds();
     console.error('[test] ERROR:', err && err.stack ? err.stack : err);
     process.exit(1);
   }
-})();
+})().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

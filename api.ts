@@ -1,6 +1,7 @@
 import type Gateways from './tydom/gateways';
 
-const gatewaysOf = (homey: any) => (homey.app as { gateways: Gateways }).gateways;
+const gatewaysOf = (homey: any) =>
+  (homey.app as { gateways: Gateways }).gateways;
 
 module.exports = {
   // Called from the settings page. The Delta Dore account password is used

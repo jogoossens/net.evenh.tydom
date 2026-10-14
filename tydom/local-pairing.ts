@@ -30,7 +30,9 @@ const extractPassword = (buf: Buffer): string | null => {
     body = chunks.join('');
   }
   try {
-    const { current } = JSON.parse(Buffer.from(body, 'latin1').toString('utf8'));
+    const { current } = JSON.parse(
+      Buffer.from(body, 'latin1').toString('utf8'),
+    );
     return typeof current === 'string' && current ? current : null;
   } catch {
     return null;

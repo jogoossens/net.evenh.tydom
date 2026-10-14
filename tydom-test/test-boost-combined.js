@@ -12,7 +12,18 @@ const pick = (arr, n) => (arr.find((i) => i.name === n) || {}).value;
 async function read(c) {
   const r = await c.get(URI);
   const items = Array.isArray(r) ? r : r.data;
-  console.log(`  setpoint=${pick(items,'setpoint')} temp=${pick(items,'temperature')} boost=${pick(items,'boostOn')} tempo=${pick(items,'tempoOn')} timeDelay=${pick(items,'timeDelay')} auth=${pick(items,'authorization')} hvac=${pick(items,'hvacMode')}`);
+  console.log(
+    `  setpoint=${pick(items, 'setpoint')} temp=${pick(
+      items,
+      'temperature',
+    )} boost=${pick(items, 'boostOn')} tempo=${pick(
+      items,
+      'tempoOn',
+    )} timeDelay=${pick(items, 'timeDelay')} auth=${pick(
+      items,
+      'authorization',
+    )} hvac=${pick(items, 'hvacMode')}`,
+  );
   return items;
 }
 
@@ -30,13 +41,21 @@ async function tryPut(c, label, body) {
 }
 
 (async () => {
-  const c = createClient({ hostname: HOST, username: USER, password: PASS, followUpDebounce: 500 });
+  const c = createClient({
+    hostname: HOST,
+    username: USER,
+    password: PASS,
+    followUpDebounce: 500,
+  });
   c.on('message', (m) => {
-    if (m.uri === '/devices/data' && m.method === 'PUT' && Array.isArray(m.body)) {
+    if (
+      m.uri === '/devices/data' &&
+      m.method === 'PUT' &&
+      Array.isArray(m.body)
+    ) {
       for (const d of m.body) {
-        if (d.id === DEVICE) {
+        if (d.id === DEVICE)
           console.log('  [PUSH]', JSON.stringify(d).slice(0, 400));
-        }
       }
     }
   });
@@ -64,16 +83,18 @@ async function tryPut(c, label, body) {
   ]);
 
   // Test 3: delay trio (proper derogation)
-  await tryPut(c, 'derogation trio: delaySetpoint=24, delayThermicLevel=COMFORT, timeDelay=5', [
-    { name: 'delaySetpoint', value: 24.0 },
-    { name: 'delayThermicLevel', value: 'COMFORT' },
-    { name: 'timeDelay', value: 5 },
-  ]);
+  await tryPut(
+    c,
+    'derogation trio: delaySetpoint=24, delayThermicLevel=COMFORT, timeDelay=5',
+    [
+      { name: 'delaySetpoint', value: 24.0 },
+      { name: 'delayThermicLevel', value: 'COMFORT' },
+      { name: 'timeDelay', value: 5 },
+    ],
+  );
 
   // Test 4: just timeDelay (as the user asked about)
-  await tryPut(c, 'just timeDelay=10', [
-    { name: 'timeDelay', value: 10 },
-  ]);
+  await tryPut(c, 'just timeDelay=10', [{ name: 'timeDelay', value: 10 }]);
 
   // Test 5: comfortMode (write-only field, maybe triggers something)
   await tryPut(c, 'comfortMode=HEATING', [
@@ -91,4 +112,7 @@ async function tryPut(c, label, body) {
 
   c.close();
   process.exit(0);
-})().catch((e) => { console.error('FATAL', e); process.exit(1); });
+})().catch((e) => {
+  console.error('FATAL', e);
+  process.exit(1);
+});

@@ -77,9 +77,8 @@ export async function fetchGateways(
     },
     form,
   );
-  if (!token.json.access_token) {
+  if (!token.json.access_token)
     throw new Error('Delta Dore login failed — check email and password');
-  }
 
   // v2 lists the account's site ids; v1 per site returns its gateway MAC +
   // password. Lets users skip entering the MAC entirely.
@@ -96,9 +95,9 @@ export async function fetchGateways(
     .map((site) => site.json.gateway)
     .filter((gw) => gw && gw.mac && gw.password);
 
-  if (!gateways.length) {
+  if (!gateways.length)
     throw new Error('No Tydom gateway found on this Delta Dore account');
-  }
+
   return gateways.map((gw) => ({
     mac: normalizeMac(gw.mac),
     password: gw.password,

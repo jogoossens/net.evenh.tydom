@@ -17,9 +17,9 @@ const { constants } = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
-const _orig = tls.createSecureContext;
+const origCreateSecureContext = tls.createSecureContext;
 tls.createSecureContext = (o = {}) =>
-  _orig({
+  origCreateSecureContext({
     ...o,
     secureOptions:
       (o.secureOptions || 0) | constants.SSL_OP_LEGACY_SERVER_CONNECT,
