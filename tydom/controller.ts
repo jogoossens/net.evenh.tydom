@@ -688,15 +688,6 @@ export default class TydomController extends EventEmitter {
     );
   }
 
-  /**
-   * Heat/cool direction of the whole system (multizone hydraulic installations such as
-   * Delta 8000): STOP, HEATING or COOLING. The gateway passes it on to every zone
-   * thermostat, which takes about 90 s; a heat/cool input wired from the heat pump wins.
-   */
-  public async setHomeHvacMode(mode: 'STOP' | 'HEATING' | 'COOLING') {
-    await this.client.put('/home/hvac/data', { mode });
-  }
-
   public async getDeviceState(
     deviceId: number,
     endpointId: number,

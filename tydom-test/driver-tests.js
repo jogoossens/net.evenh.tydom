@@ -108,9 +108,6 @@ function fakeController(values, meta = [], product = '') {
   ee.getEndpointConfig = (d, e) => endpoint(d, e);
   ee.getSystemZones = () =>
     /delta ?8000/i.test(product) ? [endpoint(5, 5), endpoint(7, 7)] : [];
-  ee.setHomeHvacMode = async (mode) => {
-    ee.puts.push({ name: 'home', value: mode });
-  };
   ee.subscribeTo = (id, fn) => {
     ee.sub = fn;
   };
@@ -551,6 +548,11 @@ async function run(driver, caps, values, steps) {
       permission: 'rw',
       enum_values: ['STOP', 'ANTI_FROST'],
     },
+    {
+      name: 'comfortMode',
+      permission: 'w',
+      enum_values: ['STOP', 'HEATING', 'COOLING'],
+    },
   ];
   {
     const Klass = require(`${B}/drivers/thermostat/device.js`);
@@ -616,8 +618,9 @@ async function run(driver, caps, values, steps) {
     dev.caps.set('thermostat_mode', 'off');
     await dev.listeners.thermostat_mode('off');
     check(
-      'zone thermostat: mode off → system STOP (as a Master gives it)',
-      JSON.stringify(ctl.puts.splice(0)) === '[{"name":"home","value":"STOP"}]',
+      'zone thermostat: mode off → comfortMode STOP (as a Master gives it)',
+      JSON.stringify(ctl.puts.splice(0)) ===
+        '[{"name":"comfortMode","value":"STOP"}]',
     );
     await ctl.sub({
       name: 'authorization',
@@ -631,9 +634,9 @@ async function run(driver, caps, values, steps) {
     );
     await dev.listeners.thermostat_mode('heat');
     check(
-      'zone thermostat: mode heat → system HEATING + zone on',
+      'zone thermostat: mode heat → comfortMode HEATING (zone already on)',
       JSON.stringify(ctl.puts.splice(0)) ===
-        '[{"name":"home","value":"HEATING"},{"name":"setpoint","value":21}]',
+        '[{"name":"comfortMode","value":"HEATING"}]',
     );
     await ctl.sub({
       name: 'authorization',
@@ -645,9 +648,22 @@ async function run(driver, caps, values, steps) {
       'zone thermostat: system stop (authorization STOP) → off',
       dev.caps.get('onoff') === false,
     );
+    await ctl.sub({
+      name: 'thermicLevel',
+      value: 'ANTI_FROST',
+      validity: 'upToDate',
+    });
+    await tick();
+    await dev.listeners.thermostat_mode('cool');
+    check(
+      'zone thermostat: mode cool on a stopped zone → comfortMode + zone back on',
+      JSON.stringify(ctl.puts.splice(0)) ===
+        '[{"name":"comfortMode","value":"COOLING"},{"name":"setpoint","value":21}]',
+    );
+    dev.timers.splice(-2);
     check(
       'zone thermostat: re-read scheduled after each command',
-      dev.timers.length === 5,
+      dev.timers.length === 4,
     );
     if (dev.errors.length)
       check('zone thermostat: no errors', false, dev.errors.join('; '));
@@ -698,7 +714,7 @@ async function run(driver, caps, values, steps) {
         authorization: 'HEATING',
         thermicLevel: null,
       },
-      ZONE_META,
+      ZONE_META.filter((m) => m.name !== 'comfortMode'),
       '5_Tybox_serie5000',
     );
     const dev = new Klass(

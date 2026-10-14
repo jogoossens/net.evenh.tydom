@@ -39,6 +39,6 @@
     "en": "Fixes all devices becoming unavailable when the Tydom still lists a device it no longer has details for (for example a leftover of a removed device). That device is now skipped and all other devices work normally."
   },
   "1.3.4": {
-    "en": "Thermostats of a multizone system (for example Delta Dore Delta 8000) can now really be switched off and on from Homey: on/off switches that zone (and its pump) off and back on at its last setpoint. The mode is the whole system's: off is the general stop of the Tydom (like in the Tydom app; all thermostats show OFF), heat or cool sets the system's direction. The app recognises which thermostats belong to the system. Before, these commands were accepted but ignored, while Homey showed them as done."
+    "en": "Thermostats of a multizone system (for example Delta Dore Delta 8000) can now really be switched off and on from Homey. On/off switches that zone (and its pump) off and back on at its last setpoint. The mode works like the Master thermostat: off switches every zone of the system off (they show OFF), heat or cool switches them back on; thermostats outside the system aren't touched. The app recognises which thermostats belong to the system. Before, these commands were accepted but ignored, while Homey showed them as done."
   }
 }
