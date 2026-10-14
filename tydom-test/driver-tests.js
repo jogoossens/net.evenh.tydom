@@ -601,11 +601,22 @@ async function run(driver, caps, values, steps) {
       'zone thermostat: thermicLevel cleared → on',
       dev.caps.get('onoff') === true,
     );
+    // Homey sets the capability itself when the user picks a mode.
+    dev.caps.set('thermostat_mode', 'off');
     await dev.listeners.thermostat_mode('off');
     check(
-      'zone thermostat: mode off → thermicLevel STOP',
-      JSON.stringify(ctl.puts.splice(0)) ===
-        '[{"name":"thermicLevel","value":"STOP"}]',
+      'zone thermostat: mode off → system STOP (as a Master gives it)',
+      JSON.stringify(ctl.puts.splice(0)) === '[{"name":"home","value":"STOP"}]',
+    );
+    await ctl.sub({
+      name: 'authorization',
+      value: 'COOLING',
+      validity: 'upToDate',
+    });
+    await tick();
+    check(
+      'zone thermostat: old mode reported within ~90 s keeps "off" shown',
+      dev.caps.get('thermostat_mode') === 'off',
     );
     await dev.listeners.thermostat_mode('heat');
     check(
@@ -625,7 +636,7 @@ async function run(driver, caps, values, steps) {
     );
     check(
       'zone thermostat: re-read scheduled after each command',
-      dev.timers.length === 4,
+      dev.timers.length === 5,
     );
     if (dev.errors.length)
       check('zone thermostat: no errors', false, dev.errors.join('; '));

@@ -20,8 +20,13 @@ const BOOST_SETPOINT_COOLING = 10;
 //   and on/off is `thermicLevel`: STOP turns the zone off (it then reports ANTI_FROST and
 //   clears its setpoint); writing a setpoint turns it back on. Writes to `hvacMode` or
 //   `authorization` are silently ignored there (seen on a Tydom Home, 2026-10-14).
+//   So onoff = this zone; thermostat_mode = the whole system (/home/hvac): off is the
+//   general stop a Master thermostat gives (the thermostats then show OFF and report
+//   authorization STOP), heat/cool the system's direction. The gateway passes a system
+//   change on to the zones after ~90 s.
 const ZONE_RESUME_FALLBACK_SETPOINT = 20;
 const RECONCILE_DELAY_MS = 10_000;
+const SYSTEM_MODE_DELAY_MS = 120_000;
 type SwitchMode = 'no' | 'cool' | 'heat';
 const THERMOSTAT_ONLY_CAPABILITIES = [
   'target_temperature',
@@ -35,6 +40,8 @@ class Thermostat extends Device {
   private lastHvacMode = 'NORMAL';
   private hasHvacMode = false;
   private lastThermicLevel: string | null = null;
+  // Requested system mode, shown until the gateway reports it (it takes ~90 s).
+  private pendingSystemMode: { mode: string; until: number } | null = null;
   private sensorFaults: {
     defect: boolean;
     shortCut: boolean;
@@ -327,16 +334,27 @@ class Thermostat extends Device {
     const tydomValue = homeyModeToTydomAuthorization(value);
     if (!tydomValue) return;
     if (this.usesThermicLevel()) {
-      // A zone can't choose heat/cool itself: off stops the zone, heat/cool sets the whole
-      // system's direction (a heat-pump input wins) and turns the zone back on.
-      if (tydomValue === 'STOP') {
-        await this.setZoneOn(false);
-      } else if (tydomValue === 'HEATING' || tydomValue === 'COOLING') {
+      // The mode is the whole system's: off is the general stop (as a Master thermostat
+      // gives it), heat/cool its direction (a heat-pump input wins) — and turns this zone
+      // back on, since a stop clears the setpoints.
+      if (
+        tydomValue === 'STOP' ||
+        tydomValue === 'HEATING' ||
+        tydomValue === 'COOLING'
+      ) {
         this.log(
-          `System mode ${tydomValue} (all zones; a heat/cool input from the heat pump overrides it)`,
+          `System mode ${tydomValue} (all zones, ~90 s; a heat/cool input from the heat pump overrides it)`,
         );
+        this.pendingSystemMode = {
+          mode: value,
+          until: Date.now() + SYSTEM_MODE_DELAY_MS,
+        };
         await this.api.setHomeHvacMode(tydomValue);
-        await this.setZoneOn(true);
+        if (tydomValue !== 'STOP') await this.setZoneOn(true);
+        this.homey.setTimeout(
+          () => this.seedInitialState(),
+          SYSTEM_MODE_DELAY_MS,
+        );
       } else {
         // AUTO isn't a system mode: put the capability back to what the gateway reports.
         this.log('Mode auto not supported on a zone thermostat');
@@ -488,7 +506,14 @@ class Thermostat extends Device {
           const mode = tydomAuthorizationToHomeyMode(
             <string>newRemoteState.value,
           );
-          if (mode && this.hasCapability('thermostat_mode'))
+          const pending = this.pendingSystemMode;
+          if (pending && (mode === pending.mode || Date.now() > pending.until))
+            this.pendingSystemMode = null;
+          if (
+            mode &&
+            this.hasCapability('thermostat_mode') &&
+            !this.pendingSystemMode
+          )
             await this.setCapabilityValue('thermostat_mode', mode);
 
           await this.refreshOnOff();
