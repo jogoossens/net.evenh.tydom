@@ -473,7 +473,7 @@ class Thermostat extends Device {
    * The whole system off or back on (flow cards): what a long press on MODE on the Master
    * does (OFF on every display, pumps stop). Back on in the mode the system accepts, the
    * last one first, written through a zone the user didn't switch off (judged by that zone
-   * running); zones switched off on their own stay off.
+   * running); zones switched off on their own stay off. Nothing is written when it runs.
    */
   public async setSystemOn(on: boolean) {
     if (!this.usesComfortMode())
@@ -493,6 +493,11 @@ class Thermostat extends Device {
           !d.getStoreValue('zoneOff') &&
           (d === this || d.isSystemZone()),
       ) ?? this;
+    // Already running (e.g. the heat pump switched heat/cool while on): its change-over
+    // input sets the mode; writing one could be refused mid-switch.
+    const now = await zone.readState();
+    if (now.authorization !== 'STOP' && !Thermostat.stopped(now.thermicLevel))
+      return;
     const last = this.getStoreValue('systemMode') as string | null;
     const modes =
       last === 'HEATING' ? ['HEATING', 'COOLING'] : ['COOLING', 'HEATING'];

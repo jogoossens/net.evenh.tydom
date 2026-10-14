@@ -867,6 +867,11 @@ async function run(driver, caps, values, steps) {
         values.setpoint === 20 &&
         dev.caps.get('onoff') === true,
     );
+    await dev.setSystemOn(true);
+    check(
+      'system on while it runs → nothing written (the change-over input sets the mode)',
+      ctl.puts.splice(0).length === 0,
+    );
     // Switched off by the user, then the system goes off and on: the zone stays off.
     await dev.listeners.onoff(false);
     await dev.setSystemOn(false);
