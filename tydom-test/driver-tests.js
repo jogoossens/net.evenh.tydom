@@ -625,6 +625,11 @@ async function run(driver, caps, values, steps) {
         dev.options?.thermostat_mode?.title?.en === 'Mode (all zones)',
     );
     check(
+      'zone thermostat: modes heat / cool / off only (no auto)',
+      (dev.options?.thermostat_mode?.values ?? []).map((v) => v.id).join() ===
+        'heat,cool,off',
+    );
+    check(
       'zone thermostat: on, setpoint 21 remembered',
       dev.caps.get('onoff') === true &&
         dev.getStoreValue('resumeSetpoint') === 21,

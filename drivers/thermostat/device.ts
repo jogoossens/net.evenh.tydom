@@ -71,6 +71,63 @@ const SYSTEM_MODE_TITLE = {
   ko: '모드 (모든 구역)',
   ar: 'الوضع (كل المناطق)',
 };
+// The modes a zone has (no auto: the system or the heat pump decides heat/cool).
+const ZONE_MODE_VALUES = [
+  {
+    id: 'heat',
+    title: {
+      en: 'Heat',
+      nl: 'Verwarmen',
+      da: 'Varme',
+      de: 'Heizen',
+      es: 'Calefacción',
+      fr: 'Chauffage',
+      it: 'Riscaldamento',
+      no: 'Varme',
+      sv: 'Värme',
+      pl: 'Grzanie',
+      ru: 'Обогрев',
+      ko: '난방',
+      ar: 'تدفئة',
+    },
+  },
+  {
+    id: 'cool',
+    title: {
+      en: 'Cool',
+      nl: 'Koelen',
+      da: 'Køling',
+      de: 'Kühlen',
+      es: 'Refrigeración',
+      fr: 'Rafraîchissement',
+      it: 'Raffrescamento',
+      no: 'Kjøling',
+      sv: 'Kyla',
+      pl: 'Chłodzenie',
+      ru: 'Охлаждение',
+      ko: '냉방',
+      ar: 'تبريد',
+    },
+  },
+  {
+    id: 'off',
+    title: {
+      en: 'Off',
+      nl: 'Uit',
+      da: 'Fra',
+      de: 'Aus',
+      es: 'Apagado',
+      fr: 'Arrêt',
+      it: 'Spento',
+      no: 'Av',
+      sv: 'Av',
+      pl: 'Wył.',
+      ru: 'Выкл.',
+      ko: '꺼짐',
+      ar: 'إيقاف',
+    },
+  },
+];
 const RECONCILE_DELAY_MS = 10_000;
 // A written zone reports a command within ~2 s (seen on a Tydom Home with Delta 8000). The
 // gateway echoes a written mode at once (~0.7 s); the thermostat's own answer — STOP when it
@@ -208,18 +265,22 @@ class Thermostat extends Device {
   }
 
   /**
-   * On a zone, on/off and mode act on different things (the zone, the whole system): say
-   * so in their titles.
+   * A zone offers only the modes it has (no auto). On a zone of a system, on/off and mode
+   * act on different things (the zone, the whole system): say so in their titles.
    */
   private async labelZoneControls() {
-    if (!this.isSystemZone() || this.switchMode !== 'no') return;
-    if (this.hasCapability('onoff'))
-      await this.setCapabilityOptions('onoff', { title: ZONE_ONOFF_TITLE });
-    if (this.usesComfortMode() && this.hasCapability('thermostat_mode')) {
+    if (!this.usesThermicLevel() || this.switchMode !== 'no') return;
+    const system = this.isSystemZone();
+    if (this.hasCapability('thermostat_mode')) {
       await this.setCapabilityOptions('thermostat_mode', {
-        title: SYSTEM_MODE_TITLE,
+        values: ZONE_MODE_VALUES,
+        ...(system && this.usesComfortMode()
+          ? { title: SYSTEM_MODE_TITLE }
+          : {}),
       });
     }
+    if (system && this.hasCapability('onoff'))
+      await this.setCapabilityOptions('onoff', { title: ZONE_ONOFF_TITLE });
   }
 
   /** How this thermostat is driven, from the gateway's metadata (mappings.ts). */
