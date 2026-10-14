@@ -625,9 +625,9 @@ async function run(driver, caps, values, steps) {
         dev.options?.thermostat_mode?.title?.en === 'Mode (all zones)',
     );
     check(
-      'zone thermostat: modes heat / cool / off only (no auto)',
+      'zone thermostat: modes heat / cool only (on/off is onoff; no auto)',
       (dev.options?.thermostat_mode?.values ?? []).map((v) => v.id).join() ===
-        'heat,cool,off',
+        'heat,cool',
     );
     check(
       'zone thermostat: on, setpoint 21 remembered',
@@ -929,6 +929,18 @@ async function run(driver, caps, values, steps) {
     check(
       'control: Tybox with hvacMode stays on hvacMode/authorization',
       !tybox.zone,
+    );
+    const { thermostatModes } = require(`${B}/tydom/mappings.js`);
+    check(
+      'modes: Tybox heating only → heat / off (no cool, no auto)',
+      thermostatModes([
+        m('hvacMode', 'rw', ['NORMAL', 'STOP', 'ANTI_FROST']),
+        m('authorization', 'rw', ['STOP', 'HEATING']),
+      ]).join() === 'heat,off',
+    );
+    check(
+      "modes: nothing known → Homey's own list",
+      thermostatModes([]).length === 0,
     );
     const delta = thermostatControl(ZONE_META);
     check(

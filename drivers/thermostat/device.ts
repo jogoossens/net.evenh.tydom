@@ -3,7 +3,11 @@ import _ from 'lodash';
 import TydomController from '../../tydom/controller';
 import DeviceLink from '../../tydom/device-link';
 import { TydomDataElement } from '../../tydom/typings';
-import { ThermostatControl, thermostatControl } from '../../tydom/mappings';
+import {
+  ThermostatControl,
+  thermostatControl,
+  thermostatModes,
+} from '../../tydom/mappings';
 
 // Max derogation duration (minutes). 65535 ≈ 45 days — effectively "no auto-off"
 // for a manually-toggled boost.
@@ -71,63 +75,69 @@ const SYSTEM_MODE_TITLE = {
   ko: '모드 (모든 구역)',
   ar: 'الوضع (كل المناطق)',
 };
-// The modes a zone has (no auto: the system or the heat pump decides heat/cool).
-const ZONE_MODE_VALUES = [
-  {
-    id: 'heat',
-    title: {
-      en: 'Heat',
-      nl: 'Verwarmen',
-      da: 'Varme',
-      de: 'Heizen',
-      es: 'Calefacción',
-      fr: 'Chauffage',
-      it: 'Riscaldamento',
-      no: 'Varme',
-      sv: 'Värme',
-      pl: 'Grzanie',
-      ru: 'Обогрев',
-      ko: '난방',
-      ar: 'تدفئة',
-    },
+// Titles of the thermostat modes offered (only those the endpoint has: thermostatModes).
+const MODE_TITLES: Record<string, Record<string, string>> = {
+  heat: {
+    en: 'Heat',
+    nl: 'Verwarmen',
+    da: 'Varme',
+    de: 'Heizen',
+    es: 'Calefacción',
+    fr: 'Chauffage',
+    it: 'Riscaldamento',
+    no: 'Varme',
+    sv: 'Värme',
+    pl: 'Grzanie',
+    ru: 'Обогрев',
+    ko: '난방',
+    ar: 'تدفئة',
   },
-  {
-    id: 'cool',
-    title: {
-      en: 'Cool',
-      nl: 'Koelen',
-      da: 'Køling',
-      de: 'Kühlen',
-      es: 'Refrigeración',
-      fr: 'Rafraîchissement',
-      it: 'Raffrescamento',
-      no: 'Kjøling',
-      sv: 'Kyla',
-      pl: 'Chłodzenie',
-      ru: 'Охлаждение',
-      ko: '냉방',
-      ar: 'تبريد',
-    },
+  cool: {
+    en: 'Cool',
+    nl: 'Koelen',
+    da: 'Køling',
+    de: 'Kühlen',
+    es: 'Refrigeración',
+    fr: 'Rafraîchissement',
+    it: 'Raffrescamento',
+    no: 'Kjøling',
+    sv: 'Kyla',
+    pl: 'Chłodzenie',
+    ru: 'Охлаждение',
+    ko: '냉방',
+    ar: 'تبريد',
   },
-  {
-    id: 'off',
-    title: {
-      en: 'Off',
-      nl: 'Uit',
-      da: 'Fra',
-      de: 'Aus',
-      es: 'Apagado',
-      fr: 'Arrêt',
-      it: 'Spento',
-      no: 'Av',
-      sv: 'Av',
-      pl: 'Wył.',
-      ru: 'Выкл.',
-      ko: '꺼짐',
-      ar: 'إيقاف',
-    },
+  auto: {
+    en: 'Auto',
+    nl: 'Automatisch',
+    da: 'Automatisk',
+    de: 'Automatisch',
+    es: 'Automático',
+    fr: 'Automatique',
+    it: 'Automatico',
+    no: 'Automatisk',
+    sv: 'Automatisk',
+    pl: 'Automatyczny',
+    ru: 'Авто',
+    ko: '자동',
+    ar: 'تلقائي',
   },
-];
+  off: {
+    en: 'Off',
+    nl: 'Uit',
+    da: 'Fra',
+    de: 'Aus',
+    es: 'Apagado',
+    fr: 'Arrêt',
+    it: 'Spento',
+    no: 'Av',
+    sv: 'Av',
+    pl: 'Wył.',
+    ru: 'Выкл.',
+    ko: '꺼짐',
+    ar: 'إيقاف',
+  },
+};
 const RECONCILE_DELAY_MS = 10_000;
 // A written zone reports a command within ~2 s (seen on a Tydom Home with Delta 8000). The
 // gateway echoes a written mode at once (~0.7 s); the thermostat's own answer — STOP when it
@@ -151,6 +161,8 @@ class Thermostat extends Device {
   private lastThermicLevel: string | null = null;
   private lastActiveThermicLevel: string | null = null;
   private describedSystem = false;
+  // Modes offered in Homey (empty: Homey's own list).
+  private offeredModes: string[] = [];
   private sensorFaults: {
     defect: boolean;
     shortCut: boolean;
@@ -265,15 +277,20 @@ class Thermostat extends Device {
   }
 
   /**
-   * A zone offers only the modes it has (no auto). On a zone of a system, on/off and mode
-   * act on different things (the zone, the whole system): say so in their titles.
+   * Only the modes the thermostat has, from the gateway's metadata (a zone: heat/cool, its
+   * on/off is onoff). On a zone of a system, on/off and mode act on different things (the
+   * zone, the whole system): say so in their titles.
    */
-  private async labelZoneControls() {
-    if (!this.usesThermicLevel() || this.switchMode !== 'no') return;
+  private async labelControls() {
+    if (this.switchMode !== 'no') return;
+    const { deviceId, endpointId } = this.getData();
+    this.offeredModes = thermostatModes(
+      this.api.getEndpointMeta(deviceId, endpointId),
+    );
     const system = this.isSystemZone();
-    if (this.hasCapability('thermostat_mode')) {
+    if (this.hasCapability('thermostat_mode') && this.offeredModes.length) {
       await this.setCapabilityOptions('thermostat_mode', {
-        values: ZONE_MODE_VALUES,
+        values: this.offeredModes.map((id) => ({ id, title: MODE_TITLES[id] })),
         ...(system && this.usesComfortMode()
           ? { title: SYSTEM_MODE_TITLE }
           : {}),
@@ -432,7 +449,7 @@ class Thermostat extends Device {
       (await this.resumeAndConfirm(setpoint));
     if (accepted) {
       await this.setStoreValue('systemMode', mode);
-      await this.showRunningSystemMode();
+      await this.showSystemMode();
     } else {
       this.log(`Mode ${mode} refused: the zone stays stopped`);
     }
@@ -488,17 +505,20 @@ class Thermostat extends Device {
     throw new Error(this.homey.__('thermostat.system_refused'));
   }
 
-  /** A zone that runs again while its (late) authorization still says off: the system's mode. */
-  private async showRunningSystemMode() {
+  /**
+   * A mode Homey shows that this thermostat doesn't offer (e.g. "off" on a zone, from a
+   * system stop or an older version): the system's last mode instead.
+   */
+  private async showSystemMode() {
     const mode = tydomAuthorizationToHomeyMode(
       (this.getStoreValue('systemMode') as string | null) ?? '',
     );
+    const shown = this.getCapabilityValue('thermostat_mode');
     if (
       mode &&
-      this.usesThermicLevel() &&
-      this.zoneIsOn() &&
-      this.hasCapability('thermostat_mode') &&
-      this.getCapabilityValue('thermostat_mode') === 'off'
+      this.offeredModes.includes(mode) &&
+      !this.offeredModes.includes(shown) &&
+      this.hasCapability('thermostat_mode')
     )
       await this.setCapabilityValue('thermostat_mode', mode);
   }
@@ -625,7 +645,8 @@ class Thermostat extends Device {
               : 'not in a multizone system'
           }`,
         );
-        await this.labelZoneControls();
+        await this.labelControls();
+        await this.showSystemMode();
       }
       const data = await this.api.getDeviceState(deviceId, endpointId);
       // eslint-disable-next-line no-await-in-loop -- apply in the gateway's order
@@ -841,7 +862,7 @@ class Thermostat extends Device {
         )
           this.lastActiveThermicLevel = this.lastThermicLevel;
         await this.refreshOnOff();
-        await this.showRunningSystemMode();
+        await this.showSystemMode();
         break;
       case 'authorization':
         if (newRemoteState.value !== null) {
@@ -859,7 +880,14 @@ class Thermostat extends Device {
           // A zone's authorization can lag the system by ~1–2 min: no "off" while it runs.
           const stale =
             mode === 'off' && this.usesThermicLevel() && this.zoneIsOn();
-          if (mode && !stale && this.hasCapability('thermostat_mode'))
+          const offered =
+            !this.offeredModes.length || this.offeredModes.includes(mode ?? '');
+          if (
+            mode &&
+            offered &&
+            !stale &&
+            this.hasCapability('thermostat_mode')
+          )
             await this.setCapabilityValue('thermostat_mode', mode);
 
           await this.refreshOnOff();

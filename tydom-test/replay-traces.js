@@ -194,7 +194,9 @@ for (const file of fs.readdirSync(dir).filter((f) => f.startsWith('traces'))) {
             ep.widget_behavior?.tutorial_id ||
             ep.last_usage ||
             ''
-          ).padEnd(28)} ${path}${c.zone ? `; resume: ${resume}` : ''}`,
+          ).padEnd(28)} ${path}${c.zone ? `; resume: ${resume}` : ''}; modes: ${
+            mappings.thermostatModes(metadata).join('/') || "Homey's"
+          }`,
         );
       }
       const recorded = values.get(`${ep.id_device}:${ep.id_endpoint}`);

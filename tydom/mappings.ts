@@ -88,3 +88,30 @@ export const thermostatControl = (meta: MetaElement[]): ThermostatControl => {
     localMode: writable('localMode') && values('localMode').includes('NORMAL'),
   };
 };
+
+// Homey thermostat modes, in Homey's order, from what the endpoint can be set to. A zone
+// (on/off is its own thermicLevel) offers heat/cool only: the system's modes (comfortMode)
+// where it has them, else what its authorization lists — those only turn it on. Other
+// thermostats: their writable authorization (off included). Empty: nothing known, keep
+// Homey's list.
+const HOMEY_MODES: Record<string, string> = {
+  HEATING: 'heat',
+  COOLING: 'cool',
+  AUTO: 'auto',
+  STOP: 'off',
+};
+export const thermostatModes = (meta: MetaElement[]): string[] => {
+  const control = thermostatControl(meta);
+  const find = (name: string) => meta.find((m) => m.name === name);
+  const values = (name: string) => find(name)?.enum_values ?? [];
+  let modes: string[] = [];
+  if (control.comfortMode) modes = values('comfortMode');
+  else if (control.zone) modes = values('authorization');
+  else if (find('authorization')?.permission.includes('w'))
+    modes = values('authorization');
+  if (control.zone)
+    modes = modes.filter((m) => m === 'HEATING' || m === 'COOLING');
+  return ['heat', 'cool', 'auto', 'off'].filter((id) =>
+    modes.some((m) => HOMEY_MODES[m] === id),
+  );
+};
