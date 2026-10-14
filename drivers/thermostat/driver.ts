@@ -53,6 +53,17 @@ class ThermostatDriver extends Homey.Driver {
         await args.device.applyBoost(true, args.minutes);
       });
 
+    this.homey.flow
+      .getActionCard('system_off')
+      .registerRunListener(async (args: { device: any }) => {
+        await args.device.setSystemOn(false);
+      });
+    this.homey.flow
+      .getActionCard('system_on')
+      .registerRunListener(async (args: { device: any }) => {
+        await args.device.setSystemOn(true);
+      });
+
     this.log('ThermostatDriver has been initialized');
     return Promise.resolve();
   }

@@ -424,7 +424,8 @@ class Thermostat extends Device {
   }
 
   /**
-   * Writes the system's mode on this zone. Judged by the zone itself, not by
+   * Writes the system's mode on this zone (and, unless `resumeZone` is false, turns this
+   * zone back on if it was stopped on its own). Judged by the zone itself, not by
    * `authorization` (a zone may report that late, even the written one): a refused mode
    * (e.g. against the heat pump's change-over input) stops the system, an accepted one runs
    * it — this zone too, resumed if it was stopped on its own. Whether it was accepted.
@@ -432,6 +433,7 @@ class Thermostat extends Device {
   private async writeSystemMode(
     mode: string,
     setpoint?: number,
+    resumeZone = true,
   ): Promise<boolean> {
     const { deviceId, endpointId } = this.getData();
     this.log(`Mode ${mode} (comfortMode, the whole system)`);
@@ -447,10 +449,15 @@ class Thermostat extends Device {
         state.authorization === 'STOP' || Thermostat.stopped(state.thermicLevel)
       );
     }
-    const state = await this.readState();
+    const state = resumeZone
+      ? await this.readState()
+      : await this.waitFor((s) => !Thermostat.stopped(s.thermicLevel));
+    // A zone switched off on its own can't show it: then its (possibly late) authorization.
     const accepted =
       !Thermostat.stopped(state.thermicLevel) ||
-      (await this.resumeAndConfirm(setpoint));
+      (resumeZone
+        ? await this.resumeAndConfirm(setpoint)
+        : state.authorization === mode);
     if (accepted) {
       await this.setStoreValue('systemMode', mode);
       const shown = tydomAuthorizationToHomeyMode(mode);
@@ -463,6 +470,42 @@ class Thermostat extends Device {
   }
 
   /**
+   * The whole system off or back on (flow cards): what a long press on MODE on the Master
+   * does (OFF on every display, pumps stop). Back on in the mode the system accepts, the
+   * last one first, written through a zone the user didn't switch off (judged by that zone
+   * running); zones switched off on their own stay off.
+   */
+  public async setSystemOn(on: boolean) {
+    if (!this.usesComfortMode())
+      // eslint-disable-next-line no-underscore-dangle -- Homey's i18n
+      throw new Error(this.homey.__('thermostat.no_system'));
+    if (!on) {
+      if (!(await this.writeSystemMode('STOP')))
+        // eslint-disable-next-line no-underscore-dangle -- Homey's i18n
+        throw new Error(this.homey.__('thermostat.mode_refused_off'));
+      return;
+    }
+    const zone =
+      [this, ...(this.driver?.getDevices() ?? [])].find(
+        (d): d is Thermostat =>
+          d instanceof Thermostat &&
+          d.usesComfortMode() &&
+          !d.getStoreValue('zoneOff') &&
+          (d === this || d.isSystemZone()),
+      ) ?? this;
+    const last = this.getStoreValue('systemMode') as string | null;
+    const modes =
+      last === 'HEATING' ? ['HEATING', 'COOLING'] : ['COOLING', 'HEATING'];
+    const resumeZone = zone.getStoreValue('zoneOff') !== true;
+    for (const mode of modes) {
+      // eslint-disable-next-line no-await-in-loop -- one after the other
+      if (await zone.writeSystemMode(mode, undefined, resumeZone)) return;
+    }
+    // eslint-disable-next-line no-underscore-dangle -- Homey's i18n
+    throw new Error(this.homey.__('thermostat.system_refused'));
+  }
+
+  /**
    * Turns a zone off (`thermicLevel` STOP) or back on: `localMode` back to NORMAL, then its
    * setpoint; if it still doesn't run, the system is stopped: the system's mode, the one it
    * last had first. Homey's state follows the gateway's report, re-read after
@@ -472,6 +515,8 @@ class Thermostat extends Device {
     const { deviceId, endpointId } = this.getData();
     const control = this.control();
     this.homey.setTimeout(() => this.seedInitialState(), RECONCILE_DELAY_MS);
+    // Switched off by the user: stays off when the whole system comes back on.
+    await this.setStoreValue('zoneOff', !on);
     if (!on) {
       this.log('Zone off: thermicLevel STOP');
       await this.api.putData(deviceId, endpointId, 'thermicLevel', 'STOP');

@@ -1087,6 +1087,116 @@
             ]
           }
         ]
+      },
+      {
+        "id": "system_off",
+        "title": {
+          "en": "Turn the whole system off",
+          "nl": "Hele systeem uitzetten",
+          "da": "Sluk hele systemet",
+          "de": "Ganzes System ausschalten",
+          "es": "Apagar todo el sistema",
+          "fr": "Arrêter tout le système",
+          "it": "Spegni l'intero sistema",
+          "no": "Slå av hele systemet",
+          "sv": "Stäng av hela systemet",
+          "pl": "Wyłącz cały system",
+          "ru": "Выключить всю систему",
+          "ko": "전체 시스템 끄기",
+          "ar": "إيقاف النظام بالكامل"
+        },
+        "titleFormatted": {
+          "en": "Turn the whole system off",
+          "nl": "Hele systeem uitzetten",
+          "da": "Sluk hele systemet",
+          "de": "Ganzes System ausschalten",
+          "es": "Apagar todo el sistema",
+          "fr": "Arrêter tout le système",
+          "it": "Spegni l'intero sistema",
+          "no": "Slå av hele systemet",
+          "sv": "Stäng av hela systemet",
+          "pl": "Wyłącz cały system",
+          "ru": "Выключить всю систему",
+          "ko": "전체 시스템 끄기",
+          "ar": "إيقاف النظام بالكامل"
+        },
+        "hint": {
+          "en": "For a zone of a multizone system (e.g. Delta Dore Delta 8000): switches every zone of the system off, like a long press on MODE on the Master thermostat — every display shows OFF and the pumps stop. Thermostats outside the system stay as they are.",
+          "nl": "Voor een zone van een multizonesysteem (bv. Delta Dore Delta 8000): zet elke zone van het systeem uit, zoals een lange druk op MODE op de Master-thermostaat — elk scherm toont OFF en de pompen stoppen. Thermostaten buiten het systeem blijven zoals ze zijn.",
+          "da": "Til en zone i et flerzonesystem (f.eks. Delta Dore Delta 8000): slukker alle systemets zoner, som et langt tryk på MODE på Master-termostaten — alle displays viser OFF, og pumperne stopper. Termostater uden for systemet forbliver uændrede.",
+          "de": "Für eine Zone eines Mehrzonensystems (z. B. Delta Dore Delta 8000): schaltet alle Zonen des Systems aus, wie ein langer Druck auf MODE am Master-Thermostat — jedes Display zeigt OFF und die Pumpen stoppen. Thermostate außerhalb des Systems bleiben unverändert.",
+          "es": "Para una zona de un sistema multizona (p. ej. Delta Dore Delta 8000): apaga todas las zonas del sistema, como una pulsación larga en MODE del termostato maestro; todas las pantallas muestran OFF y las bombas se paran. Los termostatos fuera del sistema no cambian.",
+          "fr": "Pour une zone d'un système multizone (p. ex. Delta Dore Delta 8000) : arrête toutes les zones du système, comme un appui long sur MODE du thermostat Maître — chaque écran affiche OFF et les pompes s'arrêtent. Les thermostats hors du système restent tels quels.",
+          "it": "Per una zona di un sistema multizona (ad es. Delta Dore Delta 8000): spegne tutte le zone del sistema, come una pressione lunga su MODE del termostato Master — ogni display mostra OFF e le pompe si fermano. I termostati fuori dal sistema restano come sono.",
+          "no": "For en sone i et flersonesystem (f.eks. Delta Dore Delta 8000): slår av alle sonene i systemet, som et langt trykk på MODE på Master-termostaten — alle skjermer viser OFF og pumpene stopper. Termostater utenfor systemet forblir uendret.",
+          "sv": "För en zon i ett flerzonssystem (t.ex. Delta Dore Delta 8000): stänger av alla zoner i systemet, som ett långt tryck på MODE på Master-termostaten — alla displayer visar OFF och pumparna stannar. Termostater utanför systemet förblir oförändrade.",
+          "pl": "Dla strefy systemu wielostrefowego (np. Delta Dore Delta 8000): wyłącza wszystkie strefy systemu, jak długie naciśnięcie MODE na termostacie głównym (Master) — każdy wyświetlacz pokazuje OFF, a pompy się zatrzymują. Termostaty spoza systemu pozostają bez zmian.",
+          "ru": "Для зоны многозонной системы (например, Delta Dore Delta 8000): выключает все зоны системы, как долгое нажатие MODE на главном термостате (Master) — на всех дисплеях OFF, насосы останавливаются. Термостаты вне системы не меняются.",
+          "ko": "다중 구역 시스템(예: Delta Dore Delta 8000)의 구역용: 마스터 온도조절기에서 MODE를 길게 누른 것처럼 시스템의 모든 구역을 끕니다. 모든 화면에 OFF가 표시되고 펌프가 멈춥니다. 시스템 밖의 온도조절기는 그대로입니다.",
+          "ar": "لمنطقة في نظام متعدد المناطق (مثل Delta Dore Delta 8000): يوقف جميع مناطق النظام، مثل الضغط المطوّل على MODE في منظم الحرارة الرئيسي — تعرض كل الشاشات OFF وتتوقف المضخات. تبقى منظمات الحرارة خارج النظام كما هي."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=thermostat"
+          }
+        ]
+      },
+      {
+        "id": "system_on",
+        "title": {
+          "en": "Turn the whole system back on",
+          "nl": "Hele systeem weer aanzetten",
+          "da": "Tænd hele systemet igen",
+          "de": "Ganzes System wieder einschalten",
+          "es": "Volver a encender todo el sistema",
+          "fr": "Remettre en marche tout le système",
+          "it": "Riaccendi l'intero sistema",
+          "no": "Slå på hele systemet igjen",
+          "sv": "Slå på hela systemet igen",
+          "pl": "Włącz ponownie cały system",
+          "ru": "Снова включить всю систему",
+          "ko": "전체 시스템 다시 켜기",
+          "ar": "إعادة تشغيل النظام بالكامل"
+        },
+        "titleFormatted": {
+          "en": "Turn the whole system back on",
+          "nl": "Hele systeem weer aanzetten",
+          "da": "Tænd hele systemet igen",
+          "de": "Ganzes System wieder einschalten",
+          "es": "Volver a encender todo el sistema",
+          "fr": "Remettre en marche tout le système",
+          "it": "Riaccendi l'intero sistema",
+          "no": "Slå på hele systemet igjen",
+          "sv": "Slå på hela systemet igen",
+          "pl": "Włącz ponownie cały system",
+          "ru": "Снова включить всю систему",
+          "ko": "전체 시스템 다시 켜기",
+          "ar": "إعادة تشغيل النظام بالكامل"
+        },
+        "hint": {
+          "en": "Back on in the mode the system accepts (with a heat-pump change-over input, the heat pump's), the last one first. Every zone resumes its own setpoint; zones you switched off yourself stay off.",
+          "nl": "Weer aan in de stand die het systeem aanvaardt (met een omschakelingang van de warmtepomp: die van de warmtepomp), eerst de laatste. Elke zone komt terug op haar eigen gewenste temperatuur; zones die je zelf uitzette, blijven uit.",
+          "da": "Tændes igen i den tilstand, systemet accepterer (med en omskifterindgang fra varmepumpen: varmepumpens), den seneste først. Hver zone genoptager sin egen ønskede temperatur; zoner, du selv har slukket, forbliver slukket.",
+          "de": "Wieder ein im Modus, den das System annimmt (mit Umschalteingang der Wärmepumpe: dem der Wärmepumpe), zuerst der letzte. Jede Zone kehrt zu ihrer eigenen Solltemperatur zurück; selbst ausgeschaltete Zonen bleiben aus.",
+          "es": "Vuelve a encenderse en el modo que acepta el sistema (con entrada de conmutación de la bomba de calor: el de la bomba), primero el último. Cada zona recupera su propia temperatura objetivo; las zonas que apagaste tú siguen apagadas.",
+          "fr": "Remis en marche dans le mode que le système accepte (avec une entrée change-over de la pompe à chaleur : celui de la pompe), le dernier en premier. Chaque zone reprend sa propre consigne ; les zones que vous avez arrêtées vous-même restent arrêtées.",
+          "it": "Riacceso nella modalità che il sistema accetta (con ingresso change-over della pompa di calore: quella della pompa), prima l'ultima. Ogni zona riprende la propria temperatura impostata; le zone spente da te restano spente.",
+          "no": "Slås på igjen i modusen systemet godtar (med omkoblingsinngang fra varmepumpen: varmepumpens), den siste først. Hver sone går tilbake til sin egen ønskede temperatur; soner du selv har slått av, forblir av.",
+          "sv": "Slås på igen i det läge systemet godtar (med omkopplingsingång från värmepumpen: värmepumpens), det senaste först. Varje zon återgår till sin egen önskade temperatur; zoner du själv stängt av förblir avstängda.",
+          "pl": "Ponowne włączenie w trybie akceptowanym przez system (z wejściem przełączającym pompy ciepła: w trybie pompy), najpierw ostatni. Każda strefa wraca do swojej temperatury zadanej; strefy wyłączone przez Ciebie pozostają wyłączone.",
+          "ru": "Снова включает в режиме, который принимает система (при входе переключения от теплового насоса — в режиме насоса), сначала последний. Каждая зона возвращается к своей заданной температуре; зоны, которые вы выключили сами, остаются выключенными.",
+          "ko": "시스템이 받아들이는 모드(히트펌프 전환 입력이 있으면 히트펌프의 모드)로 다시 켭니다. 마지막 모드를 먼저 시도합니다. 각 구역은 자신의 설정 온도로 돌아가며, 직접 끈 구역은 꺼진 상태로 유지됩니다.",
+          "ar": "يعاد التشغيل في الوضع الذي يقبله النظام (مع مدخل تبديل من المضخة الحرارية: وضع المضخة)، بدءًا بالأخير. تعود كل منطقة إلى درجة حرارتها المطلوبة؛ وتبقى المناطق التي أوقفتها بنفسك متوقفة."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=thermostat"
+          }
+        ]
       }
     ]
   },

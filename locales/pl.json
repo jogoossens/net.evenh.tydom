@@ -3,7 +3,8 @@
     "mode_refused_heat": "System nie może teraz grzać: w tej instalacji pompa ciepła wybiera między grzaniem a chłodzeniem (wejście przełączające). System zachowuje poprzedni tryb.",
     "mode_refused_cool": "System nie może teraz chłodzić: w tej instalacji pompa ciepła wybiera między grzaniem a chłodzeniem (wejście przełączające). System zachowuje poprzedni tryb.",
     "mode_refused_off": "System się nie wyłączył. Spróbuj ponownie za minutę.",
-    "system_refused": "System nie włączył się ponownie ani w grzaniu, ani w chłodzeniu. Sprawdź termostat główny (Master)."
+    "system_refused": "System nie włączył się ponownie ani w grzaniu, ani w chłodzeniu. Sprawdź termostat główny (Master).",
+    "no_system": "Ten termostat nie należy do systemu wielostrefowego: użyj jego własnego wł./wył."
   },
   "common": {
     "gateway": "Bramka",

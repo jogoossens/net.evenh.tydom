@@ -3,7 +3,8 @@
     "mode_refused_heat": "The system can't heat right now: on this installation the heat pump chooses heating or cooling (change-over input). The system keeps its previous mode.",
     "mode_refused_cool": "The system can't cool right now: on this installation the heat pump chooses heating or cooling (change-over input). The system keeps its previous mode.",
     "mode_refused_off": "The system didn't switch off. Try again in a minute.",
-    "system_refused": "The system didn't come back on in heating or cooling. Check the Master thermostat."
+    "system_refused": "The system didn't come back on in heating or cooling. Check the Master thermostat.",
+    "no_system": "This thermostat isn't part of a multizone system: use its own on/off."
   },
   "common": {
     "gateway": "Gateway",

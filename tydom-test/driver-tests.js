@@ -828,6 +828,61 @@ async function run(driver, caps, values, steps) {
     );
   }
   {
+    // Whole system off / back on (flow cards), as when the Estia goes off and on.
+    const Klass = require(`${B}/drivers/thermostat/device.js`);
+    const values = {
+      temperature: 24,
+      setpoint: 20,
+      authorization: 'COOLING',
+      thermicLevel: null,
+      localMode: 'NORMAL',
+    };
+    const ctl = fakeController(
+      values,
+      ZONE_META,
+      '6b_Delta8000',
+      delta8000(values, 'COOLING'),
+    );
+    const dev = new Klass(
+      { id: 's', mac: 'M', deviceId: 5, endpointId: 5 },
+      {},
+      [...THERMO_CAPS],
+      {},
+    );
+    await dev.onInit();
+    await tick();
+    await dev.setSystemOn(false);
+    check(
+      'system off → comfortMode STOP, zone off',
+      JSON.stringify(ctl.puts.splice(0)) ===
+        '[{"name":"comfortMode","value":"STOP"}]' &&
+        values.authorization === 'STOP' &&
+        dev.caps.get('onoff') === false,
+    );
+    await dev.setSystemOn(true);
+    check(
+      'system on → the accepted mode, zone back on its own setpoint',
+      JSON.stringify(ctl.puts.splice(0)) ===
+        '[{"name":"comfortMode","value":"COOLING"}]' &&
+        values.setpoint === 20 &&
+        dev.caps.get('onoff') === true,
+    );
+    // Switched off by the user, then the system goes off and on: the zone stays off.
+    await dev.listeners.onoff(false);
+    await dev.setSystemOn(false);
+    ctl.puts.splice(0);
+    await dev.setSystemOn(true);
+    check(
+      'system on → a zone the user switched off stays off',
+      JSON.stringify(ctl.puts.splice(0)) ===
+        '[{"name":"comfortMode","value":"COOLING"}]' &&
+        values.authorization === 'COOLING' &&
+        dev.caps.get('onoff') === false,
+    );
+    if (dev.errors.length)
+      check('system on/off: no errors', false, dev.errors.join('; '));
+  }
+  {
     // The same zone used as a valve switch (switch_mode cool, e.g. an air inlet).
     const Klass = require(`${B}/drivers/thermostat/device.js`);
     const ctl = fakeController(

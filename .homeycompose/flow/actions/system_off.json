@@ -1,0 +1,55 @@
+{
+  "id": "system_off",
+  "title": {
+    "en": "Turn the whole system off",
+    "nl": "Hele systeem uitzetten",
+    "da": "Sluk hele systemet",
+    "de": "Ganzes System ausschalten",
+    "es": "Apagar todo el sistema",
+    "fr": "Arrêter tout le système",
+    "it": "Spegni l'intero sistema",
+    "no": "Slå av hele systemet",
+    "sv": "Stäng av hela systemet",
+    "pl": "Wyłącz cały system",
+    "ru": "Выключить всю систему",
+    "ko": "전체 시스템 끄기",
+    "ar": "إيقاف النظام بالكامل"
+  },
+  "titleFormatted": {
+    "en": "Turn the whole system off",
+    "nl": "Hele systeem uitzetten",
+    "da": "Sluk hele systemet",
+    "de": "Ganzes System ausschalten",
+    "es": "Apagar todo el sistema",
+    "fr": "Arrêter tout le système",
+    "it": "Spegni l'intero sistema",
+    "no": "Slå av hele systemet",
+    "sv": "Stäng av hela systemet",
+    "pl": "Wyłącz cały system",
+    "ru": "Выключить всю систему",
+    "ko": "전체 시스템 끄기",
+    "ar": "إيقاف النظام بالكامل"
+  },
+  "hint": {
+    "en": "For a zone of a multizone system (e.g. Delta Dore Delta 8000): switches every zone of the system off, like a long press on MODE on the Master thermostat — every display shows OFF and the pumps stop. Thermostats outside the system stay as they are.",
+    "nl": "Voor een zone van een multizonesysteem (bv. Delta Dore Delta 8000): zet elke zone van het systeem uit, zoals een lange druk op MODE op de Master-thermostaat — elk scherm toont OFF en de pompen stoppen. Thermostaten buiten het systeem blijven zoals ze zijn.",
+    "da": "Til en zone i et flerzonesystem (f.eks. Delta Dore Delta 8000): slukker alle systemets zoner, som et langt tryk på MODE på Master-termostaten — alle displays viser OFF, og pumperne stopper. Termostater uden for systemet forbliver uændrede.",
+    "de": "Für eine Zone eines Mehrzonensystems (z. B. Delta Dore Delta 8000): schaltet alle Zonen des Systems aus, wie ein langer Druck auf MODE am Master-Thermostat — jedes Display zeigt OFF und die Pumpen stoppen. Thermostate außerhalb des Systems bleiben unverändert.",
+    "es": "Para una zona de un sistema multizona (p. ej. Delta Dore Delta 8000): apaga todas las zonas del sistema, como una pulsación larga en MODE del termostato maestro; todas las pantallas muestran OFF y las bombas se paran. Los termostatos fuera del sistema no cambian.",
+    "fr": "Pour une zone d'un système multizone (p. ex. Delta Dore Delta 8000) : arrête toutes les zones du système, comme un appui long sur MODE du thermostat Maître — chaque écran affiche OFF et les pompes s'arrêtent. Les thermostats hors du système restent tels quels.",
+    "it": "Per una zona di un sistema multizona (ad es. Delta Dore Delta 8000): spegne tutte le zone del sistema, come una pressione lunga su MODE del termostato Master — ogni display mostra OFF e le pompe si fermano. I termostati fuori dal sistema restano come sono.",
+    "no": "For en sone i et flersonesystem (f.eks. Delta Dore Delta 8000): slår av alle sonene i systemet, som et langt trykk på MODE på Master-termostaten — alle skjermer viser OFF og pumpene stopper. Termostater utenfor systemet forblir uendret.",
+    "sv": "För en zon i ett flerzonssystem (t.ex. Delta Dore Delta 8000): stänger av alla zoner i systemet, som ett långt tryck på MODE på Master-termostaten — alla displayer visar OFF och pumparna stannar. Termostater utanför systemet förblir oförändrade.",
+    "pl": "Dla strefy systemu wielostrefowego (np. Delta Dore Delta 8000): wyłącza wszystkie strefy systemu, jak długie naciśnięcie MODE na termostacie głównym (Master) — każdy wyświetlacz pokazuje OFF, a pompy się zatrzymują. Termostaty spoza systemu pozostają bez zmian.",
+    "ru": "Для зоны многозонной системы (например, Delta Dore Delta 8000): выключает все зоны системы, как долгое нажатие MODE на главном термостате (Master) — на всех дисплеях OFF, насосы останавливаются. Термостаты вне системы не меняются.",
+    "ko": "다중 구역 시스템(예: Delta Dore Delta 8000)의 구역용: 마스터 온도조절기에서 MODE를 길게 누른 것처럼 시스템의 모든 구역을 끕니다. 모든 화면에 OFF가 표시되고 펌프가 멈춥니다. 시스템 밖의 온도조절기는 그대로입니다.",
+    "ar": "لمنطقة في نظام متعدد المناطق (مثل Delta Dore Delta 8000): يوقف جميع مناطق النظام، مثل الضغط المطوّل على MODE في منظم الحرارة الرئيسي — تعرض كل الشاشات OFF وتتوقف المضخات. تبقى منظمات الحرارة خارج النظام كما هي."
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=thermostat"
+    }
+  ]
+}
