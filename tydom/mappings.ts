@@ -89,11 +89,12 @@ export const thermostatControl = (meta: MetaElement[]): ThermostatControl => {
   };
 };
 
-// Homey thermostat modes, in Homey's order, from what the endpoint can be set to. A zone
-// (on/off is its own thermicLevel) offers heat/cool only: the system's modes (comfortMode)
-// where it has them, else what its authorization lists — those only turn it on. Other
-// thermostats: their writable authorization (off included). Empty: nothing known, keep
-// Homey's list.
+// Homey thermostat modes, in Homey's order, from what the endpoint can be set to. Off is
+// never a mode where the thermostat has its own on/off (onoff): a zone (thermicLevel) or
+// a Tybox (hvacMode NORMAL/STOP). A zone offers heat/cool only: the system's modes
+// (comfortMode) where it has them, else what its authorization lists — those only turn it
+// on. Other thermostats: their writable authorization. Empty: nothing known, keep Homey's
+// list.
 const HOMEY_MODES: Record<string, string> = {
   HEATING: 'heat',
   COOLING: 'cool',
@@ -111,6 +112,11 @@ export const thermostatModes = (meta: MetaElement[]): string[] => {
     modes = values('authorization');
   if (control.zone)
     modes = modes.filter((m) => m === 'HEATING' || m === 'COOLING');
+  const ownOnOff =
+    control.zone ||
+    (!!find('hvacMode')?.permission.includes('w') &&
+      values('hvacMode').includes('STOP'));
+  if (ownOnOff) modes = modes.filter((m) => m !== 'STOP');
   return ['heat', 'cool', 'auto', 'off'].filter((id) =>
     modes.some((m) => HOMEY_MODES[m] === id),
   );
