@@ -13,6 +13,7 @@ import {
   TydomDataElement,
   TydomDeviceDataUpdateBody,
   TydomGroupsResponse,
+  TydomMetaElement,
   TydomMetaResponse,
   TydomPlatformConfig,
 } from './typings';
@@ -645,6 +646,29 @@ export default class TydomController extends EventEmitter {
   public removeSubscription(id: string) {
     this.log.debug(`Removing subscriber for ID=${id}`);
     this.subscribers.delete(id);
+  }
+
+  /** Metadata (permissions, enum values) the gateway reported for one endpoint; [] before the first sync. */
+  public getEndpointMeta(
+    deviceId: number,
+    endpointId: number,
+  ): TydomMetaElement[] {
+    // eslint-disable-next-line no-underscore-dangle
+    const { meta } = this.state_ as unknown as { meta?: TydomMetaResponse };
+    return (
+      meta
+        ?.find((d) => d.id === Number(deviceId))
+        ?.endpoints.find((e) => e.id === Number(endpointId))?.metadata ?? []
+    );
+  }
+
+  /**
+   * Heat/cool direction of the whole system (multizone hydraulic installations such as
+   * Delta 8000): STOP, HEATING or COOLING. The gateway passes it on to every zone
+   * thermostat, which takes about 90 s; a heat/cool input wired from the heat pump wins.
+   */
+  public async setHomeHvacMode(mode: 'STOP' | 'HEATING' | 'COOLING') {
+    await this.client.put('/home/hvac/data', { mode });
   }
 
   public async getDeviceState(

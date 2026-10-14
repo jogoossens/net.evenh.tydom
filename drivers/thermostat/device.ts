@@ -12,6 +12,16 @@ const BOOST_SETPOINT_COOLING = 10;
 
 // "Use as on/off switch": the thermostat only drives a valve. On = always ask
 // for cooling (lowest setpoint) or heating (highest setpoint); off = STOP.
+//
+// Two kinds of thermostat, told apart by the gateway's metadata:
+// - stand-alone Tybox: on/off is `hvacMode` (NORMAL/STOP), heat/cool is `authorization`;
+// - zone thermostat of a multizone system (e.g. Delta 8000): `authorization` is read-only
+//   (the system or a heat-pump input decides heat/cool, /home/hvac), there is no `hvacMode`,
+//   and on/off is `thermicLevel`: STOP turns the zone off (it then reports ANTI_FROST and
+//   clears its setpoint); writing a setpoint turns it back on. Writes to `hvacMode` or
+//   `authorization` are silently ignored there (seen on a Tydom Home, 2026-10-14).
+const ZONE_RESUME_FALLBACK_SETPOINT = 20;
+const RECONCILE_DELAY_MS = 10_000;
 type SwitchMode = 'no' | 'cool' | 'heat';
 const THERMOSTAT_ONLY_CAPABILITIES = ['target_temperature', 'thermostat_mode', 'onoff.boost'];
 
@@ -19,6 +29,8 @@ class Thermostat extends Device {
   link!: DeviceLink;
   private lastAuthorization: string = 'AUTO';
   private lastHvacMode: string = 'NORMAL';
+  private hasHvacMode = false;
+  private lastThermicLevel: string | null = null;
   private sensorFaults: { defect: boolean; shortCut: boolean; openCirc: boolean } = {
     defect: false,
     shortCut: false,
@@ -97,6 +109,11 @@ class Thermostat extends Device {
 
   private async setSwitch(on: boolean) {
     const { endpointId, deviceId } = this.getData();
+    if (this.usesThermicLevel()) {
+      // Heat/cool is the system's: only the setpoint and the zone's on/off are ours.
+      await this.setZoneOn(on, this.switchMode === 'cool' ? 10 : 30);
+      return;
+    }
     if (on) {
       const cooling = this.switchMode === 'cool';
       await this.api.updateThermostatMode(deviceId, endpointId, cooling ? 'COOLING' : 'HEATING');
@@ -104,6 +121,76 @@ class Thermostat extends Device {
     } else {
       await this.api.updateThermostatMode(deviceId, endpointId, 'STOP');
     }
+    await this.setCapabilityValue('onoff', on);
+  }
+
+  /** Zone thermostat of a multizone system: on/off is `thermicLevel`, see the note at the top. */
+  private usesThermicLevel(): boolean {
+    const { deviceId, endpointId } = this.getData();
+    const meta = this.api.getEndpointMeta(deviceId, endpointId);
+    const writable = (name: string) =>
+      !!meta.find((m) => m.name === name)?.permission.includes('w');
+    const thermicLevel = meta.find((m) => m.name === 'thermicLevel');
+    return (
+      !!thermicLevel &&
+      writable('thermicLevel') &&
+      (thermicLevel.enum_values ?? []).includes('STOP') &&
+      !writable('hvacMode') &&
+      !writable('authorization')
+    );
+  }
+
+  /**
+   * Turns a zone off (`thermicLevel` STOP) or back on by writing its setpoint — the last one
+   * it had, since the gateway clears it on stop. Homey's state follows the gateway's report,
+   * re-read after RECONCILE_DELAY_MS so a command the thermostat ignored doesn't stick.
+   */
+  private async setZoneOn(on: boolean, setpoint?: number) {
+    const { deviceId, endpointId } = this.getData();
+    if (on) {
+      const target =
+        setpoint ??
+        (this.getStoreValue('resumeSetpoint') as number | null) ??
+        this.lastSetpoint ??
+        ZONE_RESUME_FALLBACK_SETPOINT;
+      this.log(`Zone on: setpoint ${target}`);
+      await this.api.updateThermostatTemperature(deviceId, endpointId, target);
+    } else {
+      this.log('Zone off: thermicLevel STOP');
+      await this.api.putData(deviceId, endpointId, 'thermicLevel', 'STOP');
+    }
+    this.homey.setTimeout(() => this.seedInitialState(), RECONCILE_DELAY_MS);
+  }
+
+  private zoneIsOn(): boolean {
+    return (
+      this.lastAuthorization !== 'STOP' &&
+      this.lastThermicLevel !== 'STOP' &&
+      this.lastThermicLevel !== 'ANTI_FROST'
+    );
+  }
+
+  /** Lowest regular setpoint from the gateway's metadata (10 °C on Tybox / Delta 8000). */
+  private minSetpoint(): number {
+    try {
+      const { deviceId, endpointId } = this.getData();
+      return (
+        this.api
+          .getEndpointMeta(deviceId, endpointId)
+          .find((m) => m.name === 'setpoint')?.min ?? 10
+      );
+    } catch {
+      return 10;
+    }
+  }
+
+  /** onoff from the gateway's state: hvacMode where it exists, else thermicLevel and authorization. */
+  private async refreshOnOff() {
+    if (!this.hasCapability('onoff')) return;
+    const on =
+      this.switchMode === 'no' && this.hasHvacMode
+        ? this.lastHvacMode !== 'STOP'
+        : this.zoneIsOn();
     await this.setCapabilityValue('onoff', on);
   }
 
@@ -194,6 +281,10 @@ class Thermostat extends Device {
 
   private async setThermostatState(value: boolean) {
     const { endpointId, deviceId } = this.getData();
+    if (this.usesThermicLevel()) {
+      await this.setZoneOn(value);
+      return;
+    }
     await this.api
       .updateThermostatState(deviceId, endpointId, value)
       .then(async () => {
@@ -205,6 +296,27 @@ class Thermostat extends Device {
     const { endpointId, deviceId } = this.getData();
     const tydomValue = homeyModeToTydomAuthorization(value);
     if (!tydomValue) return;
+    if (this.usesThermicLevel()) {
+      // A zone can't choose heat/cool itself: off stops the zone, heat/cool sets the whole
+      // system's direction (a heat-pump input wins) and turns the zone back on.
+      if (tydomValue === 'STOP') {
+        await this.setZoneOn(false);
+      } else if (tydomValue === 'HEATING' || tydomValue === 'COOLING') {
+        this.log(
+          `System mode ${tydomValue} (all zones; a heat/cool input from the heat pump overrides it)`,
+        );
+        await this.api.setHomeHvacMode(tydomValue);
+        await this.setZoneOn(true);
+      } else {
+        // AUTO isn't a system mode: put the capability back to what the gateway reports.
+        this.log('Mode auto not supported on a zone thermostat');
+        this.homey.setTimeout(
+          () => this.seedInitialState(),
+          RECONCILE_DELAY_MS,
+        );
+      }
+      return;
+    }
     await this.api
       .updateThermostatMode(deviceId, endpointId, tydomValue)
       .then(async () => {
@@ -247,9 +359,12 @@ class Thermostat extends Device {
         this.error('applyBoost: failed to refresh state, using cached:', err);
       }
 
-      if (hvacMode !== 'NORMAL' || authorization === 'STOP') {
+      const zoneStopped =
+        this.lastThermicLevel === 'STOP' ||
+        this.lastThermicLevel === 'ANTI_FROST';
+      if (hvacMode !== 'NORMAL' || authorization === 'STOP' || zoneStopped) {
         this.log(
-          `Refusing boost: thermostat is not active (hvacMode=${hvacMode} authorization=${authorization}). Turn the thermostat on first.`,
+          `Refusing boost: thermostat is not active (hvacMode=${hvacMode} authorization=${authorization} thermicLevel=${this.lastThermicLevel}). Turn the thermostat on first.`,
         );
         await this.setCapabilityValue('onoff.boost', false);
         return;
@@ -312,6 +427,14 @@ class Thermostat extends Device {
             await this.setCapabilityValue('target_temperature', sp);
           }
           this.lastSetpoint = sp;
+          // Remembered to turn a zone back on: the gateway clears the setpoint on stop. Not
+          // while stopped, and not below the setpoint range (a system stop reports 7 °C).
+          if (
+            this.zoneIsOn() &&
+            sp >= this.minSetpoint() &&
+            sp !== this.getStoreValue('resumeSetpoint')
+          )
+            await this.setStoreValue('resumeSetpoint', sp);
           await this.evaluateDeltaTriggers();
         }
         break;
@@ -319,10 +442,15 @@ class Thermostat extends Device {
         if (newRemoteState.value !== null) {
           const stringValue = <string>newRemoteState.value;
           this.lastHvacMode = stringValue;
-          const isOn = stringValue !== 'STOP';
-          // In switch mode on/off follows the authorization (below).
-          if (this.switchMode === 'no') await this.setCapabilityValue('onoff', isOn);
+          this.hasHvacMode = true;
+          await this.refreshOnOff();
         }
+        break;
+      // Zone on/off of a multizone system: STOP (or ANTI_FROST, as it reports itself) = off.
+      case 'thermicLevel':
+        this.lastThermicLevel =
+          newRemoteState.value === null ? null : <string>newRemoteState.value;
+        await this.refreshOnOff();
         break;
       case 'authorization':
         if (newRemoteState.value !== null) {
@@ -333,9 +461,7 @@ class Thermostat extends Device {
           if (mode && this.hasCapability('thermostat_mode')) {
             await this.setCapabilityValue('thermostat_mode', mode);
           }
-          if (this.switchMode !== 'no') {
-            await this.setCapabilityValue('onoff', newRemoteState.value !== 'STOP');
-          }
+          await this.refreshOnOff();
         }
         break;
       // On this Tybox model the `boostOn` flag is read-only / inert. We instead
@@ -397,9 +523,7 @@ class Thermostat extends Device {
     this.switchMode = Thermostat.toSwitchMode(newSettings.switch_mode);
     await this.applySwitchMode();
     this.registerListeners();
-    if (this.switchMode !== 'no') {
-      await this.setCapabilityValue('onoff', this.lastAuthorization !== 'STOP');
-    }
+    await this.refreshOnOff();
   }
 
   async onRenamed(name: string) {
