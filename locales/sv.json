@@ -1,0 +1,8 @@
+{
+  "thermostat": {
+    "mode_refused_heat": "Systemet kan inte värma just nu: i den här installationen väljer värmepumpen mellan värme och kyla (omkopplingsingång). Systemet behåller sitt tidigare läge.",
+    "mode_refused_cool": "Systemet kan inte kyla just nu: i den här installationen väljer värmepumpen mellan värme och kyla (omkopplingsingång). Systemet behåller sitt tidigare läge.",
+    "mode_refused_off": "Systemet stängdes inte av. Försök igen om en minut.",
+    "system_refused": "Systemet startade inte igen i värme eller kyla. Kontrollera Master-termostaten."
+  }
+}

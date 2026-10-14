@@ -1,0 +1,8 @@
+{
+  "thermostat": {
+    "mode_refused_heat": "Das System kann gerade nicht heizen: In dieser Anlage wählt die Wärmepumpe zwischen Heizen und Kühlen (Umschalteingang). Das System behält seinen vorherigen Modus.",
+    "mode_refused_cool": "Das System kann gerade nicht kühlen: In dieser Anlage wählt die Wärmepumpe zwischen Heizen und Kühlen (Umschalteingang). Das System behält seinen vorherigen Modus.",
+    "mode_refused_off": "Das System hat sich nicht ausgeschaltet. Versuche es in einer Minute erneut.",
+    "system_refused": "Das System ist weder im Heiz- noch im Kühlmodus wieder angegangen. Prüfe den Master-Thermostat."
+  }
+}

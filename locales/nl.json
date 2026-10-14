@@ -1,0 +1,8 @@
+{
+  "thermostat": {
+    "mode_refused_heat": "Het systeem kan nu niet verwarmen: bij deze installatie kiest de warmtepomp tussen verwarmen en koelen (omschakelingang). Het systeem houdt zijn vorige stand.",
+    "mode_refused_cool": "Het systeem kan nu niet koelen: bij deze installatie kiest de warmtepomp tussen verwarmen en koelen (omschakelingang). Het systeem houdt zijn vorige stand.",
+    "mode_refused_off": "Het systeem ging niet uit. Probeer het over een minuut opnieuw.",
+    "system_refused": "Het systeem kwam niet terug aan in verwarmen of koelen. Kijk de Master-thermostaat na."
+  }
+}

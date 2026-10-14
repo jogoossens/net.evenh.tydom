@@ -1,0 +1,8 @@
+{
+  "thermostat": {
+    "mode_refused_heat": "Systemet kan ikke varme nå: i denne installasjonen velger varmepumpen mellom varme og kjøling (omkoblingsinngang). Systemet beholder forrige modus.",
+    "mode_refused_cool": "Systemet kan ikke kjøle nå: i denne installasjonen velger varmepumpen mellom varme og kjøling (omkoblingsinngang). Systemet beholder forrige modus.",
+    "mode_refused_off": "Systemet slo seg ikke av. Prøv igjen om et minutt.",
+    "system_refused": "Systemet kom ikke på igjen i varme eller kjøling. Sjekk Master-termostaten."
+  }
+}

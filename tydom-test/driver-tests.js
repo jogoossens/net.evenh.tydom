@@ -24,7 +24,10 @@ class FakeDevice {
       flow: { getDeviceTriggerCard: () => ({ trigger: async () => {} }) },
       // Kept, not run: tests call them when they want the delayed re-read.
       setTimeout: (fn) => this.timers.push(fn),
+      __: (key) => key,
     };
+    // No real waiting between gateway re-reads.
+    this.pause = async () => {};
   }
   getData() {
     return this._data;
@@ -46,6 +49,9 @@ class FakeDevice {
   }
   async removeCapability(c) {
     this.caps.delete(c);
+  }
+  getCapabilityValue(c) {
+    return this.caps.get(c);
   }
   async setCapabilityValue(c, v) {
     if (!this.caps.has(c)) throw new Error(`no cap ${c}`);
@@ -81,21 +87,24 @@ require.cache['homey-stub'] = {
 const C = require(`${B}/tydom/controller`).default;
 
 // Fake gateway controller serving one endpoint's recorded values (and, optionally,
-// the gateway metadata of that endpoint).
-function fakeController(values, meta = [], product = '') {
+// the gateway metadata of that endpoint, and how the gateway answers a write).
+function fakeController(values, meta = [], product = '', onPut = () => {}) {
   const ee = new (require('events'))();
   ee.ready = true;
   ee.puts = [];
+  ee.values = values;
   ee.getDeviceState = async () =>
     Object.entries(values).map(([name, value]) => ({ name, value }));
   ee.putData = async (d, e, name, value) => {
     ee.puts.push({ name, value });
+    onPut(name, value);
   };
   ee.updateThermostatMode = async (d, e, value) => {
     ee.puts.push({ name: 'authorization', value });
   };
   ee.updateThermostatTemperature = async (d, e, value) => {
     ee.puts.push({ name: 'setpoint', value });
+    onPut('setpoint', value);
   };
   ee.updateThermostatState = async (d, e, on) => {
     ee.puts.push({ name: 'hvacMode', value: on ? 'NORMAL' : 'STOP' });
@@ -117,6 +126,35 @@ function fakeController(values, meta = [], product = '') {
   ee.removeSubscription = () => {};
   C.find = () => ee;
   return ee;
+}
+// A Delta 8000 zone as measured on a Tydom Home (2026-10-14): the heat pump's change-over
+// input (`signal`) fixes heat/cool; a mode against it stops the system (from a stopped
+// system: no change); the matching mode brings the zone back with its own setpoint, unless
+// the zone itself is stopped (thermicLevel → back by a setpoint; localMode → by NORMAL).
+// `lag`: the zone's authorization doesn't follow (seen even on the written zone).
+function delta8000(values, signal, lag = false) {
+  /* eslint-disable no-param-reassign -- the fake gateway's state */
+  let own = values.setpoint;
+  let system = values.authorization;
+  let zoneStopped = false;
+  return (name, value) => {
+    if (name === 'comfortMode') {
+      if (value === signal) system = value;
+      else if (value === 'STOP' || system !== 'STOP') system = 'STOP';
+      if (!lag) values.authorization = system;
+    }
+    if (name === 'thermicLevel' && value === 'STOP') zoneStopped = true;
+    if (name === 'localMode') values.localMode = value;
+    const free = system !== 'STOP' && values.localMode === 'NORMAL';
+    if (name === 'setpoint' && free) {
+      zoneStopped = false;
+      own = value;
+    }
+    const on = free && !zoneStopped;
+    values.thermicLevel = on ? null : 'ANTI_FROST';
+    values.setpoint = on ? own : 7;
+  };
+  /* eslint-enable no-param-reassign */
 }
 const tick = () => new Promise((r) => setTimeout(r, 20));
 const results = [];
@@ -556,19 +594,23 @@ async function run(driver, caps, values, steps) {
       permission: 'w',
       enum_values: ['STOP', 'HEATING', 'COOLING'],
     },
+    {
+      name: 'localMode',
+      permission: 'rw',
+      enum_values: ['NORMAL', 'STOP', 'ANTI_FROST', 'ABSENCE'],
+    },
   ];
   {
     const Klass = require(`${B}/drivers/thermostat/device.js`);
-    const ctl = fakeController(
-      {
-        temperature: 23.6,
-        setpoint: 21,
-        authorization: 'COOLING',
-        thermicLevel: null,
-      },
-      ZONE_META,
-      '6b_Delta8000',
-    );
+    const values = {
+      temperature: 23.6,
+      setpoint: 21,
+      authorization: 'COOLING',
+      thermicLevel: null,
+      localMode: 'NORMAL',
+    };
+    const gateway = delta8000(values, 'COOLING');
+    const ctl = fakeController(values, ZONE_META, '6b_Delta8000', gateway);
     const dev = new Klass(
       { id: 'z', mac: 'M', deviceId: 5, endpointId: 5 },
       {},
@@ -622,29 +664,102 @@ async function run(driver, caps, values, steps) {
       'zone thermostat: thermicLevel cleared → on',
       dev.caps.get('onoff') === true,
     );
-    // Homey sets the capability itself when the user picks a mode.
-    dev.caps.set('thermostat_mode', 'off');
     await dev.listeners.thermostat_mode('off');
     check(
       'zone thermostat: mode off → comfortMode STOP (as a Master gives it)',
       JSON.stringify(ctl.puts.splice(0)) ===
-        '[{"name":"comfortMode","value":"STOP"}]',
+        '[{"name":"comfortMode","value":"STOP"}]' &&
+        dev.caps.get('onoff') === false,
     );
-    await ctl.sub({
-      name: 'authorization',
-      value: 'COOLING',
-      validity: 'upToDate',
-    });
-    await tick();
+    const refused = (fn) =>
+      fn().then(
+        () => null,
+        (err) => err.message,
+      );
     check(
-      'zone thermostat: old mode reported within ~90 s keeps "off" shown',
-      dev.caps.get('thermostat_mode') === 'off',
+      'zone thermostat: mode heat against the heat pump (system stopped) → refused, stays off',
+      (await refused(() => dev.listeners.thermostat_mode('heat'))) ===
+        'thermostat.mode_refused_heat' &&
+        JSON.stringify(ctl.puts.splice(0)) ===
+          '[{"name":"comfortMode","value":"HEATING"},{"name":"setpoint","value":21}]',
     );
-    await dev.listeners.thermostat_mode('heat');
+    await dev.listeners.thermostat_mode('cool');
     check(
-      'zone thermostat: mode heat → comfortMode HEATING (zone already on)',
+      'zone thermostat: mode cool → comfortMode COOLING, zone back with its setpoint',
       JSON.stringify(ctl.puts.splice(0)) ===
-        '[{"name":"comfortMode","value":"HEATING"}]',
+        '[{"name":"comfortMode","value":"COOLING"}]' &&
+        dev.caps.get('onoff') === true &&
+        values.setpoint === 21,
+    );
+    check(
+      'zone thermostat: mode heat while cooling → refused, cooling put back',
+      (await refused(() => dev.listeners.thermostat_mode('heat'))) ===
+        'thermostat.mode_refused_heat' &&
+        JSON.stringify(ctl.puts.splice(0)) ===
+          '[{"name":"comfortMode","value":"HEATING"},{"name":"setpoint","value":21},{"name":"comfortMode","value":"COOLING"}]' &&
+        dev.caps.get('onoff') === true,
+    );
+    // Off from the Tydom app (localMode) while the whole system is stopped.
+    gateway('localMode', 'ANTI_FROST');
+    gateway('comfortMode', 'STOP');
+    await dev.listeners.onoff(true);
+    check(
+      "zone thermostat: on after the Tydom app's off + system stop → localMode NORMAL, system mode",
+      JSON.stringify(ctl.puts.splice(0)) ===
+        '[{"name":"localMode","value":"NORMAL"},{"name":"comfortMode","value":"COOLING"}]' &&
+        dev.caps.get('onoff') === true &&
+        values.setpoint === 21,
+    );
+    // Last known mode heating, but the heat pump now says cooling: tries the other one.
+    await dev.setStoreValue('systemMode', 'HEATING');
+    gateway('comfortMode', 'STOP');
+    await dev.listeners.onoff(true);
+    check(
+      'zone thermostat: on with a refused remembered mode → the other mode',
+      JSON.stringify(ctl.puts.splice(0)) ===
+        '[{"name":"comfortMode","value":"HEATING"},{"name":"setpoint","value":21},{"name":"comfortMode","value":"COOLING"}]' &&
+        dev.caps.get('onoff') === true,
+    );
+    check(
+      'zone thermostat: mode remembered from the reports',
+      dev.getStoreValue('systemMode') === 'COOLING',
+    );
+    if (dev.errors.length)
+      check('zone thermostat: no errors', false, dev.errors.join('; '));
+  }
+  {
+    // The zone's authorization lags behind the system (seen live, 2026-10-14 17:27): judged
+    // by the zone running, not by authorization.
+    const Klass = require(`${B}/drivers/thermostat/device.js`);
+    const values = {
+      temperature: 23.4,
+      setpoint: 21,
+      authorization: 'STOP',
+      thermicLevel: null,
+      localMode: 'NORMAL',
+    };
+    const gateway = delta8000(values, 'COOLING', true);
+    gateway('comfortMode', 'STOP');
+    const ctl = fakeController(values, ZONE_META, '6b_Delta8000', gateway);
+    const dev = new Klass(
+      { id: 'l', mac: 'M', deviceId: 7, endpointId: 7 },
+      {},
+      [...THERMO_CAPS],
+      {},
+    );
+    await dev.onInit();
+    await tick();
+    let error = null;
+    await dev.listeners.thermostat_mode('cool').catch((err) => {
+      error = err.message;
+    });
+    check(
+      'zone thermostat, late authorization: mode cool accepted once the zone runs',
+      error === null &&
+        JSON.stringify(ctl.puts.splice(0)) ===
+          '[{"name":"comfortMode","value":"COOLING"}]' &&
+        dev.caps.get('onoff') === true,
+      error ?? '',
     );
     await ctl.sub({
       name: 'authorization',
@@ -653,28 +768,11 @@ async function run(driver, caps, values, steps) {
     });
     await tick();
     check(
-      'zone thermostat: system stop (authorization STOP) → off',
-      dev.caps.get('onoff') === false,
+      'zone thermostat, late authorization: a late STOP shows no "off" while it runs',
+      dev.caps.get('thermostat_mode') === 'cool' &&
+        dev.caps.get('onoff') === true,
+      dev.caps.get('thermostat_mode'),
     );
-    await ctl.sub({
-      name: 'thermicLevel',
-      value: 'ANTI_FROST',
-      validity: 'upToDate',
-    });
-    await tick();
-    await dev.listeners.thermostat_mode('cool');
-    check(
-      'zone thermostat: mode cool on a stopped zone → comfortMode + zone back on',
-      JSON.stringify(ctl.puts.splice(0)) ===
-        '[{"name":"comfortMode","value":"COOLING"},{"name":"setpoint","value":21}]',
-    );
-    dev.timers.splice(-2);
-    check(
-      'zone thermostat: re-read scheduled after each command',
-      dev.timers.length === 4,
-    );
-    if (dev.errors.length)
-      check('zone thermostat: no errors', false, dev.errors.join('; '));
   }
   {
     // The same zone used as a valve switch (switch_mode cool, e.g. an air inlet).
@@ -715,15 +813,18 @@ async function run(driver, caps, values, steps) {
   {
     // A stand-alone Tybox 5000 on a receiver: same registers, not in the system.
     const Klass = require(`${B}/drivers/thermostat/device.js`);
+    const values = {
+      temperature: 22,
+      setpoint: 19,
+      authorization: 'HEATING',
+      thermicLevel: null,
+      localMode: 'NORMAL',
+    };
     const ctl = fakeController(
-      {
-        temperature: 22,
-        setpoint: 19,
-        authorization: 'HEATING',
-        thermicLevel: null,
-      },
+      values,
       ZONE_META.filter((m) => m.name !== 'comfortMode'),
       '5_Tybox_serie5000',
+      delta8000(values, 'HEATING'),
     );
     const dev = new Klass(
       { id: 'w', mac: 'M', deviceId: 8, endpointId: 8 },
@@ -752,8 +853,13 @@ async function run(driver, caps, values, steps) {
     // A zone without a writable setpoint (a programmer, as a TYDOM1 Calybox reports it):
     // back on through its last thermicLevel instead of a setpoint.
     const Klass = require(`${B}/drivers/thermostat/device.js`);
+    const values = {
+      temperature: 20,
+      authorization: 'HEATING',
+      thermicLevel: 'ECO',
+    };
     const ctl = fakeController(
-      { temperature: 20, authorization: 'HEATING', thermicLevel: 'ECO' },
+      values,
       [
         {
           name: 'authorization',
@@ -771,6 +877,10 @@ async function run(driver, caps, values, steps) {
           enum_values: ['ECO', 'COMFORT', 'STOP', 'ANTI_FROST', 'AUTO'],
         },
       ],
+      '',
+      (name, value) => {
+        if (name === 'thermicLevel') values.thermicLevel = value;
+      },
     );
     const dev = new Klass(
       { id: 'p', mac: 'M', deviceId: 9, endpointId: 9 },

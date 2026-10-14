@@ -1,0 +1,8 @@
+{
+  "thermostat": {
+    "mode_refused_heat": "Le système ne peut pas chauffer maintenant : dans cette installation, la pompe à chaleur choisit entre chauffage et rafraîchissement (entrée change-over). Le système garde son mode précédent.",
+    "mode_refused_cool": "Le système ne peut pas rafraîchir maintenant : dans cette installation, la pompe à chaleur choisit entre chauffage et rafraîchissement (entrée change-over). Le système garde son mode précédent.",
+    "mode_refused_off": "Le système ne s'est pas arrêté. Réessayez dans une minute.",
+    "system_refused": "Le système n'a redémarré ni en chauffage ni en rafraîchissement. Vérifiez le thermostat Maître."
+  }
+}

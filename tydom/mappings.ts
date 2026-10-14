@@ -53,7 +53,9 @@ export const thermicLevelFor = (mode: string) =>
 // - comfortMode: the mode can be written through comfortMode (a zone passes it on to the
 //   other zones of its system);
 // - a stopped zone comes back by writing its setpoint, or — without a writable setpoint,
-//   e.g. a programmer — by writing one of resumeLevels to thermicLevel.
+//   e.g. a programmer — by writing one of resumeLevels to thermicLevel;
+// - localMode: a zone stopped through localMode (the Tydom app's off, or frost protection
+//   set on the thermostat) comes back by writing localMode NORMAL.
 export type MetaElement = {
   name: string;
   permission: string;
@@ -64,6 +66,7 @@ export type ThermostatControl = {
   comfortMode: boolean;
   resumeBySetpoint: boolean;
   resumeLevels: string[];
+  localMode: boolean;
 };
 export const thermostatControl = (meta: MetaElement[]): ThermostatControl => {
   const find = (name: string) => meta.find((m) => m.name === name);
@@ -82,5 +85,6 @@ export const thermostatControl = (meta: MetaElement[]): ThermostatControl => {
     resumeLevels: values('thermicLevel').filter(
       (level) => level !== 'STOP' && level !== 'ANTI_FROST',
     ),
+    localMode: writable('localMode') && values('localMode').includes('NORMAL'),
   };
 };
