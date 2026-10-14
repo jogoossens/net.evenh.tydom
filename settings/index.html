@@ -18,86 +18,90 @@
 <body>
   <header class="homey-header">
     <h1 class="homey-title">Delta Dore Tydom</h1>
-    <p class="homey-subtitle">Easiest: just add a device (Devices → + → Delta Dore Tydom) — you'll be guided to connect your Tydom. Use this page to manage your gateways.</p>
+    <p class="homey-subtitle" data-i18n="settings.subtitle"></p>
   </header>
 
   <fieldset class="homey-form-fieldset">
-    <legend class="homey-form-legend">Gateways</legend>
+    <legend class="homey-form-legend" data-i18n="settings.gateways"></legend>
     <div id="gateways"></div>
-    <p id="no-gateways" class="homey-form-helper-text">No gateways yet — add one below.</p>
+    <p id="no-gateways" class="homey-form-helper-text" data-i18n="settings.no_gateways"></p>
     <p id="discovered" class="homey-form-helper-text"></p>
   </fieldset>
 
-  <button id="save" class="homey-button-primary-full">Save changes</button>
+  <button id="save" class="homey-button-primary-full" data-i18n="settings.save"></button>
   <p id="status" style="margin-top: 1em; color: #888;"></p>
 
   <fieldset class="homey-form-fieldset">
-    <legend class="homey-form-legend">Add or re-connect a gateway with its button</legend>
-    <p id="btn-found" class="homey-form-helper-text">Looking for Tydom gateways on your network…</p>
+    <legend class="homey-form-legend" data-i18n="settings.button_legend"></legend>
+    <p id="btn-found" class="homey-form-helper-text" data-i18n="settings.looking"></p>
     <div class="homey-form-group" id="btn-pick-group" style="display: none;">
-      <label class="homey-form-label" for="btn-pick">Gateway</label>
+      <label class="homey-form-label" for="btn-pick" data-i18n="common.gateway"></label>
       <select class="homey-form-select" id="btn-pick"></select>
     </div>
     <div id="btn-manual" style="display: none;">
       <div class="homey-form-group">
-        <label class="homey-form-label" for="btn-ip">IP address</label>
+        <label class="homey-form-label" for="btn-ip" data-i18n="common.ip"></label>
         <input class="homey-form-input" id="btn-ip" type="text" placeholder="192.168.1.50" />
       </div>
       <div class="homey-form-group">
-        <label class="homey-form-label" for="btn-mac">MAC address</label>
+        <label class="homey-form-label" for="btn-mac" data-i18n="common.mac"></label>
         <input class="homey-form-input" id="btn-mac" type="text" placeholder="001A25XXXXXX" />
       </div>
     </div>
-    <p>No account needed. Tap <b>Start</b>, then briefly press the button next to the power cable of your Tydom (about half a second).</p>
-    <p class="warning">Don't hold the button — holding it for 15 seconds resets the gateway.</p>
+    <p data-i18n="common.button_help"></p>
+    <p class="warning" data-i18n="common.button_warning"></p>
   </fieldset>
 
-  <button id="btn-start" class="homey-button-primary-full">Start</button>
+  <button id="btn-start" class="homey-button-primary-full" data-i18n="common.start"></button>
   <p id="btn-status" style="margin-top: 1em; color: #888;"></p>
 
   <fieldset class="homey-form-fieldset">
-    <legend class="homey-form-legend">Import from your Tydom app account</legend>
+    <legend class="homey-form-legend" data-i18n="settings.import_legend"></legend>
 
     <div class="homey-form-group">
-      <label class="homey-form-label" for="cloud-email">Email</label>
+      <label class="homey-form-label" for="cloud-email" data-i18n="settings.email"></label>
       <input class="homey-form-input" id="cloud-email" type="email" autocomplete="username" />
     </div>
 
     <div class="homey-form-group">
-      <label class="homey-form-label" for="cloud-password">Password</label>
+      <label class="homey-form-label" for="cloud-password" data-i18n="settings.password"></label>
       <input class="homey-form-input" id="cloud-password" type="password" autocomplete="current-password" />
-      <p class="homey-form-helper-text">The login you use in the Tydom mobile app. Used once to fetch your gateways and their passwords, never stored.</p>
+      <p class="homey-form-helper-text" data-i18n="settings.account_help"></p>
     </div>
   </fieldset>
 
-  <button id="cloud-login" class="homey-button-secondary-full">Import my gateways</button>
+  <button id="cloud-login" class="homey-button-secondary-full" data-i18n="settings.import"></button>
   <p id="cloud-status" style="margin-top: 1em; color: #888;"></p>
 
   <fieldset class="homey-form-fieldset">
-    <legend class="homey-form-legend">Add a gateway manually</legend>
-    <p class="homey-form-helper-text">Only needed if the options above don't work, e.g. when your Tydom is on a different network than Homey.</p>
+    <legend class="homey-form-legend" data-i18n="settings.manual_legend"></legend>
+    <p class="homey-form-helper-text" data-i18n="settings.manual_help"></p>
     <div class="homey-form-group">
-      <label class="homey-form-label" for="man-ip">IP address</label>
-      <input class="homey-form-input" id="man-ip" type="text" placeholder="Leave empty to find it automatically" />
+      <label class="homey-form-label" for="man-ip" data-i18n="common.ip"></label>
+      <input class="homey-form-input" id="man-ip" type="text" data-i18n-placeholder="settings.ip_auto_placeholder" />
     </div>
     <div class="homey-form-group">
-      <label class="homey-form-label" for="man-mac">MAC address</label>
+      <label class="homey-form-label" for="man-mac" data-i18n="common.mac"></label>
       <input class="homey-form-input" id="man-mac" type="text" placeholder="001A25XXXXXX" />
-      <p class="homey-form-helper-text">12 characters, on the sticker.</p>
+      <p class="homey-form-helper-text" data-i18n="common.mac_helper"></p>
     </div>
     <div class="homey-form-group">
-      <label class="homey-form-label" for="man-password">Gateway password</label>
-      <input class="homey-form-input" id="man-password" type="password" placeholder="Sticker password" />
-      <p class="homey-form-helper-text">Printed on the sticker on the back of your Tydom. Not your Tydom app password.</p>
+      <label class="homey-form-label" for="man-password" data-i18n="common.gateway_password"></label>
+      <input class="homey-form-input" id="man-password" type="password" data-i18n-placeholder="common.sticker_password" />
+      <p class="homey-form-helper-text" data-i18n="settings.password_helper"></p>
     </div>
   </fieldset>
 
-  <button id="man-add" class="homey-button-secondary-full">Add gateway</button>
+  <button id="man-add" class="homey-button-secondary-full" data-i18n="settings.add"></button>
   <p id="man-status" style="margin-top: 1em; color: #888;"></p>
 
   <script type="text/javascript">
     function onHomeyReady(Homey) {
       const $ = (id) => document.getElementById(id);
+      // Texts: locales/*.json (common.*, settings.*).
+      const __ = (key, tokens) => Homey.__(key, tokens);
+      document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = __(el.dataset.i18n); });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => { el.placeholder = __(el.dataset.i18nPlaceholder); });
       let gateways = [];
       // Unsaved edits in the gateway list; Save only shows while there are some.
       let dirty = false;
@@ -119,7 +123,7 @@
       // stale copy here can't overwrite it.
       Homey.on('settings.set', (key) => {
         if (key !== 'gateways') return;
-        if (dirty) $('status').textContent = 'Your gateways were changed elsewhere — reloaded, unsaved edits were discarded.';
+        if (dirty) $('status').textContent = __('settings.changed_elsewhere');
         load().then(poll);
       });
 
@@ -155,28 +159,28 @@
           row.dataset.mac = gw.mac;
           const title = document.createElement('p');
           title.className = 'gateway-title';
-          const setTitle = () => { title.textContent = gw.name || (gw.mac ? `Tydom ${gw.mac.slice(6)}` : 'New gateway'); };
+          const setTitle = () => { title.textContent = gw.name || (gw.mac ? `Tydom ${gw.mac.slice(6)}` : __('settings.new_gateway')); };
           setTitle();
           const status = document.createElement('p');
           status.className = 'gateway-status state-connecting';
-          status.textContent = gw.mac ? 'Checking…' : 'Not saved yet';
-          const name = input('Name', 'text', gw.name || '', 'e.g. Home, Holiday house', (v) => { gw.name = v.trim(); setTitle(); },
-            'Shown after device names when you have several gateways, e.g. "Thermostat · Holiday house".');
-          const ip = input('IP address', 'text', gw.hostname || '', 'Found automatically', (v) => { gw.hostname = v.trim(); },
-            'Leave empty to find the gateway on your network automatically.');
+          status.textContent = gw.mac ? __('settings.checking') : __('settings.not_saved');
+          const name = input(__('settings.name'), 'text', gw.name || '', __('settings.name_placeholder'), (v) => { gw.name = v.trim(); setTitle(); },
+            __('settings.name_helper'));
+          const ip = input(__('common.ip'), 'text', gw.hostname || '', __('settings.ip_found_placeholder'), (v) => { gw.hostname = v.trim(); },
+            __('settings.ip_helper'));
           ip.input.classList.add('gateway-ip');
-          const mac = input('MAC address', 'text', gw.mac, '001A25XXXXXX', (v) => { gw.mac = v.replace(/[^0-9a-f]/gi, '').toUpperCase(); },
-            '12 characters, on the sticker.');
-          const password = input('Gateway password', 'password', gw.password, 'Sticker password', (v) => { gw.password = v; },
-            'Filled in by the import or the button pairing. Not your Tydom app password.');
+          const mac = input(__('common.mac'), 'text', gw.mac, '001A25XXXXXX', (v) => { gw.mac = v.replace(/[^0-9a-f]/gi, '').toUpperCase(); },
+            __('common.mac_helper'));
+          const password = input(__('common.gateway_password'), 'password', gw.password, __('common.sticker_password'), (v) => { gw.password = v; },
+            __('settings.password_filled_helper'));
           const remove = document.createElement('button');
           remove.className = 'remove-button';
-          remove.textContent = 'Remove this gateway';
+          remove.textContent = __('settings.remove');
           remove.addEventListener('click', () => {
-            Homey.confirm(`Remove ${title.textContent}? Its devices stay, but become unavailable until you add the gateway again.`, 'warning', (err, yes) => {
+            Homey.confirm(__('settings.remove_confirm', { name: title.textContent }), 'warning', (err, yes) => {
               if (err || !yes) return;
               gateways.splice(idx, 1);
-              persist($('status'), 'Removed.');
+              persist($('status'), __('settings.removed'));
             });
           });
           row.append(title, status, name.group, ip.group, mac.group, password.group, remove);
@@ -187,18 +191,19 @@
       // Live status; only touches status lines and empty IP fields so edits survive.
       const describe = (s) => {
         if (s.state === 'connected') {
-          const count = (n, word) => (n ? `${n} ${word}${n === 1 ? '' : 's'}` : null);
+          const count = (n, key) => (n ? __(`settings.${key}`, { count: n }) : null);
           const parts = [
-            count(s.thermostats, 'thermostat'),
-            count(s.heaters, 'pilot-wire heater'),
-            count(s.lights, 'light'),
-            count(s.shutters, 'shutter'),
-            count(s.sensors, 'sensor'),
+            count(s.thermostats, 'thermostats'),
+            count(s.heaters, 'heaters'),
+            count(s.lights, 'lights'),
+            count(s.shutters, 'shutters'),
+            count(s.sensors, 'sensors'),
           ].filter(Boolean);
-          return `● Connected${s.hostname ? ` at ${s.hostname}` : ''}${parts.length ? ` · ${parts.join(', ')}` : ''}`;
+          const head = s.hostname ? __('settings.connected_at', { address: s.hostname }) : __('settings.connected');
+          return `${head}${parts.length ? ` · ${parts.join(', ')}` : ''}`;
         }
-        if (s.state === 'connecting') return 'Connecting…';
-        return s.error || 'Not connected';
+        if (s.state === 'connecting') return __('settings.connecting');
+        return s.error || __('settings.not_connected');
       };
       const poll = () => Homey.api('GET', '/status', null, (err, result) => {
         if (err || !result) return;
@@ -222,7 +227,7 @@
         renderButtonTargets(result);
         const fresh = result.discovered.filter((d) => !d.configured);
         $('discovered').textContent = fresh.length
-          ? `Found on your network and not set up yet: ${fresh.map((d) => `Tydom ${d.mac.slice(6)} (${d.address})`).join(', ')}. Add a device or import your account to connect it.`
+          ? __('settings.discovered', { list: fresh.map((d) => `Tydom ${d.mac.slice(6)} (${d.address})`).join(', ') })
           : '';
       });
 
@@ -240,15 +245,15 @@
         select.innerHTML = '';
         discovered.forEach((d) => {
           const gw = gateways.find((g) => g.mac === d.mac);
-          const label = `${gw && gw.name ? gw.name : `Tydom ${d.mac.slice(6)}`} (${d.address})${d.configured ? ' — already added, refreshes its password' : ''}`;
+          const label = `${gw && gw.name ? gw.name : `Tydom ${d.mac.slice(6)}`} (${d.address})${d.configured ? ` — ${__('settings.already_added')}` : ''}`;
           select.add(new Option(label, d.mac));
         });
         if (selected) select.value = selected;
         $('btn-pick-group').style.display = discovered.length ? '' : 'none';
         $('btn-manual').style.display = discovered.length ? 'none' : '';
         $('btn-found').textContent = discovered.length
-          ? `Found ${discovered.length === 1 ? 'your Tydom' : `${discovered.length} Tydom gateways`} on your network.`
-          : "No Tydom found on your network — check it's powered on and on the same network as Homey, or enter its IP and MAC:";
+          ? (discovered.length === 1 ? __('settings.found_one') : __('settings.found_many', { count: discovered.length }))
+          : __('settings.none_found');
       };
 
       const buttonTarget = () => {
@@ -259,7 +264,7 @@
         const mac = $('btn-mac').value.replace(/[^0-9a-f]/gi, '').toUpperCase();
         const hostname = $('btn-ip').value.trim();
         if (!/^[0-9A-F]{12}$/.test(mac) || !hostname) {
-          Homey.alert('Enter the IP address and the 12-character MAC address of your Tydom first.');
+          Homey.alert(__('common.enter_ip_mac'));
           return null;
         }
         return { mac, hostname };
@@ -279,17 +284,17 @@
         const deadline = Date.now() + 90 * 1000;
         try {
           while (Date.now() < deadline) {
-            $('btn-status').textContent = `Now briefly press the button on your Tydom… (${Math.ceil((deadline - Date.now()) / 1000)}s)`;
+            $('btn-status').textContent = __('common.press_now', { seconds: Math.ceil((deadline - Date.now()) / 1000) });
             const result = await buttonTry(target);
             if (result && result.paired) {
-              $('btn-status').textContent = 'Connected! You can now add its devices: Devices → + → Delta Dore Tydom.';
+              $('btn-status').textContent = __('settings.connected_button');
               await load();
               poll();
               return;
             }
             await sleep(1000);
           }
-          $('btn-status').textContent = 'No button press detected. Tap Start and try again.';
+          $('btn-status').textContent = __('common.no_press');
         } catch (err) {
           $('btn-status').textContent = '';
           Homey.alert(err.message || String(err));
@@ -306,16 +311,16 @@
       const persist = (statusLine, doneText) => {
         const macs = new Set();
         for (const gw of gateways) {
-          const label = gw.name || gw.mac || 'New gateway';
-          if (!/^[0-9A-F]{12}$/.test(gw.mac)) { Homey.alert(`${label}: MAC must be 12 hex characters (no separators).`); load(); return; }
-          if (macs.has(gw.mac)) { Homey.alert(`${label} is listed twice.`); load(); return; }
-          if (!gw.password) { Homey.alert(`${label}: enter its gateway password.`); load(); return; }
+          const label = gw.name || gw.mac || __('settings.new_gateway');
+          if (!/^[0-9A-F]{12}$/.test(gw.mac)) { Homey.alert(__('settings.mac_invalid', { name: label })); load(); return; }
+          if (macs.has(gw.mac)) { Homey.alert(__('settings.listed_twice', { name: label })); load(); return; }
+          if (!gw.password) { Homey.alert(__('settings.password_missing', { name: label })); load(); return; }
           macs.add(gw.mac);
         }
         // Several gateways need names to tell their devices apart.
         if (gateways.length > 1) gateways.forEach((gw, i) => { if (!gw.name) gw.name = `Tydom ${i + 1}`; });
 
-        statusLine.textContent = 'Saving…';
+        statusLine.textContent = __('settings.saving');
         Homey.set('gateways', gateways, (err) => {
           if (err) { Homey.alert(err); return; }
           statusLine.textContent = doneText;
@@ -323,13 +328,13 @@
         });
       };
 
-      $('save').addEventListener('click', () => persist($('status'), 'Saved — connecting, see the status of each gateway above.'));
+      $('save').addEventListener('click', () => persist($('status'), __('settings.saved')));
 
       $('man-add').addEventListener('click', () => {
         const mac = $('man-mac').value.replace(/[^0-9a-f]/gi, '').toUpperCase();
         const password = $('man-password').value;
-        if (!/^[0-9A-F]{12}$/.test(mac)) { Homey.alert('Enter the 12-character MAC address from the sticker.'); return; }
-        if (!password) { Homey.alert('Enter the gateway password from the sticker.'); return; }
+        if (!/^[0-9A-F]{12}$/.test(mac)) { Homey.alert(__('settings.enter_mac')); return; }
+        if (!password) { Homey.alert(__('settings.enter_password')); return; }
         const existing = gateways.find((g) => g.mac === mac);
         if (existing) {
           existing.password = password;
@@ -338,18 +343,18 @@
           gateways.push({ name: '', mac, hostname: $('man-ip').value.trim(), password });
         }
         $('man-password').value = '';
-        persist($('man-status'), 'Added — connecting, see its status at the top of this page.');
+        persist($('man-status'), __('settings.added'));
       });
 
       $('cloud-login').addEventListener('click', () => {
         const email = $('cloud-email').value.trim();
         const password = $('cloud-password').value;
         if (!email || !password) {
-          Homey.alert('Enter your Tydom app email and password.');
+          Homey.alert(__('settings.enter_login'));
           return;
         }
 
-        $('cloud-status').textContent = 'Signing in to Delta Dore…';
+        $('cloud-status').textContent = __('settings.signing_in');
         Homey.api('POST', '/cloud-login', { email, password }, (err, result) => {
           $('cloud-password').value = '';
           if (err) {
@@ -358,7 +363,7 @@
             return;
           }
           const n = result.gateways.length;
-          $('cloud-status').textContent = `Imported ${n} gateway${n === 1 ? '' : 's'} — connecting, see the status above.`;
+          $('cloud-status').textContent = __('settings.imported', { count: n });
           load().then(poll);
         });
       });

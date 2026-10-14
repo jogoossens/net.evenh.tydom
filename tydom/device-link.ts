@@ -1,6 +1,7 @@
 import { Device } from 'homey';
 import TydomController from './controller';
 import { TydomDataElement } from './typings';
+import { t } from './i18n';
 
 // Connects a Homey device to its gateway's controller and follows it:
 // unavailable (with the reason) while the gateway is down, re-seeded when it
@@ -19,9 +20,7 @@ export default class DeviceLink {
     if (api === this.api) return;
     this.detach();
     if (!api) {
-      this.setUnavailable(
-        'This Tydom gateway is no longer set up — connect it again by adding a device (Devices → + → Delta Dore Tydom)',
-      );
+      this.setUnavailable(t('errors.gateway_removed'));
       return;
     }
     this.api = api;
@@ -31,8 +30,7 @@ export default class DeviceLink {
     api.on('ready', this.handleReady);
     api.on('unavailable', this.setUnavailable);
     if (api.ready) this.handleReady();
-    else
-      this.setUnavailable(api.lastError || 'Connecting to your Tydom gateway…');
+    else this.setUnavailable(api.lastError || t('errors.connecting'));
   }
 
   detach() {
@@ -46,7 +44,7 @@ export default class DeviceLink {
   // Throws a readable error for capability changes while disconnected.
   get connected(): TydomController {
     if (!this.api?.ready)
-      throw new Error(this.api?.lastError || 'Tydom gateway not connected');
+      throw new Error(this.api?.lastError || t('errors.not_connected'));
     return this.api;
   }
 

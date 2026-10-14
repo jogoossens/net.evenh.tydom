@@ -2,15 +2,48 @@
   "id": "boost_off",
   "title": {
     "en": "Turn boost off",
-    "nl": "Boost uitschakelen"
+    "nl": "Boost uitschakelen",
+    "da": "Slå boost fra",
+    "de": "Boost ausschalten",
+    "es": "Desactivar boost",
+    "fr": "Désactiver le boost",
+    "it": "Disattiva boost",
+    "no": "Slå av boost",
+    "sv": "Stäng av boost",
+    "pl": "Wyłącz boost",
+    "ru": "Выключить Boost",
+    "ko": "부스트 끄기",
+    "ar": "إيقاف التعزيز"
   },
   "titleFormatted": {
     "en": "Turn boost off",
-    "nl": "Boost uitschakelen"
+    "nl": "Boost uitschakelen",
+    "da": "Slå boost fra",
+    "de": "Boost ausschalten",
+    "es": "Desactivar boost",
+    "fr": "Désactiver le boost",
+    "it": "Disattiva boost",
+    "no": "Slå av boost",
+    "sv": "Stäng av boost",
+    "pl": "Wyłącz boost",
+    "ru": "Выключить Boost",
+    "ko": "부스트 끄기",
+    "ar": "إيقاف التعزيز"
   },
   "hint": {
     "en": "Cancels the thermostat boost (clears the setpoint derogation) so the normal schedule / setpoint resumes.",
-    "nl": "Annuleert de thermostaat boost zodat het normale schema / setpoint hervat wordt."
+    "nl": "Annuleert de boost van de thermostaat (wist de tijdelijke afwijking van de gewenste temperatuur), zodat het normale programma of de gewone gewenste temperatuur weer geldt.",
+    "da": "Annullerer termostatens boost (fjerner den midlertidige ændring af ønsket temperatur), så det normale program / den ønskede temperatur genoptages.",
+    "de": "Beendet den Boost des Thermostats (hebt die Abweichung von der Solltemperatur auf), sodass der normale Zeitplan bzw. die normale Solltemperatur wieder gilt.",
+    "es": "Cancela el boost del termostato (anula la derogación de la temperatura objetivo) para que se reanuden la programación / la temperatura objetivo normales.",
+    "fr": "Annule le boost du thermostat (supprime la dérogation de consigne) pour revenir à la programmation / consigne normale.",
+    "it": "Annulla il boost del termostato (elimina la deroga della temperatura impostata) così riprendono il programma / la temperatura impostata normali.",
+    "no": "Avbryter termostatens boost (fjerner det midlertidige avviket fra ønsket temperatur), slik at vanlig program / ønsket temperatur gjenopptas.",
+    "sv": "Avbryter termostatens boost (tar bort den tillfälliga avvikelsen från önskad temperatur) så att det vanliga schemat / den önskade temperaturen återupptas.",
+    "pl": "Anuluje boost termostatu (usuwa tymczasową zmianę temperatury zadanej), dzięki czemu wraca normalny harmonogram / temperatura zadana.",
+    "ru": "Отменяет Boost термостата (снимает временное изменение заданной температуры), чтобы вернуться к обычному расписанию / заданной температуре.",
+    "ko": "온도조절기 부스트를 취소하여(설정 온도 임시 변경 해제) 일반 일정 / 설정 온도로 돌아갑니다.",
+    "ar": "يلغي التعزيز في منظم الحرارة (يزيل التعديل المؤقت لدرجة الحرارة المطلوبة) ليعود الجدول / درجة الحرارة المطلوبة المعتادة."
   },
   "args": [
     {

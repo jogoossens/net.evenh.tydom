@@ -4,6 +4,7 @@ import { fetchGateways } from './cloud';
 import { tryReadLocalPassword } from './local-pairing';
 import { invalidHostnameMessage, normalizeHostname } from './hostname';
 import { Logger } from './util';
+import { t } from './i18n';
 
 type HomeyInstance = App['homey'];
 
@@ -109,11 +110,9 @@ export default class Gateways {
     const password = await tryReadLocalPassword(hostname, normalizeMac(mac));
     if (!password) return false;
     const controller = this.upsert({ mac, hostname, password });
-    if (!(await controller.waitUntilReady(READY_TIMEOUT_MS))) {
-      throw new Error(
-        controller.lastError || 'Could not connect to the gateway',
-      );
-    }
+    if (!(await controller.waitUntilReady(READY_TIMEOUT_MS)))
+      throw new Error(controller.lastError || t('errors.could_not_connect'));
+
     return true;
   }
 

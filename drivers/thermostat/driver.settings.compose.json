@@ -2,16 +2,92 @@
   {
     "id": "switch_mode",
     "type": "dropdown",
-    "label": { "en": "Use as on/off switch", "nl": "Gebruiken als aan/uit-schakelaar" },
+    "label": {
+      "en": "Use as on/off switch",
+      "nl": "Gebruiken als aan/uit-schakelaar",
+      "da": "Brug som tænd/sluk-kontakt",
+      "de": "Als Ein/Aus-Schalter verwenden",
+      "es": "Usar como interruptor de encendido/apagado",
+      "fr": "Utiliser comme interrupteur marche/arrêt",
+      "it": "Usa come interruttore on/off",
+      "no": "Bruk som av/på-bryter",
+      "sv": "Använd som på/av-brytare",
+      "pl": "Używaj jako włącznika/wyłącznika",
+      "ru": "Использовать как выключатель",
+      "ko": "켜기/끄기 스위치로 사용",
+      "ar": "استخدام كمفتاح تشغيل/إيقاف"
+    },
     "hint": {
       "en": "For a thermostat that only opens a valve, e.g. the air inlet of an air conditioner. On = the thermostat always asks for cooling (setpoint 10 °C) or heating (setpoint 30 °C), so the valve opens; off = the thermostat is off. Setpoint, mode and boost are then hidden.",
-      "nl": "Voor een thermostaat die alleen een klep opent, bv. de luchttoevoer van een airco. Aan = de thermostaat vraagt altijd om koeling (instelpunt 10 °C) of verwarming (instelpunt 30 °C), zodat de klep opent; uit = de thermostaat staat uit. Instelpunt, stand en boost worden dan verborgen."
+      "nl": "Voor een thermostaat die alleen een klep opent, bv. de luchttoevoer van een airco. Aan = de thermostaat vraagt altijd om koeling (gewenste temperatuur 10 °C) of verwarming (30 °C), zodat de klep opent; uit = de thermostaat staat uit. Gewenste temperatuur, stand en boost worden dan verborgen.",
+      "da": "Til en termostat, der kun åbner en ventil, f.eks. luftindtaget på et klimaanlæg. Til = termostaten beder altid om køling (ønsket temperatur 10 °C) eller opvarmning (ønsket temperatur 30 °C), så ventilen åbner; fra = termostaten er slukket. Ønsket temperatur, tilstand og boost skjules så.",
+      "de": "Für ein Thermostat, das nur ein Ventil öffnet, z. B. die Luftzufuhr einer Klimaanlage. Ein = das Thermostat fordert immer Kühlen (Solltemperatur 10 °C) oder Heizen (Solltemperatur 30 °C) an, sodass das Ventil öffnet; Aus = das Thermostat ist aus. Solltemperatur, Modus und Boost werden dann ausgeblendet.",
+      "es": "Para un termostato que solo abre una válvula, p. ej. la entrada de aire de un aire acondicionado. Encendido = el termostato siempre pide refrigeración (temperatura objetivo 10 °C) o calefacción (temperatura objetivo 30 °C), así que la válvula se abre; apagado = el termostato está apagado. La temperatura objetivo, el modo y el boost se ocultan.",
+      "fr": "Pour un thermostat qui ne fait qu'ouvrir une vanne, p. ex. l'arrivée d'air d'un climatiseur. Marche = le thermostat demande toujours du rafraîchissement (consigne 10 °C) ou du chauffage (consigne 30 °C), donc la vanne s'ouvre ; arrêt = le thermostat est éteint. La consigne, le mode et le boost sont alors masqués.",
+      "it": "Per un termostato che apre solo una valvola, ad es. l'ingresso d'aria di un condizionatore. Acceso = il termostato chiede sempre raffrescamento (temperatura impostata 10 °C) o riscaldamento (temperatura impostata 30 °C), così la valvola si apre; spento = il termostato è spento. Temperatura impostata, modalità e boost vengono quindi nascosti.",
+      "no": "For en termostat som bare åpner en ventil, f.eks. luftinntaket på et klimaanlegg. På = termostaten ber alltid om kjøling (ønsket temperatur 10 °C) eller oppvarming (ønsket temperatur 30 °C), slik at ventilen åpner; av = termostaten er av. Ønsket temperatur, modus og boost skjules da.",
+      "sv": "För en termostat som bara öppnar en ventil, t.ex. luftintaget på en luftkonditionering. På = termostaten begär alltid kyla (önskad temperatur 10 °C) eller värme (önskad temperatur 30 °C), så att ventilen öppnas; av = termostaten är avstängd. Önskad temperatur, läge och boost döljs då.",
+      "pl": "Dla termostatu, który tylko otwiera zawór, np. wlot powietrza klimatyzatora. Wł. = termostat zawsze żąda chłodzenia (temperatura zadana 10 °C) lub grzania (temperatura zadana 30 °C), więc zawór się otwiera; wył. = termostat jest wyłączony. Temperatura zadana, tryb i boost są wtedy ukryte.",
+      "ru": "Для термостата, который только открывает клапан, например подачу воздуха кондиционера. Вкл. = термостат всегда запрашивает охлаждение (заданная температура 10 °C) или отопление (заданная температура 30 °C), поэтому клапан открывается; выкл. = термостат выключен. Заданная температура, режим и Boost при этом скрыты.",
+      "ko": "밸브만 여는 온도조절기용입니다(예: 에어컨의 공기 흡입구). 켜기 = 온도조절기가 항상 냉방(설정 온도 10 °C) 또는 난방(설정 온도 30 °C)을 요청하여 밸브가 열립니다. 끄기 = 온도조절기가 꺼집니다. 이 경우 설정 온도, 모드, 부스트는 숨겨집니다.",
+      "ar": "لمنظم حرارة يفتح صمامًا فقط، مثل مدخل الهواء في مكيف الهواء. تشغيل = يطلب منظم الحرارة دائمًا التبريد (درجة الحرارة المطلوبة 10 °C) أو التدفئة (درجة الحرارة المطلوبة 30 °C) فيُفتح الصمام؛ إيقاف = منظم الحرارة متوقف. تُخفى عندها درجة الحرارة المطلوبة والوضع والتعزيز."
     },
     "value": "no",
     "values": [
-      { "id": "no", "label": { "en": "No", "nl": "Nee" } },
-      { "id": "cool", "label": { "en": "Yes — on means cooling", "nl": "Ja — aan betekent koelen" } },
-      { "id": "heat", "label": { "en": "Yes — on means heating", "nl": "Ja — aan betekent verwarmen" } }
+      {
+        "id": "no",
+        "label": {
+          "en": "No",
+          "nl": "Nee",
+          "da": "Nej",
+          "de": "Nein",
+          "es": "No",
+          "fr": "Non",
+          "it": "No",
+          "no": "Nei",
+          "sv": "Nej",
+          "pl": "Nie",
+          "ru": "Нет",
+          "ko": "아니요",
+          "ar": "لا"
+        }
+      },
+      {
+        "id": "cool",
+        "label": {
+          "en": "Yes — on means cooling",
+          "nl": "Ja — aan betekent koelen",
+          "da": "Ja — til betyder køling",
+          "de": "Ja — Ein bedeutet Kühlen",
+          "es": "Sí — encendido significa refrigeración",
+          "fr": "Oui — marche = rafraîchissement",
+          "it": "Sì — acceso significa raffrescamento",
+          "no": "Ja — på betyr kjøling",
+          "sv": "Ja — på betyder kyla",
+          "pl": "Tak — wł. oznacza chłodzenie",
+          "ru": "Да — вкл. означает охлаждение",
+          "ko": "예 — 켜기는 냉방",
+          "ar": "نعم — التشغيل يعني التبريد"
+        }
+      },
+      {
+        "id": "heat",
+        "label": {
+          "en": "Yes — on means heating",
+          "nl": "Ja — aan betekent verwarmen",
+          "da": "Ja — til betyder opvarmning",
+          "de": "Ja — Ein bedeutet Heizen",
+          "es": "Sí — encendido significa calefacción",
+          "fr": "Oui — marche = chauffage",
+          "it": "Sì — acceso significa riscaldamento",
+          "no": "Ja — på betyr oppvarming",
+          "sv": "Ja — på betyder värme",
+          "pl": "Tak — wł. oznacza grzanie",
+          "ru": "Да — вкл. означает отопление",
+          "ko": "예 — 켜기는 난방",
+          "ar": "نعم — التشغيل يعني التدفئة"
+        }
+      }
     ]
   }
 ]

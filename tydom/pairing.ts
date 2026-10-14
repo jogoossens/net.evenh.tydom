@@ -2,6 +2,7 @@ import { Driver } from 'homey';
 import TydomController from './controller';
 import type Gateways from './gateways';
 import { Categories } from './typings';
+import { t } from './i18n';
 
 const READY_TIMEOUT_MS = 25 * 1000;
 
@@ -9,7 +10,7 @@ type PairSession = Parameters<NonNullable<Driver['onPair']>>[0];
 
 const connectedController = async (controller: TydomController) => {
   if (!(await controller.waitUntilReady(READY_TIMEOUT_MS)))
-    throw new Error(controller.lastError || 'Could not connect to the gateway');
+    throw new Error(controller.lastError || t('errors.could_not_connect'));
 };
 
 // Pair flow shared by all drivers: the `start` view connects a gateway (button
@@ -58,7 +59,7 @@ export default function setupPairing(
       if (!controllers.some((c) => c.ready)) {
         throw new Error(
           controllers.map((c) => c.lastError).find(Boolean) ||
-            'Could not connect to your Tydom gateway',
+            t('errors.could_not_connect'),
         );
       }
       return true;
@@ -67,11 +68,8 @@ export default function setupPairing(
 
   session.setHandler('list_devices', async () => {
     const controllers = TydomController.getInstances();
-    if (!controllers.length) {
-      throw new Error(
-        'No Tydom gateway set up yet — go back and connect your gateway first.',
-      );
-    }
+    if (!controllers.length) throw new Error(t('errors.no_gateway_yet'));
+
     await Promise.all(
       controllers.map((c) => c.waitUntilReady(READY_TIMEOUT_MS)),
     );
@@ -79,7 +77,7 @@ export default function setupPairing(
     if (!ready.length) {
       throw new Error(
         controllers.map((c) => c.lastError).find(Boolean) ||
-          'Could not connect to your Tydom gateway',
+          t('errors.could_not_connect'),
       );
     }
     return ready.flatMap((c) => categories.flatMap((cat) => c.getDevices(cat)));

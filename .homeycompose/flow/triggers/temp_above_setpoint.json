@@ -2,15 +2,48 @@
   "id": "temp_above_setpoint",
   "title": {
     "en": "Temperature is above setpoint",
-    "nl": "Temperatuur is boven setpoint"
+    "nl": "Temperatuur is boven de gewenste temperatuur",
+    "da": "Temperaturen er over ønsket temperatur",
+    "de": "Temperatur liegt über der Solltemperatur",
+    "es": "La temperatura está por encima de la temperatura objetivo",
+    "fr": "La température est au-dessus de la consigne",
+    "it": "La temperatura è sopra la temperatura impostata",
+    "no": "Temperaturen er over ønsket temperatur",
+    "sv": "Temperaturen är över önskad temperatur",
+    "pl": "Temperatura jest powyżej temperatury zadanej",
+    "ru": "Температура выше заданной",
+    "ko": "온도가 설정 온도보다 높음",
+    "ar": "درجة الحرارة أعلى من المطلوبة"
   },
   "titleFormatted": {
     "en": "Temperature is at least [[delta]]°C above setpoint",
-    "nl": "Temperatuur is minstens [[delta]]°C boven setpoint"
+    "nl": "Temperatuur is minstens [[delta]] °C boven de gewenste temperatuur",
+    "da": "Temperaturen er mindst [[delta]]°C over ønsket temperatur",
+    "de": "Temperatur liegt mindestens [[delta]]°C über der Solltemperatur",
+    "es": "La temperatura está al menos [[delta]]°C por encima de la temperatura objetivo",
+    "fr": "La température est d'au moins [[delta]]°C au-dessus de la consigne",
+    "it": "La temperatura è di almeno [[delta]]°C sopra la temperatura impostata",
+    "no": "Temperaturen er minst [[delta]]°C over ønsket temperatur",
+    "sv": "Temperaturen är minst [[delta]]°C över önskad temperatur",
+    "pl": "Temperatura jest co najmniej [[delta]]°C powyżej temperatury zadanej",
+    "ru": "Температура выше заданной не менее чем на [[delta]]°C",
+    "ko": "온도가 설정 온도보다 [[delta]]°C 이상 높음",
+    "ar": "درجة الحرارة أعلى من المطلوبة بمقدار [[delta]]°C على الأقل"
   },
   "hint": {
     "en": "Fires when the measured room temperature rises at or above (setpoint + delta). Evaluated on every temperature or setpoint update the thermostat reports.",
-    "nl": "Activeert wanneer de gemeten kamertemperatuur boven (setpoint + delta) komt. Geëvalueerd bij elke temperatuur- of setpoint-update van de thermostaat."
+    "nl": "Gaat af wanneer de gemeten kamertemperatuur stijgt tot op of boven (gewenste temperatuur + delta). Gecontroleerd bij elke temperatuur of gewenste temperatuur die de thermostaat doorgeeft.",
+    "da": "Udløses, når den målte rumtemperatur stiger til eller over (ønsket temperatur + delta). Kontrolleres ved hver opdatering af temperatur eller ønsket temperatur fra termostaten.",
+    "de": "Wird ausgelöst, wenn die gemessene Raumtemperatur auf oder über (Solltemperatur + Delta) steigt. Wird bei jeder Temperatur- oder Solltemperatur-Meldung des Thermostats geprüft.",
+    "es": "Se activa cuando la temperatura medida de la habitación sube hasta (temperatura objetivo + delta) o más. Se evalúa con cada actualización de temperatura o de temperatura objetivo que envía el termostato.",
+    "fr": "Se déclenche quand la température mesurée de la pièce atteint ou dépasse (consigne + delta). Vérifié à chaque mise à jour de température ou de consigne envoyée par le thermostat.",
+    "it": "Si attiva quando la temperatura misurata della stanza sale fino a (temperatura impostata + delta) o oltre. Viene valutato a ogni aggiornamento di temperatura o di temperatura impostata inviato dal termostato.",
+    "no": "Utløses når den målte romtemperaturen stiger til eller over (ønsket temperatur + delta). Kontrolleres ved hver oppdatering av temperatur eller ønsket temperatur fra termostaten.",
+    "sv": "Utlöses när den uppmätta rumstemperaturen stiger till eller över (önskad temperatur + delta). Kontrolleras vid varje uppdatering av temperatur eller önskad temperatur från termostaten.",
+    "pl": "Uruchamia się, gdy zmierzona temperatura w pomieszczeniu wzrośnie do (temperatura zadana + delta) lub wyżej. Sprawdzane przy każdej aktualizacji temperatury lub temperatury zadanej zgłaszanej przez termostat.",
+    "ru": "Срабатывает, когда измеренная температура в помещении поднимается до (заданная температура + дельта) или выше. Проверяется при каждом обновлении температуры или заданной температуры от термостата.",
+    "ko": "측정된 실내 온도가 (설정 온도 + 차이) 이상으로 올라가면 실행됩니다. 온도조절기가 온도나 설정 온도를 보고할 때마다 확인합니다.",
+    "ar": "يُفعَّل عندما ترتفع درجة حرارة الغرفة المقاسة إلى (درجة الحرارة المطلوبة + الفرق) أو أعلى. يُفحص عند كل تحديث لدرجة الحرارة أو لدرجة الحرارة المطلوبة يرسله منظم الحرارة."
   },
   "args": [
     {
@@ -21,8 +54,36 @@
     {
       "name": "delta",
       "type": "number",
-      "title": { "en": "Delta", "nl": "Verschil" },
-      "placeholder": { "en": "e.g. 2" },
+      "title": {
+        "en": "Delta",
+        "nl": "Verschil",
+        "da": "Forskel",
+        "de": "Differenz",
+        "es": "Diferencia",
+        "fr": "Écart",
+        "it": "Differenza",
+        "no": "Differanse",
+        "sv": "Skillnad",
+        "pl": "Różnica",
+        "ru": "Разница",
+        "ko": "차이",
+        "ar": "الفرق"
+      },
+      "placeholder": {
+        "en": "e.g. 2",
+        "nl": "bv. 2",
+        "da": "f.eks. 2",
+        "de": "z. B. 2",
+        "es": "p. ej. 2",
+        "fr": "ex. 2",
+        "it": "es. 2",
+        "no": "f.eks. 2",
+        "sv": "t.ex. 2",
+        "pl": "np. 2",
+        "ru": "напр. 2",
+        "ko": "예: 2",
+        "ar": "مثلًا 2"
+      },
       "min": 0.1,
       "max": 15,
       "step": 0.1
@@ -32,19 +93,61 @@
     {
       "name": "measured",
       "type": "number",
-      "title": { "en": "Measured temperature", "nl": "Gemeten temperatuur" },
+      "title": {
+        "en": "Measured temperature",
+        "nl": "Gemeten temperatuur",
+        "da": "Målt temperatur",
+        "de": "Gemessene Temperatur",
+        "es": "Temperatura medida",
+        "fr": "Température mesurée",
+        "it": "Temperatura misurata",
+        "no": "Målt temperatur",
+        "sv": "Uppmätt temperatur",
+        "pl": "Zmierzona temperatura",
+        "ru": "Измеренная температура",
+        "ko": "측정 온도",
+        "ar": "درجة الحرارة المقاسة"
+      },
       "example": 22.5
     },
     {
       "name": "setpoint",
       "type": "number",
-      "title": { "en": "Setpoint", "nl": "Setpoint" },
+      "title": {
+        "en": "Setpoint",
+        "nl": "Gewenste temperatuur",
+        "da": "Ønsket temperatur",
+        "de": "Solltemperatur",
+        "es": "Temperatura objetivo",
+        "fr": "Consigne",
+        "it": "Temperatura impostata",
+        "no": "Ønsket temperatur",
+        "sv": "Önskad temperatur",
+        "pl": "Temperatura zadana",
+        "ru": "Заданная температура",
+        "ko": "설정 온도",
+        "ar": "درجة الحرارة المطلوبة"
+      },
       "example": 20.0
     },
     {
       "name": "difference",
       "type": "number",
-      "title": { "en": "Difference (°C)", "nl": "Verschil (°C)" },
+      "title": {
+        "en": "Difference (°C)",
+        "nl": "Verschil (°C)",
+        "da": "Forskel (°C)",
+        "de": "Differenz (°C)",
+        "es": "Diferencia (°C)",
+        "fr": "Écart (°C)",
+        "it": "Differenza (°C)",
+        "no": "Differanse (°C)",
+        "sv": "Skillnad (°C)",
+        "pl": "Różnica (°C)",
+        "ru": "Разница (°C)",
+        "ko": "차이(°C)",
+        "ar": "الفرق (°C)"
+      },
       "example": 2.5
     }
   ]

@@ -4,6 +4,7 @@ import { App } from 'homey';
 import TydomController from './tydom/controller';
 import Gateways from './tydom/gateways';
 import { DefaultLogger } from './tydom/util';
+import { setTranslator } from './tydom/i18n';
 
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
 
@@ -24,6 +25,8 @@ class TydomApp extends App {
 
   async onInit() {
     this.log('Delta Dore Tydom has been initialized');
+    // eslint-disable-next-line no-underscore-dangle -- Homey's i18n
+    setTranslator((key, tokens) => this.homey.__(key, tokens));
 
     // Last line of defence: a stray rejected promise (e.g. inside
     // tydom-client) is logged instead of crashing the app — and, with a bad

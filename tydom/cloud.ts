@@ -1,4 +1,5 @@
 import https from 'https';
+import { t } from './i18n';
 
 // Delta Dore cloud (Azure AD B2C, ROPC flow) — same endpoints the Tydom mobile
 // app and the Home Assistant integration use. Only needed once, to read the
@@ -42,7 +43,7 @@ const request = (
         });
       },
     );
-    req.on('timeout', () => req.destroy(new Error('Delta Dore cloud timeout')));
+    req.on('timeout', () => req.destroy(new Error(t('errors.cloud_timeout'))));
     req.on('error', reject);
     if (body) req.write(body);
     req.end();
@@ -57,7 +58,7 @@ export async function fetchGateways(
 ): Promise<GatewayCredentials[]> {
   const oidc = await request(OIDC_CONFIG_URL);
   const tokenEndpoint = oidc.json.token_endpoint;
-  if (!tokenEndpoint) throw new Error('Delta Dore login service unavailable');
+  if (!tokenEndpoint) throw new Error(t('errors.cloud_unavailable'));
 
   const form = new URLSearchParams({
     username: email,
@@ -77,8 +78,7 @@ export async function fetchGateways(
     },
     form,
   );
-  if (!token.json.access_token)
-    throw new Error('Delta Dore login failed — check email and password');
+  if (!token.json.access_token) throw new Error(t('errors.cloud_login_failed'));
 
   // v2 lists the account's site ids; v1 per site returns its gateway MAC +
   // password. Lets users skip entering the MAC entirely.
@@ -95,8 +95,7 @@ export async function fetchGateways(
     .map((site) => site.json.gateway)
     .filter((gw) => gw && gw.mac && gw.password);
 
-  if (!gateways.length)
-    throw new Error('No Tydom gateway found on this Delta Dore account');
+  if (!gateways.length) throw new Error(t('errors.cloud_no_gateway'));
 
   return gateways.map((gw) => ({
     mac: normalizeMac(gw.mac),

@@ -46,7 +46,7 @@ Developers can install from source with the Homey CLI instead — see [Developme
 
 1. In Homey, go to **Devices → + → Delta Dore Tydom** and pick **Thermostat** or **Light**.
 2. The first time, Homey looks for your Tydom on your network and shows what it found. Connect it one of these ways:
-   - **Press the button on your Tydom** — tap **Start**, then briefly press the button next to the Tydom's power cable (about half a second). No account needed. **Don't hold it**: holding it for ~15 seconds factory-resets the gateway.
+   - **Press the button on your Tydom** — tap **Start**, then briefly press the button next to the Tydom's power cable (about half a second). No account needed. **Don't hold it**: a long press changes the gateway's network setting or factory-resets it.
    - **Sign in with your Tydom app account** — the email and password of the Tydom mobile app. The app fetches the gateway password from Delta Dore; your account password is not stored.
    - **Use the password from the sticker** on the back of the Tydom.
 3. Your thermostats / lights appear — tick the ones you want. Adding more devices later skips step 2.
@@ -86,7 +86,7 @@ If the sticker is missing or unreadable:
 
   The gateway password contains shell-special characters (`&`, `$`, `+`, …). Use single quotes when pasting it.
 
-- **Factory reset** — hold the button next to the power cable on the Tydom for ~15 s until the LED flashes fast violet, then set a new password from the Tydom mobile app. This may force re-pairing of X3D devices.
+- **Factory reset** — Tydom Home: hold the button on the back for more than 30 s (more than 3 s switches a static IP back to DHCP, more than 15 s is a reserved function). Older Tydoms: hold the button next to the power cable for ~15 s until the LED flashes fast violet. Then set a new password from the Tydom mobile app. This may force re-pairing of X3D devices.
 
 ## Supported gateways
 

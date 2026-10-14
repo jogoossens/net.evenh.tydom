@@ -1,3 +1,5 @@
+import { t } from './i18n';
+
 // Turns user input or a discovery address into a hostname that is safe to
 // put in a URL (tydom-client builds `https://${hostname}` and throws on an
 // invalid one). Returns undefined when it isn't a usable address.
@@ -18,4 +20,4 @@ export const normalizeHostname = (input: string): string | undefined => {
 };
 
 export const invalidHostnameMessage = (input: string) =>
-  `"${input}" is not a valid IP address — enter something like 192.168.1.50`;
+  t('errors.invalid_ip', { input });

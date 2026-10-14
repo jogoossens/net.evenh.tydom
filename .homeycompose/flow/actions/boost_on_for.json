@@ -2,15 +2,48 @@
   "id": "boost_on_for",
   "title": {
     "en": "Turn boost on for a duration",
-    "nl": "Boost inschakelen voor een duur"
+    "nl": "Boost inschakelen voor een duur",
+    "da": "Slå boost til i en periode",
+    "de": "Boost für eine Dauer einschalten",
+    "es": "Activar boost durante un tiempo",
+    "fr": "Activer le boost pendant une durée",
+    "it": "Attiva boost per una durata",
+    "no": "Slå på boost i en periode",
+    "sv": "Slå på boost under en viss tid",
+    "pl": "Włącz boost na określony czas",
+    "ru": "Включить Boost на время",
+    "ko": "일정 시간 동안 부스트 켜기",
+    "ar": "تشغيل التعزيز لمدة محددة"
   },
   "titleFormatted": {
     "en": "Turn boost on for [[minutes]] minute(s)",
-    "nl": "Boost inschakelen voor [[minutes]] minuut(en)"
+    "nl": "Boost inschakelen voor [[minutes]] minuut(en)",
+    "da": "Slå boost til i [[minutes]] minut(ter)",
+    "de": "Boost für [[minutes]] Minute(n) einschalten",
+    "es": "Activar boost durante [[minutes]] minuto(s)",
+    "fr": "Activer le boost pendant [[minutes]] minute(s)",
+    "it": "Attiva boost per [[minutes]] minuto/i",
+    "no": "Slå på boost i [[minutes]] minutt(er)",
+    "sv": "Slå på boost i [[minutes]] minut(er)",
+    "pl": "Włącz boost na [[minutes]] min",
+    "ru": "Включить Boost на [[minutes]] мин",
+    "ko": "[[minutes]]분 동안 부스트 켜기",
+    "ar": "تشغيل التعزيز لمدة [[minutes]] دقيقة"
   },
   "hint": {
     "en": "Forces the thermostat to max (30°C heating / 10°C cooling) for a specific duration, then auto-cancels. The Tydom gateway owns the countdown — if power cycles or the app restarts, boost continues until the timer elapses.",
-    "nl": "Laat de thermostaat op max draaien (30°C verwarmen / 10°C koelen) voor een bepaalde duur, daarna stopt boost automatisch. De Tydom gateway bewaakt de countdown zelf."
+    "nl": "Laat de thermostaat een bepaalde tijd op maximum draaien (30 °C verwarmen / 10 °C koelen) en stopt daarna vanzelf. De Tydom-gateway telt zelf af: valt de stroom weg of herstart de app, dan loopt de boost door tot de tijd om is.",
+    "da": "Sætter termostaten på maks. (30°C ved opvarmning / 10°C ved køling) i en bestemt periode og annullerer derefter automatisk. Tydom-gatewayen styrer nedtællingen — hvis strømmen afbrydes eller appen genstarter, fortsætter boost, indtil timeren udløber.",
+    "de": "Stellt das Thermostat für eine bestimmte Dauer auf Maximum (30°C Heizen / 10°C Kühlen) und beendet den Boost danach automatisch. Das Tydom-Gateway führt den Countdown — nach einem Stromausfall oder Neustart der App läuft der Boost weiter, bis der Timer abgelaufen ist.",
+    "es": "Pone el termostato al máximo (30°C en calefacción / 10°C en refrigeración) durante un tiempo determinado y luego se cancela solo. La pasarela Tydom lleva la cuenta atrás: si se corta la corriente o la app se reinicia, el boost continúa hasta que termine el temporizador.",
+    "fr": "Pousse le thermostat au maximum (30°C en chauffage / 10°C en rafraîchissement) pendant une durée donnée, puis s'annule automatiquement. La passerelle Tydom gère le compte à rebours — après une coupure de courant ou un redémarrage de l'app, le boost continue jusqu'à la fin de la minuterie.",
+    "it": "Porta il termostato al massimo (30°C in riscaldamento / 10°C in raffrescamento) per una durata precisa, poi si annulla da solo. Il gateway Tydom gestisce il conto alla rovescia: se manca la corrente o l'app si riavvia, il boost continua fino allo scadere del timer.",
+    "no": "Setter termostaten på maks (30°C ved oppvarming / 10°C ved kjøling) i en bestemt periode, og avbryter deretter automatisk. Tydom-gatewayen styrer nedtellingen — hvis strømmen går eller appen starter på nytt, fortsetter boost til tidtakeren er ute.",
+    "sv": "Kör termostaten på max (30°C vid värme / 10°C vid kyla) under en bestämd tid och avbryter sedan automatiskt. Tydom-gatewayen sköter nedräkningen — om strömmen bryts eller appen startar om fortsätter boost tills timern har gått ut.",
+    "pl": "Ustawia termostat na maksimum (30°C przy grzaniu / 10°C przy chłodzeniu) na określony czas, a potem automatycznie się wyłącza. Odliczanie prowadzi bramka Tydom — po zaniku zasilania lub restarcie aplikacji boost trwa do końca odliczania.",
+    "ru": "Переводит термостат на максимум (30°C при отоплении / 10°C при охлаждении) на заданное время, затем автоматически отменяется. Отсчёт ведёт шлюз Tydom — при отключении питания или перезапуске приложения Boost продолжается до истечения таймера.",
+    "ko": "지정한 시간 동안 온도조절기를 최대(난방 30°C / 냉방 10°C)로 작동시킨 후 자동으로 취소합니다. 카운트다운은 Tydom 게이트웨이가 관리하므로 전원이 꺼지거나 앱이 다시 시작되어도 타이머가 끝날 때까지 부스트가 계속됩니다.",
+    "ar": "يشغّل منظم الحرارة بأقصى قدرة (30°C للتدفئة / 10°C للتبريد) لمدة محددة، ثم يُلغى تلقائيًا. تتولى بوابة Tydom العد التنازلي — إذا انقطع التيار أو أُعيد تشغيل التطبيق، يستمر التعزيز حتى ينتهي المؤقت."
   },
   "args": [
     {
@@ -21,8 +54,36 @@
     {
       "name": "minutes",
       "type": "number",
-      "title": { "en": "Duration (minutes)", "nl": "Duur (minuten)" },
-      "placeholder": { "en": "e.g. 60" },
+      "title": {
+        "en": "Duration (minutes)",
+        "nl": "Duur (minuten)",
+        "da": "Varighed (minutter)",
+        "de": "Dauer (Minuten)",
+        "es": "Duración (minutos)",
+        "fr": "Durée (minutes)",
+        "it": "Durata (minuti)",
+        "no": "Varighet (minutter)",
+        "sv": "Varaktighet (minuter)",
+        "pl": "Czas trwania (minuty)",
+        "ru": "Длительность (минуты)",
+        "ko": "지속 시간(분)",
+        "ar": "المدة (بالدقائق)"
+      },
+      "placeholder": {
+        "en": "e.g. 60",
+        "nl": "bv. 60",
+        "da": "f.eks. 60",
+        "de": "z. B. 60",
+        "es": "p. ej. 60",
+        "fr": "ex. 60",
+        "it": "es. 60",
+        "no": "f.eks. 60",
+        "sv": "t.ex. 60",
+        "pl": "np. 60",
+        "ru": "напр. 60",
+        "ko": "예: 60",
+        "ar": "مثلًا 60"
+      },
       "min": 1,
       "max": 65535,
       "step": 1

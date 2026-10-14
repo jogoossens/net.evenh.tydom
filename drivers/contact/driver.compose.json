@@ -1,6 +1,18 @@
 {
   "name": {
-    "en": "Door/window sensor"
+    "en": "Door/window sensor",
+    "nl": "Deur-/raamsensor",
+    "da": "Dør-/vinduessensor",
+    "de": "Tür-/Fenstersensor",
+    "es": "Sensor de puerta/ventana",
+    "fr": "Capteur porte/fenêtre",
+    "it": "Sensore porta/finestra",
+    "no": "Dør-/vindussensor",
+    "sv": "Dörr-/fönstersensor",
+    "pl": "Czujnik drzwi/okna",
+    "ru": "Датчик двери/окна",
+    "ko": "문/창문 센서",
+    "ar": "مستشعر الباب/النافذة"
   },
   "class": "sensor",
   "capabilities": [
@@ -32,19 +44,79 @@
       "template": "login_credentials",
       "options": {
         "title": {
-          "en": "Sign in with your Tydom app account"
+          "en": "Sign in with your Tydom app account",
+          "nl": "Log in met je Tydom-app-account",
+          "da": "Log ind med din Tydom-app-konto",
+          "de": "Mit dem Tydom-App-Konto anmelden",
+          "es": "Inicia sesión con tu cuenta de la app Tydom",
+          "fr": "Connectez-vous avec votre compte de l'app Tydom",
+          "it": "Accedi con il tuo account dell'app Tydom",
+          "no": "Logg på med Tydom-app-kontoen din",
+          "sv": "Logga in med ditt Tydom-appkonto",
+          "pl": "Zaloguj się kontem aplikacji Tydom",
+          "ru": "Войдите с учётной записью приложения Tydom",
+          "ko": "Tydom 앱 계정으로 로그인",
+          "ar": "سجّل الدخول بحساب تطبيق Tydom"
         },
         "usernameLabel": {
-          "en": "E-mail"
+          "en": "E-mail",
+          "nl": "E-mail",
+          "da": "E-mail",
+          "de": "E-Mail",
+          "es": "Correo electrónico",
+          "fr": "E-mail",
+          "it": "E-mail",
+          "no": "E-post",
+          "sv": "E-post",
+          "pl": "E-mail",
+          "ru": "Эл. почта",
+          "ko": "이메일",
+          "ar": "البريد الإلكتروني"
         },
         "usernamePlaceholder": {
-          "en": "you@example.com"
+          "en": "you@example.com",
+          "nl": "you@example.com",
+          "da": "you@example.com",
+          "de": "you@example.com",
+          "es": "you@example.com",
+          "fr": "you@example.com",
+          "it": "you@example.com",
+          "no": "you@example.com",
+          "sv": "you@example.com",
+          "pl": "you@example.com",
+          "ru": "you@example.com",
+          "ko": "you@example.com",
+          "ar": "you@example.com"
         },
         "passwordLabel": {
-          "en": "Password"
+          "en": "Password",
+          "nl": "Wachtwoord",
+          "da": "Adgangskode",
+          "de": "Passwort",
+          "es": "Contraseña",
+          "fr": "Mot de passe",
+          "it": "Password",
+          "no": "Passord",
+          "sv": "Lösenord",
+          "pl": "Hasło",
+          "ru": "Пароль",
+          "ko": "비밀번호",
+          "ar": "كلمة المرور"
         },
         "passwordPlaceholder": {
-          "en": "Tydom app password"
+          "en": "Tydom app password",
+          "nl": "Wachtwoord van de Tydom-app",
+          "da": "Adgangskode til Tydom-appen",
+          "de": "Passwort der Tydom-App",
+          "es": "Contraseña de la app Tydom",
+          "fr": "Mot de passe de l'app Tydom",
+          "it": "Password dell'app Tydom",
+          "no": "Passord til Tydom-appen",
+          "sv": "Lösenord till Tydom-appen",
+          "pl": "Hasło do aplikacji Tydom",
+          "ru": "Пароль приложения Tydom",
+          "ko": "Tydom 앱 비밀번호",
+          "ar": "كلمة مرور تطبيق Tydom"
         }
       },
       "navigation": {

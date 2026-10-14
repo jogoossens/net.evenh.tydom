@@ -2,15 +2,48 @@
   "id": "boost_on",
   "title": {
     "en": "Turn boost on",
-    "nl": "Boost inschakelen"
+    "nl": "Boost inschakelen",
+    "da": "Slå boost til",
+    "de": "Boost einschalten",
+    "es": "Activar boost",
+    "fr": "Activer le boost",
+    "it": "Attiva boost",
+    "no": "Slå på boost",
+    "sv": "Slå på boost",
+    "pl": "Włącz boost",
+    "ru": "Включить Boost",
+    "ko": "부스트 켜기",
+    "ar": "تشغيل التعزيز"
   },
   "titleFormatted": {
     "en": "Turn boost on",
-    "nl": "Boost inschakelen"
+    "nl": "Boost inschakelen",
+    "da": "Slå boost til",
+    "de": "Boost einschalten",
+    "es": "Activar boost",
+    "fr": "Activer le boost",
+    "it": "Attiva boost",
+    "no": "Slå på boost",
+    "sv": "Slå på boost",
+    "pl": "Włącz boost",
+    "ru": "Включить Boost",
+    "ko": "부스트 켜기",
+    "ar": "تشغيل التعزيز"
   },
   "hint": {
     "en": "Forces the thermostat to run at max (setpoint 30°C for heating, 10°C for cooling) until boost is turned off. Uses the Tydom setpoint-derogation mechanism.",
-    "nl": "Laat de thermostaat op max draaien (setpoint 30°C voor verwarmen, 10°C voor koelen) tot boost uit wordt gezet. Gebruikt het Tydom setpoint-derogation mechanisme."
+    "nl": "Laat de thermostaat op maximum draaien (gewenste temperatuur 30 °C bij verwarmen, 10 °C bij koelen) tot de boost uitgezet wordt. Gebruikt de tijdelijke afwijking van de Tydom.",
+    "da": "Lader termostaten køre på maks. (ønsket temperatur 30°C ved opvarmning, 10°C ved køling), indtil boost slås fra. Bruger Tydoms midlertidige ændring af den ønskede temperatur.",
+    "de": "Lässt das Thermostat auf Maximum laufen (Solltemperatur 30°C beim Heizen, 10°C beim Kühlen), bis der Boost ausgeschaltet wird. Nutzt die Tydom-Funktion zur vorübergehenden Abweichung von der Solltemperatur.",
+    "es": "Hace funcionar el termostato al máximo (temperatura objetivo 30°C en calefacción, 10°C en refrigeración) hasta que se desactive el boost. Usa el mecanismo de derogación de temperatura objetivo de Tydom.",
+    "fr": "Fait tourner le thermostat au maximum (consigne 30°C en chauffage, 10°C en rafraîchissement) jusqu'à la désactivation du boost. Utilise le mécanisme de dérogation de consigne de Tydom.",
+    "it": "Fa funzionare il termostato al massimo (temperatura impostata 30°C in riscaldamento, 10°C in raffrescamento) finché il boost non viene disattivato. Usa il meccanismo di deroga della temperatura impostata di Tydom.",
+    "no": "Lar termostaten gå på maks (ønsket temperatur 30°C ved oppvarming, 10°C ved kjøling) til boost slås av. Bruker Tydoms midlertidige avvik fra ønsket temperatur.",
+    "sv": "Låter termostaten gå på max (önskad temperatur 30°C vid värme, 10°C vid kyla) tills boost stängs av. Använder Tydoms funktion för tillfällig avvikelse från önskad temperatur.",
+    "pl": "Utrzymuje pracę termostatu na maksimum (temperatura zadana 30°C przy grzaniu, 10°C przy chłodzeniu) do wyłączenia boostu. Korzysta z mechanizmu tymczasowej zmiany temperatury zadanej w Tydom.",
+    "ru": "Заставляет термостат работать на максимуме (заданная температура 30°C при отоплении, 10°C при охлаждении), пока Boost не будет выключен. Использует механизм временного изменения заданной температуры Tydom.",
+    "ko": "부스트를 끌 때까지 온도조절기를 최대로 작동시킵니다(설정 온도: 난방 30°C, 냉방 10°C). Tydom의 설정 온도 임시 변경 기능을 사용합니다.",
+    "ar": "يشغّل منظم الحرارة بأقصى قدرة (درجة الحرارة المطلوبة 30°C للتدفئة و10°C للتبريد) حتى يتم إيقاف التعزيز. يستخدم آلية Tydom للتعديل المؤقت لدرجة الحرارة المطلوبة."
   },
   "args": [
     {

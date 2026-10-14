@@ -8,10 +8,34 @@
     "local"
   ],
   "name": {
-    "en": "Delta Dore Tydom"
+    "en": "Delta Dore Tydom",
+    "nl": "Delta Dore Tydom",
+    "da": "Delta Dore Tydom",
+    "de": "Delta Dore Tydom",
+    "es": "Delta Dore Tydom",
+    "fr": "Delta Dore Tydom",
+    "it": "Delta Dore Tydom",
+    "no": "Delta Dore Tydom",
+    "sv": "Delta Dore Tydom",
+    "pl": "Delta Dore Tydom",
+    "ru": "Delta Dore Tydom",
+    "ko": "Delta Dore Tydom",
+    "ar": "Delta Dore Tydom"
   },
   "description": {
-    "en": "Local Tydom heating and lighting, set up with one button press."
+    "en": "Local Tydom heating and lighting, set up with one button press.",
+    "nl": "Lokale Tydom-verwarming en -verlichting, ingesteld met één druk op de knop.",
+    "da": "Lokal Tydom-varme og -belysning, sat op med ét tryk på en knap.",
+    "de": "Lokale Tydom-Heizung und -Beleuchtung, eingerichtet mit einem Knopfdruck.",
+    "es": "Calefacción e iluminación Tydom en local, configuradas con solo pulsar un botón.",
+    "fr": "Chauffage et éclairage Tydom en local, configurés d'une simple pression sur un bouton.",
+    "it": "Riscaldamento e illuminazione Tydom in locale, configurati premendo un solo pulsante.",
+    "no": "Lokal Tydom-varme og -belysning, satt opp med ett trykk på en knapp.",
+    "sv": "Lokal Tydom-värme och -belysning, konfigurerad med ett enda knapptryck.",
+    "pl": "Lokalne ogrzewanie i oświetlenie Tydom, konfigurowane jednym naciśnięciem przycisku.",
+    "ru": "Локальное отопление и освещение Tydom, настройка одним нажатием кнопки.",
+    "ko": "버튼 한 번으로 설정하는 로컬 Tydom 난방 및 조명.",
+    "ar": "تدفئة وإضاءة Tydom محليًا، تُعدّ بضغطة زر واحدة."
   },
   "category": [
     "climate"
@@ -56,15 +80,48 @@
         "id": "setpoint_reached",
         "title": {
           "en": "Setpoint reached (mode-aware)",
-          "nl": "Setpoint bereikt (modus-afhankelijk)"
+          "nl": "Gewenste temperatuur bereikt (volgens stand)",
+          "da": "Ønsket temperatur nået (tilstandsafhængig)",
+          "de": "Solltemperatur erreicht (modusabhängig)",
+          "es": "Temperatura objetivo alcanzada (según el modo)",
+          "fr": "Consigne atteinte (selon le mode)",
+          "it": "Temperatura impostata raggiunta (in base alla modalità)",
+          "no": "Ønsket temperatur nådd (modusavhengig)",
+          "sv": "Önskad temperatur uppnådd (lägesberoende)",
+          "pl": "Osiągnięto temperaturę zadaną (zależnie od trybu)",
+          "ru": "Заданная температура достигнута (с учётом режима)",
+          "ko": "설정 온도 도달(모드 기준)",
+          "ar": "تم بلوغ درجة الحرارة المطلوبة (حسب الوضع)"
         },
         "titleFormatted": {
           "en": "Setpoint reached — within [[tolerance]]°C tolerance",
-          "nl": "Setpoint bereikt — binnen [[tolerance]]°C tolerantie"
+          "nl": "Gewenste temperatuur bereikt — binnen [[tolerance]] °C",
+          "da": "Ønsket temperatur nået — inden for [[tolerance]]°C tolerance",
+          "de": "Solltemperatur erreicht — innerhalb von [[tolerance]]°C Toleranz",
+          "es": "Temperatura objetivo alcanzada — con [[tolerance]]°C de tolerancia",
+          "fr": "Consigne atteinte — à [[tolerance]]°C près",
+          "it": "Temperatura impostata raggiunta — entro [[tolerance]]°C di tolleranza",
+          "no": "Ønsket temperatur nådd — innenfor [[tolerance]]°C toleranse",
+          "sv": "Önskad temperatur uppnådd — inom [[tolerance]]°C tolerans",
+          "pl": "Osiągnięto temperaturę zadaną — z tolerancją [[tolerance]]°C",
+          "ru": "Заданная температура достигнута — с допуском [[tolerance]]°C",
+          "ko": "설정 온도 도달 — 허용 오차 [[tolerance]]°C 이내",
+          "ar": "تم بلوغ درجة الحرارة المطلوبة — ضمن هامش [[tolerance]]°C"
         },
         "hint": {
           "en": "MODE-AWARE. Fires when the room temperature has hit or passed the setpoint, within [tolerance]°C margin.\n\n• In HEATING mode: fires when the room has warmed up to at least (setpoint − tolerance).\n• In COOLING mode: fires when the room has cooled down to at most (setpoint + tolerance).\n• In AUTO / OFF: does NOT fire (unclear which direction is 'reached').\n\nTypical use: trigger 'Turn boost off' once the target is reached, regardless of season. Set tolerance to 0 for exact match, or e.g. 0.2°C to end boost slightly before hitting setpoint.",
-          "nl": "MODUS-AFHANKELIJK. Activeert wanneer de kamertemperatuur het setpoint heeft bereikt of gepasseerd, binnen [tolerance]°C marge."
+          "nl": "VOLGENS DE STAND. Gaat af wanneer de kamertemperatuur de gewenste temperatuur bereikt of voorbij is, binnen een marge van [tolerance] °C.\n\n• Bij VERWARMEN: wanneer de kamer opgewarmd is tot minstens (gewenste temperatuur − tolerantie).\n• Bij KOELEN: wanneer de kamer afgekoeld is tot hoogstens (gewenste temperatuur + tolerantie).\n• Bij AUTO / UIT: gaat NIET af (niet duidelijk welke richting 'bereikt' is).\n\nTypisch gebruik: 'Boost uitschakelen' zodra het doel bereikt is, in elk seizoen. Tolerantie 0 voor exact, of bv. 0,2 °C om de boost net vóór de gewenste temperatuur te stoppen.",
+          "da": "TILSTANDSAFHÆNGIG. Udløses, når rumtemperaturen har nået eller passeret den ønskede temperatur, inden for en margin på [tolerance]°C.\n\n• I tilstanden OPVARMNING: udløses, når rummet er varmet op til mindst (ønsket temperatur − tolerance).\n• I tilstanden KØLING: udløses, når rummet er kølet ned til højst (ønsket temperatur + tolerance).\n• Ved AUTO / FRA: udløses IKKE (uklart, i hvilken retning den er 'nået').\n\nTypisk brug: kør 'Slå boost fra', når målet er nået, uanset årstid. Sæt tolerancen til 0 for et præcist match, eller f.eks. 0,2°C for at stoppe boost lidt før den ønskede temperatur nås.",
+          "de": "MODUSABHÄNGIG. Wird ausgelöst, wenn die Raumtemperatur die Solltemperatur erreicht oder überschritten hat, mit [tolerance]°C Spielraum.\n\n• Im Modus HEIZEN: wird ausgelöst, wenn sich der Raum auf mindestens (Solltemperatur − Toleranz) erwärmt hat.\n• Im Modus KÜHLEN: wird ausgelöst, wenn sich der Raum auf höchstens (Solltemperatur + Toleranz) abgekühlt hat.\n• Bei AUTO / AUS: wird NICHT ausgelöst (unklar, in welche Richtung „erreicht“ gilt).\n\nTypische Verwendung: „Boost ausschalten“ auslösen, sobald das Ziel erreicht ist, unabhängig von der Jahreszeit. Toleranz 0 für eine exakte Übereinstimmung, oder z. B. 0,2°C, um den Boost kurz vor Erreichen der Solltemperatur zu beenden.",
+          "es": "SEGÚN EL MODO. Se activa cuando la temperatura de la habitación ha alcanzado o superado la temperatura objetivo, con un margen de [tolerance]°C.\n\n• En modo CALEFACCIÓN: se activa cuando la habitación se ha calentado hasta al menos (temperatura objetivo − tolerancia).\n• En modo REFRIGERACIÓN: se activa cuando la habitación se ha enfriado hasta como máximo (temperatura objetivo + tolerancia).\n• En AUTO / APAGADO: NO se activa (no está claro en qué dirección se 'alcanza').\n\nUso típico: ejecutar 'Desactivar boost' en cuanto se alcanza el objetivo, sea cual sea la estación. Pon la tolerancia en 0 para una coincidencia exacta, o p. ej. 0,2°C para terminar el boost justo antes de llegar a la temperatura objetivo.",
+          "fr": "SELON LE MODE. Se déclenche quand la température de la pièce a atteint ou dépassé la consigne, à [tolerance]°C près.\n\n• En mode CHAUFFAGE : se déclenche quand la pièce s'est réchauffée jusqu'à au moins (consigne − tolérance).\n• En mode RAFRAÎCHISSEMENT : se déclenche quand la pièce s'est rafraîchie jusqu'à au plus (consigne + tolérance).\n• En AUTO / ARRÊT : ne se déclenche PAS (le sens « atteint » n'est pas clair).\n\nUsage typique : lancer « Désactiver le boost » dès que l'objectif est atteint, quelle que soit la saison. Tolérance à 0 pour une correspondance exacte, ou p. ex. 0,2°C pour arrêter le boost juste avant d'atteindre la consigne.",
+          "it": "IN BASE ALLA MODALITÀ. Si attiva quando la temperatura della stanza ha raggiunto o superato la temperatura impostata, con un margine di [tolerance]°C.\n\n• In modalità RISCALDAMENTO: si attiva quando la stanza si è scaldata almeno fino a (temperatura impostata − tolleranza).\n• In modalità RAFFRESCAMENTO: si attiva quando la stanza si è raffreddata al massimo fino a (temperatura impostata + tolleranza).\n• In AUTO / SPENTO: NON si attiva (non è chiaro in quale direzione sia 'raggiunta').\n\nUso tipico: avviare 'Disattiva boost' appena l'obiettivo è raggiunto, in qualsiasi stagione. Imposta la tolleranza a 0 per una corrispondenza esatta, o ad es. 0,2°C per terminare il boost poco prima di raggiungere la temperatura impostata.",
+          "no": "MODUSAVHENGIG. Utløses når romtemperaturen har nådd eller passert ønsket temperatur, innenfor en margin på [tolerance]°C.\n\n• I modus OPPVARMING: utløses når rommet er varmet opp til minst (ønsket temperatur − toleranse).\n• I modus KJØLING: utløses når rommet er kjølt ned til høyst (ønsket temperatur + toleranse).\n• I AUTO / AV: utløses IKKE (uklart i hvilken retning den er 'nådd').\n\nTypisk bruk: kjør 'Slå av boost' når målet er nådd, uansett årstid. Sett toleransen til 0 for nøyaktig treff, eller f.eks. 0,2°C for å avslutte boost litt før ønsket temperatur nås.",
+          "sv": "LÄGESBEROENDE. Utlöses när rumstemperaturen har nått eller passerat önskad temperatur, inom en marginal på [tolerance]°C.\n\n• I läget VÄRME: utlöses när rummet har värmts upp till minst (önskad temperatur − tolerans).\n• I läget KYLA: utlöses när rummet har kylts ned till högst (önskad temperatur + tolerans).\n• I AUTO / AV: utlöses INTE (oklart i vilken riktning den är 'nådd').\n\nTypisk användning: kör 'Stäng av boost' när målet är nått, oavsett årstid. Sätt toleransen till 0 för exakt träff, eller t.ex. 0,2°C för att avsluta boost strax innan önskad temperatur nås.",
+          "pl": "ZALEŻNIE OD TRYBU. Uruchamia się, gdy temperatura w pomieszczeniu osiągnęła lub przekroczyła temperaturę zadaną, z marginesem [tolerance]°C.\n\n• W trybie GRZANIE: uruchamia się, gdy pomieszczenie nagrzało się do co najmniej (temperatura zadana − tolerancja).\n• W trybie CHŁODZENIE: uruchamia się, gdy pomieszczenie schłodziło się do najwyżej (temperatura zadana + tolerancja).\n• W trybie AUTO / WYŁĄCZONE: NIE uruchamia się (nie wiadomo, w którym kierunku temperatura jest 'osiągnięta').\n\nTypowe użycie: uruchom 'Wyłącz boost' po osiągnięciu celu, niezależnie od pory roku. Ustaw tolerancję na 0, aby uzyskać dokładne dopasowanie, lub np. 0,2°C, aby zakończyć boost tuż przed osiągnięciem temperatury zadanej.",
+          "ru": "С УЧЁТОМ РЕЖИМА. Срабатывает, когда температура в помещении достигла заданной температуры или прошла её, с допуском [tolerance]°C.\n\n• В режиме ОТОПЛЕНИЕ: срабатывает, когда помещение прогрелось как минимум до (заданная температура − допуск).\n• В режиме ОХЛАЖДЕНИЕ: срабатывает, когда помещение остыло как максимум до (заданная температура + допуск).\n• В режиме АВТО / ВЫКЛ.: НЕ срабатывает (неясно, в каком направлении температура «достигнута»).\n\nТипичное использование: запускать «Выключить Boost», как только цель достигнута, в любое время года. Допуск 0 — точное совпадение; например, 0,2°C — Boost завершится чуть раньше достижения заданной температуры.",
+          "ko": "모드 기준. 실내 온도가 허용 오차 [tolerance]°C 이내로 설정 온도에 도달하거나 넘어서면 실행됩니다.\n\n• 난방 모드: 실내가 최소 (설정 온도 − 허용 오차)까지 따뜻해지면 실행됩니다.\n• 냉방 모드: 실내가 최대 (설정 온도 + 허용 오차)까지 시원해지면 실행됩니다.\n• 자동 / 꺼짐: 실행되지 않습니다('도달' 방향이 불분명하기 때문).\n\n일반적인 사용: 계절과 관계없이 목표에 도달하면 '부스트 끄기'를 실행합니다. 정확히 일치시키려면 허용 오차를 0으로, 설정 온도에 도달하기 직전에 부스트를 끝내려면 예를 들어 0.2°C로 설정하세요.",
+          "ar": "حسب الوضع. يُفعَّل عندما تبلغ درجة حرارة الغرفة درجة الحرارة المطلوبة أو تتجاوزها، ضمن هامش [tolerance]°C.\n\n• في وضع التدفئة: يُفعَّل عندما تدفأ الغرفة إلى (درجة الحرارة المطلوبة − الهامش) على الأقل.\n• في وضع التبريد: يُفعَّل عندما تبرد الغرفة إلى (درجة الحرارة المطلوبة + الهامش) على الأكثر.\n• في وضع تلقائي / إيقاف: لا يُفعَّل (لأن اتجاه «البلوغ» غير واضح).\n\nالاستخدام المعتاد: تشغيل «إيقاف التعزيز» عند بلوغ الهدف، أيًّا كان الفصل. اضبط الهامش على 0 للتطابق التام، أو مثلًا 0.2°C لإنهاء التعزيز قبل بلوغ درجة الحرارة المطلوبة بقليل."
         },
         "args": [
           {
@@ -77,10 +134,33 @@
             "type": "number",
             "title": {
               "en": "Tolerance",
-              "nl": "Tolerantie"
+              "nl": "Tolerantie",
+              "da": "Tolerance",
+              "de": "Toleranz",
+              "es": "Tolerancia",
+              "fr": "Tolérance",
+              "it": "Tolleranza",
+              "no": "Toleranse",
+              "sv": "Tolerans",
+              "pl": "Tolerancja",
+              "ru": "Допуск",
+              "ko": "허용 오차",
+              "ar": "الهامش"
             },
             "placeholder": {
-              "en": "e.g. 0.1"
+              "en": "e.g. 0.1",
+              "nl": "bv. 0.1",
+              "da": "f.eks. 0.1",
+              "de": "z. B. 0.1",
+              "es": "p. ej. 0.1",
+              "fr": "ex. 0.1",
+              "it": "es. 0.1",
+              "no": "f.eks. 0.1",
+              "sv": "t.ex. 0.1",
+              "pl": "np. 0.1",
+              "ru": "напр. 0.1",
+              "ko": "예: 0.1",
+              "ar": "مثلًا 0.1"
             },
             "min": 0,
             "max": 5,
@@ -93,7 +173,18 @@
             "type": "number",
             "title": {
               "en": "Measured temperature",
-              "nl": "Gemeten temperatuur"
+              "nl": "Gemeten temperatuur",
+              "da": "Målt temperatur",
+              "de": "Gemessene Temperatur",
+              "es": "Temperatura medida",
+              "fr": "Température mesurée",
+              "it": "Temperatura misurata",
+              "no": "Målt temperatur",
+              "sv": "Uppmätt temperatur",
+              "pl": "Zmierzona temperatura",
+              "ru": "Измеренная температура",
+              "ko": "측정 온도",
+              "ar": "درجة الحرارة المقاسة"
             },
             "example": 20.1
           },
@@ -102,7 +193,18 @@
             "type": "number",
             "title": {
               "en": "Setpoint",
-              "nl": "Setpoint"
+              "nl": "Gewenste temperatuur",
+              "da": "Ønsket temperatur",
+              "de": "Solltemperatur",
+              "es": "Temperatura objetivo",
+              "fr": "Consigne",
+              "it": "Temperatura impostata",
+              "no": "Ønsket temperatur",
+              "sv": "Önskad temperatur",
+              "pl": "Temperatura zadana",
+              "ru": "Заданная температура",
+              "ko": "설정 온도",
+              "ar": "درجة الحرارة المطلوبة"
             },
             "example": 20
           },
@@ -111,7 +213,18 @@
             "type": "string",
             "title": {
               "en": "HVAC mode",
-              "nl": "HVAC modus"
+              "nl": "HVAC-stand",
+              "da": "HVAC-tilstand",
+              "de": "HVAC-Modus",
+              "es": "Modo de climatización",
+              "fr": "Mode de climatisation",
+              "it": "Modalità di climatizzazione",
+              "no": "HVAC-modus",
+              "sv": "HVAC-läge",
+              "pl": "Tryb HVAC",
+              "ru": "Режим HVAC",
+              "ko": "HVAC 모드",
+              "ar": "وضع التكييف"
             },
             "example": "HEATING"
           }
@@ -121,15 +234,48 @@
         "id": "setpoint_unmet",
         "title": {
           "en": "Cannot reach setpoint (mode-aware)",
-          "nl": "Kan setpoint niet bereiken (modus-afhankelijk)"
+          "nl": "Gewenste temperatuur niet haalbaar (volgens stand)",
+          "da": "Kan ikke nå ønsket temperatur (tilstandsafhængig)",
+          "de": "Solltemperatur nicht erreichbar (modusabhängig)",
+          "es": "No se alcanza la temperatura objetivo (según el modo)",
+          "fr": "Consigne non atteignable (selon le mode)",
+          "it": "Temperatura impostata non raggiungibile (in base alla modalità)",
+          "no": "Kan ikke nå ønsket temperatur (modusavhengig)",
+          "sv": "Kan inte nå önskad temperatur (lägesberoende)",
+          "pl": "Nie można osiągnąć temperatury zadanej (zależnie od trybu)",
+          "ru": "Не удаётся достичь заданной температуры (с учётом режима)",
+          "ko": "설정 온도에 도달할 수 없음(모드 기준)",
+          "ar": "تعذّر بلوغ درجة الحرارة المطلوبة (حسب الوضع)"
         },
         "titleFormatted": {
           "en": "Cannot reach setpoint — off by at least [[delta]]°C in the wrong direction",
-          "nl": "Kan setpoint niet bereiken — minstens [[delta]]°C in de verkeerde richting"
+          "nl": "Gewenste temperatuur niet haalbaar — minstens [[delta]] °C in de verkeerde richting",
+          "da": "Kan ikke nå ønsket temperatur — mindst [[delta]]°C i den forkerte retning",
+          "de": "Solltemperatur nicht erreichbar — mindestens [[delta]]°C in die falsche Richtung",
+          "es": "No se alcanza la temperatura objetivo — al menos [[delta]]°C en la dirección equivocada",
+          "fr": "Consigne non atteignable — écart d'au moins [[delta]]°C dans le mauvais sens",
+          "it": "Temperatura impostata non raggiungibile — scostamento di almeno [[delta]]°C nella direzione sbagliata",
+          "no": "Kan ikke nå ønsket temperatur — minst [[delta]]°C i feil retning",
+          "sv": "Kan inte nå önskad temperatur — minst [[delta]]°C åt fel håll",
+          "pl": "Nie można osiągnąć temperatury zadanej — odchylenie co najmniej [[delta]]°C w złą stronę",
+          "ru": "Не удаётся достичь заданной температуры — отклонение не менее [[delta]]°C в неверную сторону",
+          "ko": "설정 온도에 도달할 수 없음 — 반대 방향으로 [[delta]]°C 이상 벗어남",
+          "ar": "تعذّر بلوغ درجة الحرارة المطلوبة — انحراف [[delta]]°C على الأقل في الاتجاه الخاطئ"
         },
         "hint": {
           "en": "MODE-AWARE. Fires when the room temperature is at least [delta]°C off the setpoint in the direction the HVAC is failing.\n\n• In HEATING mode: fires when the room is colder than (setpoint − delta).\n• In COOLING mode: fires when the room is warmer than (setpoint + delta).\n• In AUTO / OFF: does NOT fire (unclear which direction is 'wrong').\n\nTypical use: trigger 'Turn boost on' when the HVAC is falling behind, regardless of season.",
-          "nl": "MODUS-AFHANKELIJK. Activeert wanneer de kamertemperatuur minstens [delta]°C naast het setpoint zit in de richting waarin de HVAC faalt.\n\n• In VERWARMEN: activeert wanneer kamer kouder is dan (setpoint − delta).\n• In KOELEN: activeert wanneer kamer warmer is dan (setpoint + delta).\n• In AUTO / UIT: activeert NIET."
+          "nl": "VOLGENS DE STAND. Gaat af wanneer de kamertemperatuur minstens [delta] °C van de gewenste temperatuur afwijkt in de richting waarin de verwarming of koeling tekortschiet.\n\n• Bij VERWARMEN: wanneer de kamer kouder is dan (gewenste temperatuur − delta).\n• Bij KOELEN: wanneer de kamer warmer is dan (gewenste temperatuur + delta).\n• Bij AUTO / UIT: gaat NIET af (niet duidelijk welke richting 'verkeerd' is).\n\nTypisch gebruik: 'Boost inschakelen' wanneer de verwarming of koeling achterop raakt, in elk seizoen.",
+          "da": "TILSTANDSAFHÆNGIG. Udløses, når rumtemperaturen ligger mindst [delta]°C fra den ønskede temperatur i den retning, hvor varmen/kølingen ikke slår til.\n\n• I tilstanden OPVARMNING: udløses, når rummet er koldere end (ønsket temperatur − delta).\n• I tilstanden KØLING: udløses, når rummet er varmere end (ønsket temperatur + delta).\n• Ved AUTO / FRA: udløses IKKE (uklart, hvilken retning der er 'forkert').\n\nTypisk brug: kør 'Slå boost til', når varmen/kølingen halter bagefter, uanset årstid.",
+          "de": "MODUSABHÄNGIG. Wird ausgelöst, wenn die Raumtemperatur mindestens [delta]°C von der Solltemperatur abweicht, und zwar in der Richtung, in der Heizung/Kühlung nicht nachkommt.\n\n• Im Modus HEIZEN: wird ausgelöst, wenn der Raum kälter ist als (Solltemperatur − Delta).\n• Im Modus KÜHLEN: wird ausgelöst, wenn der Raum wärmer ist als (Solltemperatur + Delta).\n• Bei AUTO / AUS: wird NICHT ausgelöst (unklar, welche Richtung „falsch“ ist).\n\nTypische Verwendung: „Boost einschalten“ auslösen, wenn Heizung/Kühlung hinterherhinkt, unabhängig von der Jahreszeit.",
+          "es": "SEGÚN EL MODO. Se activa cuando la temperatura de la habitación se aleja al menos [delta]°C de la temperatura objetivo en la dirección en la que la climatización no da abasto.\n\n• En modo CALEFACCIÓN: se activa cuando la habitación está más fría que (temperatura objetivo − delta).\n• En modo REFRIGERACIÓN: se activa cuando la habitación está más caliente que (temperatura objetivo + delta).\n• En AUTO / APAGADO: NO se activa (no está claro qué dirección es la 'equivocada').\n\nUso típico: ejecutar 'Activar boost' cuando la climatización se queda atrás, sea cual sea la estación.",
+          "fr": "SELON LE MODE. Se déclenche quand la température de la pièce s'écarte d'au moins [delta]°C de la consigne, dans le sens où le chauffage / la climatisation n'arrive pas à suivre.\n\n• En mode CHAUFFAGE : se déclenche quand la pièce est plus froide que (consigne − delta).\n• En mode RAFRAÎCHISSEMENT : se déclenche quand la pièce est plus chaude que (consigne + delta).\n• En AUTO / ARRÊT : ne se déclenche PAS (le « mauvais » sens n'est pas clair).\n\nUsage typique : lancer « Activer le boost » quand le chauffage / la climatisation prend du retard, quelle que soit la saison.",
+          "it": "IN BASE ALLA MODALITÀ. Si attiva quando la temperatura della stanza si discosta di almeno [delta]°C dalla temperatura impostata, nella direzione in cui l'impianto non riesce a tenere il passo.\n\n• In modalità RISCALDAMENTO: si attiva quando la stanza è più fredda di (temperatura impostata − delta).\n• In modalità RAFFRESCAMENTO: si attiva quando la stanza è più calda di (temperatura impostata + delta).\n• In AUTO / SPENTO: NON si attiva (non è chiaro quale direzione sia 'sbagliata').\n\nUso tipico: avviare 'Attiva boost' quando l'impianto resta indietro, in qualsiasi stagione.",
+          "no": "MODUSAVHENGIG. Utløses når romtemperaturen ligger minst [delta]°C fra ønsket temperatur i den retningen der varme/kjøling ikke henger med.\n\n• I modus OPPVARMING: utløses når rommet er kaldere enn (ønsket temperatur − delta).\n• I modus KJØLING: utløses når rommet er varmere enn (ønsket temperatur + delta).\n• I AUTO / AV: utløses IKKE (uklart hvilken retning som er 'feil').\n\nTypisk bruk: kjør 'Slå på boost' når varme/kjøling henger etter, uansett årstid.",
+          "sv": "LÄGESBEROENDE. Utlöses när rumstemperaturen ligger minst [delta]°C från önskad temperatur åt det håll där värmen/kylan inte räcker till.\n\n• I läget VÄRME: utlöses när rummet är kallare än (önskad temperatur − delta).\n• I läget KYLA: utlöses när rummet är varmare än (önskad temperatur + delta).\n• I AUTO / AV: utlöses INTE (oklart vilket håll som är 'fel').\n\nTypisk användning: kör 'Slå på boost' när värmen/kylan inte hänger med, oavsett årstid.",
+          "pl": "ZALEŻNIE OD TRYBU. Uruchamia się, gdy temperatura w pomieszczeniu odbiega o co najmniej [delta]°C od temperatury zadanej w kierunku, w którym ogrzewanie/chłodzenie nie nadąża.\n\n• W trybie GRZANIE: uruchamia się, gdy w pomieszczeniu jest zimniej niż (temperatura zadana − delta).\n• W trybie CHŁODZENIE: uruchamia się, gdy w pomieszczeniu jest cieplej niż (temperatura zadana + delta).\n• W trybie AUTO / WYŁĄCZONE: NIE uruchamia się (nie wiadomo, który kierunek jest 'zły').\n\nTypowe użycie: uruchom 'Włącz boost', gdy ogrzewanie/chłodzenie nie nadąża, niezależnie od pory roku.",
+          "ru": "С УЧЁТОМ РЕЖИМА. Срабатывает, когда температура в помещении отклоняется от заданной температуры не менее чем на [delta]°C в ту сторону, в которой система не справляется.\n\n• В режиме ОТОПЛЕНИЕ: срабатывает, когда в помещении холоднее, чем (заданная температура − дельта).\n• В режиме ОХЛАЖДЕНИЕ: срабатывает, когда в помещении теплее, чем (заданная температура + дельта).\n• В режиме АВТО / ВЫКЛ.: НЕ срабатывает (неясно, какое направление «неверное»).\n\nТипичное использование: запускать «Включить Boost», когда система не справляется, в любое время года.",
+          "ko": "모드 기준. 실내 온도가 냉난방이 따라가지 못하는 방향으로 설정 온도에서 [delta]°C 이상 벗어나면 실행됩니다.\n\n• 난방 모드: 실내가 (설정 온도 − 차이)보다 추우면 실행됩니다.\n• 냉방 모드: 실내가 (설정 온도 + 차이)보다 더우면 실행됩니다.\n• 자동 / 꺼짐: 실행되지 않습니다('잘못된' 방향이 불분명하기 때문).\n\n일반적인 사용: 계절과 관계없이 냉난방이 뒤처질 때 '부스트 켜기'를 실행합니다.",
+          "ar": "حسب الوضع. يُفعَّل عندما تبتعد درجة حرارة الغرفة [delta]°C على الأقل عن درجة الحرارة المطلوبة في الاتجاه الذي يعجز فيه نظام التدفئة أو التبريد.\n\n• في وضع التدفئة: يُفعَّل عندما تكون الغرفة أبرد من (درجة الحرارة المطلوبة − الفرق).\n• في وضع التبريد: يُفعَّل عندما تكون الغرفة أدفأ من (درجة الحرارة المطلوبة + الفرق).\n• في وضع تلقائي / إيقاف: لا يُفعَّل (لأن الاتجاه «الخاطئ» غير واضح).\n\nالاستخدام المعتاد: تشغيل «تشغيل التعزيز» عندما يتأخر نظام التدفئة أو التبريد، أيًّا كان الفصل."
         },
         "args": [
           {
@@ -142,10 +288,33 @@
             "type": "number",
             "title": {
               "en": "Shortfall",
-              "nl": "Tekort"
+              "nl": "Tekort",
+              "da": "Afvigelse",
+              "de": "Abweichung",
+              "es": "Desviación",
+              "fr": "Écart",
+              "it": "Scostamento",
+              "no": "Avvik",
+              "sv": "Avvikelse",
+              "pl": "Odchylenie",
+              "ru": "Отклонение",
+              "ko": "편차",
+              "ar": "الانحراف"
             },
             "placeholder": {
-              "en": "e.g. 1"
+              "en": "e.g. 1",
+              "nl": "bv. 1",
+              "da": "f.eks. 1",
+              "de": "z. B. 1",
+              "es": "p. ej. 1",
+              "fr": "ex. 1",
+              "it": "es. 1",
+              "no": "f.eks. 1",
+              "sv": "t.ex. 1",
+              "pl": "np. 1",
+              "ru": "напр. 1",
+              "ko": "예: 1",
+              "ar": "مثلًا 1"
             },
             "min": 0.1,
             "max": 15,
@@ -158,7 +327,18 @@
             "type": "number",
             "title": {
               "en": "Measured temperature",
-              "nl": "Gemeten temperatuur"
+              "nl": "Gemeten temperatuur",
+              "da": "Målt temperatur",
+              "de": "Gemessene Temperatur",
+              "es": "Temperatura medida",
+              "fr": "Température mesurée",
+              "it": "Temperatura misurata",
+              "no": "Målt temperatur",
+              "sv": "Uppmätt temperatur",
+              "pl": "Zmierzona temperatura",
+              "ru": "Измеренная температура",
+              "ko": "측정 온도",
+              "ar": "درجة الحرارة المقاسة"
             },
             "example": 18.5
           },
@@ -167,7 +347,18 @@
             "type": "number",
             "title": {
               "en": "Setpoint",
-              "nl": "Setpoint"
+              "nl": "Gewenste temperatuur",
+              "da": "Ønsket temperatur",
+              "de": "Solltemperatur",
+              "es": "Temperatura objetivo",
+              "fr": "Consigne",
+              "it": "Temperatura impostata",
+              "no": "Ønsket temperatur",
+              "sv": "Önskad temperatur",
+              "pl": "Temperatura zadana",
+              "ru": "Заданная температура",
+              "ko": "설정 온도",
+              "ar": "درجة الحرارة المطلوبة"
             },
             "example": 20
           },
@@ -176,7 +367,18 @@
             "type": "number",
             "title": {
               "en": "Shortfall (°C)",
-              "nl": "Tekort (°C)"
+              "nl": "Tekort (°C)",
+              "da": "Afvigelse (°C)",
+              "de": "Abweichung (°C)",
+              "es": "Desviación (°C)",
+              "fr": "Écart (°C)",
+              "it": "Scostamento (°C)",
+              "no": "Avvik (°C)",
+              "sv": "Avvikelse (°C)",
+              "pl": "Odchylenie (°C)",
+              "ru": "Отклонение (°C)",
+              "ko": "편차(°C)",
+              "ar": "الانحراف (°C)"
             },
             "example": 1.5
           },
@@ -185,7 +387,18 @@
             "type": "string",
             "title": {
               "en": "HVAC mode",
-              "nl": "HVAC modus"
+              "nl": "HVAC-stand",
+              "da": "HVAC-tilstand",
+              "de": "HVAC-Modus",
+              "es": "Modo de climatización",
+              "fr": "Mode de climatisation",
+              "it": "Modalità di climatizzazione",
+              "no": "HVAC-modus",
+              "sv": "HVAC-läge",
+              "pl": "Tryb HVAC",
+              "ru": "Режим HVAC",
+              "ko": "HVAC 모드",
+              "ar": "وضع التكييف"
             },
             "example": "HEATING"
           }
@@ -195,15 +408,48 @@
         "id": "temp_above_setpoint",
         "title": {
           "en": "Temperature is above setpoint",
-          "nl": "Temperatuur is boven setpoint"
+          "nl": "Temperatuur is boven de gewenste temperatuur",
+          "da": "Temperaturen er over ønsket temperatur",
+          "de": "Temperatur liegt über der Solltemperatur",
+          "es": "La temperatura está por encima de la temperatura objetivo",
+          "fr": "La température est au-dessus de la consigne",
+          "it": "La temperatura è sopra la temperatura impostata",
+          "no": "Temperaturen er over ønsket temperatur",
+          "sv": "Temperaturen är över önskad temperatur",
+          "pl": "Temperatura jest powyżej temperatury zadanej",
+          "ru": "Температура выше заданной",
+          "ko": "온도가 설정 온도보다 높음",
+          "ar": "درجة الحرارة أعلى من المطلوبة"
         },
         "titleFormatted": {
           "en": "Temperature is at least [[delta]]°C above setpoint",
-          "nl": "Temperatuur is minstens [[delta]]°C boven setpoint"
+          "nl": "Temperatuur is minstens [[delta]] °C boven de gewenste temperatuur",
+          "da": "Temperaturen er mindst [[delta]]°C over ønsket temperatur",
+          "de": "Temperatur liegt mindestens [[delta]]°C über der Solltemperatur",
+          "es": "La temperatura está al menos [[delta]]°C por encima de la temperatura objetivo",
+          "fr": "La température est d'au moins [[delta]]°C au-dessus de la consigne",
+          "it": "La temperatura è di almeno [[delta]]°C sopra la temperatura impostata",
+          "no": "Temperaturen er minst [[delta]]°C over ønsket temperatur",
+          "sv": "Temperaturen är minst [[delta]]°C över önskad temperatur",
+          "pl": "Temperatura jest co najmniej [[delta]]°C powyżej temperatury zadanej",
+          "ru": "Температура выше заданной не менее чем на [[delta]]°C",
+          "ko": "온도가 설정 온도보다 [[delta]]°C 이상 높음",
+          "ar": "درجة الحرارة أعلى من المطلوبة بمقدار [[delta]]°C على الأقل"
         },
         "hint": {
           "en": "Fires when the measured room temperature rises at or above (setpoint + delta). Evaluated on every temperature or setpoint update the thermostat reports.",
-          "nl": "Activeert wanneer de gemeten kamertemperatuur boven (setpoint + delta) komt. Geëvalueerd bij elke temperatuur- of setpoint-update van de thermostaat."
+          "nl": "Gaat af wanneer de gemeten kamertemperatuur stijgt tot op of boven (gewenste temperatuur + delta). Gecontroleerd bij elke temperatuur of gewenste temperatuur die de thermostaat doorgeeft.",
+          "da": "Udløses, når den målte rumtemperatur stiger til eller over (ønsket temperatur + delta). Kontrolleres ved hver opdatering af temperatur eller ønsket temperatur fra termostaten.",
+          "de": "Wird ausgelöst, wenn die gemessene Raumtemperatur auf oder über (Solltemperatur + Delta) steigt. Wird bei jeder Temperatur- oder Solltemperatur-Meldung des Thermostats geprüft.",
+          "es": "Se activa cuando la temperatura medida de la habitación sube hasta (temperatura objetivo + delta) o más. Se evalúa con cada actualización de temperatura o de temperatura objetivo que envía el termostato.",
+          "fr": "Se déclenche quand la température mesurée de la pièce atteint ou dépasse (consigne + delta). Vérifié à chaque mise à jour de température ou de consigne envoyée par le thermostat.",
+          "it": "Si attiva quando la temperatura misurata della stanza sale fino a (temperatura impostata + delta) o oltre. Viene valutato a ogni aggiornamento di temperatura o di temperatura impostata inviato dal termostato.",
+          "no": "Utløses når den målte romtemperaturen stiger til eller over (ønsket temperatur + delta). Kontrolleres ved hver oppdatering av temperatur eller ønsket temperatur fra termostaten.",
+          "sv": "Utlöses när den uppmätta rumstemperaturen stiger till eller över (önskad temperatur + delta). Kontrolleras vid varje uppdatering av temperatur eller önskad temperatur från termostaten.",
+          "pl": "Uruchamia się, gdy zmierzona temperatura w pomieszczeniu wzrośnie do (temperatura zadana + delta) lub wyżej. Sprawdzane przy każdej aktualizacji temperatury lub temperatury zadanej zgłaszanej przez termostat.",
+          "ru": "Срабатывает, когда измеренная температура в помещении поднимается до (заданная температура + дельта) или выше. Проверяется при каждом обновлении температуры или заданной температуры от термостата.",
+          "ko": "측정된 실내 온도가 (설정 온도 + 차이) 이상으로 올라가면 실행됩니다. 온도조절기가 온도나 설정 온도를 보고할 때마다 확인합니다.",
+          "ar": "يُفعَّل عندما ترتفع درجة حرارة الغرفة المقاسة إلى (درجة الحرارة المطلوبة + الفرق) أو أعلى. يُفحص عند كل تحديث لدرجة الحرارة أو لدرجة الحرارة المطلوبة يرسله منظم الحرارة."
         },
         "args": [
           {
@@ -216,10 +462,33 @@
             "type": "number",
             "title": {
               "en": "Delta",
-              "nl": "Verschil"
+              "nl": "Verschil",
+              "da": "Forskel",
+              "de": "Differenz",
+              "es": "Diferencia",
+              "fr": "Écart",
+              "it": "Differenza",
+              "no": "Differanse",
+              "sv": "Skillnad",
+              "pl": "Różnica",
+              "ru": "Разница",
+              "ko": "차이",
+              "ar": "الفرق"
             },
             "placeholder": {
-              "en": "e.g. 2"
+              "en": "e.g. 2",
+              "nl": "bv. 2",
+              "da": "f.eks. 2",
+              "de": "z. B. 2",
+              "es": "p. ej. 2",
+              "fr": "ex. 2",
+              "it": "es. 2",
+              "no": "f.eks. 2",
+              "sv": "t.ex. 2",
+              "pl": "np. 2",
+              "ru": "напр. 2",
+              "ko": "예: 2",
+              "ar": "مثلًا 2"
             },
             "min": 0.1,
             "max": 15,
@@ -232,7 +501,18 @@
             "type": "number",
             "title": {
               "en": "Measured temperature",
-              "nl": "Gemeten temperatuur"
+              "nl": "Gemeten temperatuur",
+              "da": "Målt temperatur",
+              "de": "Gemessene Temperatur",
+              "es": "Temperatura medida",
+              "fr": "Température mesurée",
+              "it": "Temperatura misurata",
+              "no": "Målt temperatur",
+              "sv": "Uppmätt temperatur",
+              "pl": "Zmierzona temperatura",
+              "ru": "Измеренная температура",
+              "ko": "측정 온도",
+              "ar": "درجة الحرارة المقاسة"
             },
             "example": 22.5
           },
@@ -241,7 +521,18 @@
             "type": "number",
             "title": {
               "en": "Setpoint",
-              "nl": "Setpoint"
+              "nl": "Gewenste temperatuur",
+              "da": "Ønsket temperatur",
+              "de": "Solltemperatur",
+              "es": "Temperatura objetivo",
+              "fr": "Consigne",
+              "it": "Temperatura impostata",
+              "no": "Ønsket temperatur",
+              "sv": "Önskad temperatur",
+              "pl": "Temperatura zadana",
+              "ru": "Заданная температура",
+              "ko": "설정 온도",
+              "ar": "درجة الحرارة المطلوبة"
             },
             "example": 20
           },
@@ -250,7 +541,18 @@
             "type": "number",
             "title": {
               "en": "Difference (°C)",
-              "nl": "Verschil (°C)"
+              "nl": "Verschil (°C)",
+              "da": "Forskel (°C)",
+              "de": "Differenz (°C)",
+              "es": "Diferencia (°C)",
+              "fr": "Écart (°C)",
+              "it": "Differenza (°C)",
+              "no": "Differanse (°C)",
+              "sv": "Skillnad (°C)",
+              "pl": "Różnica (°C)",
+              "ru": "Разница (°C)",
+              "ko": "차이(°C)",
+              "ar": "الفرق (°C)"
             },
             "example": 2.5
           }
@@ -260,15 +562,48 @@
         "id": "temp_below_setpoint",
         "title": {
           "en": "Temperature is below setpoint",
-          "nl": "Temperatuur is onder setpoint"
+          "nl": "Temperatuur is onder de gewenste temperatuur",
+          "da": "Temperaturen er under ønsket temperatur",
+          "de": "Temperatur liegt unter der Solltemperatur",
+          "es": "La temperatura está por debajo de la temperatura objetivo",
+          "fr": "La température est en dessous de la consigne",
+          "it": "La temperatura è sotto la temperatura impostata",
+          "no": "Temperaturen er under ønsket temperatur",
+          "sv": "Temperaturen är under önskad temperatur",
+          "pl": "Temperatura jest poniżej temperatury zadanej",
+          "ru": "Температура ниже заданной",
+          "ko": "온도가 설정 온도보다 낮음",
+          "ar": "درجة الحرارة أدنى من المطلوبة"
         },
         "titleFormatted": {
           "en": "Temperature is at least [[delta]]°C below setpoint",
-          "nl": "Temperatuur is minstens [[delta]]°C onder setpoint"
+          "nl": "Temperatuur is minstens [[delta]] °C onder de gewenste temperatuur",
+          "da": "Temperaturen er mindst [[delta]]°C under ønsket temperatur",
+          "de": "Temperatur liegt mindestens [[delta]]°C unter der Solltemperatur",
+          "es": "La temperatura está al menos [[delta]]°C por debajo de la temperatura objetivo",
+          "fr": "La température est d'au moins [[delta]]°C en dessous de la consigne",
+          "it": "La temperatura è di almeno [[delta]]°C sotto la temperatura impostata",
+          "no": "Temperaturen er minst [[delta]]°C under ønsket temperatur",
+          "sv": "Temperaturen är minst [[delta]]°C under önskad temperatur",
+          "pl": "Temperatura jest co najmniej [[delta]]°C poniżej temperatury zadanej",
+          "ru": "Температура ниже заданной не менее чем на [[delta]]°C",
+          "ko": "온도가 설정 온도보다 [[delta]]°C 이상 낮음",
+          "ar": "درجة الحرارة أدنى من المطلوبة بمقدار [[delta]]°C على الأقل"
         },
         "hint": {
           "en": "Fires when the measured room temperature falls at or below (setpoint − delta). Evaluated on every temperature or setpoint update the thermostat reports.",
-          "nl": "Activeert wanneer de gemeten kamertemperatuur onder (setpoint − delta) komt. Geëvalueerd bij elke temperatuur- of setpoint-update van de thermostaat."
+          "nl": "Gaat af wanneer de gemeten kamertemperatuur daalt tot op of onder (gewenste temperatuur − delta). Gecontroleerd bij elke temperatuur of gewenste temperatuur die de thermostaat doorgeeft.",
+          "da": "Udløses, når den målte rumtemperatur falder til eller under (ønsket temperatur − delta). Kontrolleres ved hver opdatering af temperatur eller ønsket temperatur fra termostaten.",
+          "de": "Wird ausgelöst, wenn die gemessene Raumtemperatur auf oder unter (Solltemperatur − Delta) fällt. Wird bei jeder Temperatur- oder Solltemperatur-Meldung des Thermostats geprüft.",
+          "es": "Se activa cuando la temperatura medida de la habitación baja hasta (temperatura objetivo − delta) o menos. Se evalúa con cada actualización de temperatura o de temperatura objetivo que envía el termostato.",
+          "fr": "Se déclenche quand la température mesurée de la pièce descend à (consigne − delta) ou en dessous. Vérifié à chaque mise à jour de température ou de consigne envoyée par le thermostat.",
+          "it": "Si attiva quando la temperatura misurata della stanza scende fino a (temperatura impostata − delta) o sotto. Viene valutato a ogni aggiornamento di temperatura o di temperatura impostata inviato dal termostato.",
+          "no": "Utløses når den målte romtemperaturen faller til eller under (ønsket temperatur − delta). Kontrolleres ved hver oppdatering av temperatur eller ønsket temperatur fra termostaten.",
+          "sv": "Utlöses när den uppmätta rumstemperaturen sjunker till eller under (önskad temperatur − delta). Kontrolleras vid varje uppdatering av temperatur eller önskad temperatur från termostaten.",
+          "pl": "Uruchamia się, gdy zmierzona temperatura w pomieszczeniu spadnie do (temperatura zadana − delta) lub niżej. Sprawdzane przy każdej aktualizacji temperatury lub temperatury zadanej zgłaszanej przez termostat.",
+          "ru": "Срабатывает, когда измеренная температура в помещении опускается до (заданная температура − дельта) или ниже. Проверяется при каждом обновлении температуры или заданной температуры от термостата.",
+          "ko": "측정된 실내 온도가 (설정 온도 − 차이) 이하로 내려가면 실행됩니다. 온도조절기가 온도나 설정 온도를 보고할 때마다 확인합니다.",
+          "ar": "يُفعَّل عندما تنخفض درجة حرارة الغرفة المقاسة إلى (درجة الحرارة المطلوبة − الفرق) أو أدنى. يُفحص عند كل تحديث لدرجة الحرارة أو لدرجة الحرارة المطلوبة يرسله منظم الحرارة."
         },
         "args": [
           {
@@ -281,10 +616,33 @@
             "type": "number",
             "title": {
               "en": "Delta",
-              "nl": "Verschil"
+              "nl": "Verschil",
+              "da": "Forskel",
+              "de": "Differenz",
+              "es": "Diferencia",
+              "fr": "Écart",
+              "it": "Differenza",
+              "no": "Differanse",
+              "sv": "Skillnad",
+              "pl": "Różnica",
+              "ru": "Разница",
+              "ko": "차이",
+              "ar": "الفرق"
             },
             "placeholder": {
-              "en": "e.g. 2"
+              "en": "e.g. 2",
+              "nl": "bv. 2",
+              "da": "f.eks. 2",
+              "de": "z. B. 2",
+              "es": "p. ej. 2",
+              "fr": "ex. 2",
+              "it": "es. 2",
+              "no": "f.eks. 2",
+              "sv": "t.ex. 2",
+              "pl": "np. 2",
+              "ru": "напр. 2",
+              "ko": "예: 2",
+              "ar": "مثلًا 2"
             },
             "min": 0.1,
             "max": 15,
@@ -297,7 +655,18 @@
             "type": "number",
             "title": {
               "en": "Measured temperature",
-              "nl": "Gemeten temperatuur"
+              "nl": "Gemeten temperatuur",
+              "da": "Målt temperatur",
+              "de": "Gemessene Temperatur",
+              "es": "Temperatura medida",
+              "fr": "Température mesurée",
+              "it": "Temperatura misurata",
+              "no": "Målt temperatur",
+              "sv": "Uppmätt temperatur",
+              "pl": "Zmierzona temperatura",
+              "ru": "Измеренная температура",
+              "ko": "측정 온도",
+              "ar": "درجة الحرارة المقاسة"
             },
             "example": 18.5
           },
@@ -306,7 +675,18 @@
             "type": "number",
             "title": {
               "en": "Setpoint",
-              "nl": "Setpoint"
+              "nl": "Gewenste temperatuur",
+              "da": "Ønsket temperatur",
+              "de": "Solltemperatur",
+              "es": "Temperatura objetivo",
+              "fr": "Consigne",
+              "it": "Temperatura impostata",
+              "no": "Ønsket temperatur",
+              "sv": "Önskad temperatur",
+              "pl": "Temperatura zadana",
+              "ru": "Заданная температура",
+              "ko": "설정 온도",
+              "ar": "درجة الحرارة المطلوبة"
             },
             "example": 20
           },
@@ -315,7 +695,18 @@
             "type": "number",
             "title": {
               "en": "Difference (°C)",
-              "nl": "Verschil (°C)"
+              "nl": "Verschil (°C)",
+              "da": "Forskel (°C)",
+              "de": "Differenz (°C)",
+              "es": "Diferencia (°C)",
+              "fr": "Écart (°C)",
+              "it": "Differenza (°C)",
+              "no": "Differanse (°C)",
+              "sv": "Skillnad (°C)",
+              "pl": "Różnica (°C)",
+              "ru": "Разница (°C)",
+              "ko": "차이(°C)",
+              "ar": "الفرق (°C)"
             },
             "example": 1.5
           }
@@ -327,15 +718,48 @@
         "id": "boost_off",
         "title": {
           "en": "Turn boost off",
-          "nl": "Boost uitschakelen"
+          "nl": "Boost uitschakelen",
+          "da": "Slå boost fra",
+          "de": "Boost ausschalten",
+          "es": "Desactivar boost",
+          "fr": "Désactiver le boost",
+          "it": "Disattiva boost",
+          "no": "Slå av boost",
+          "sv": "Stäng av boost",
+          "pl": "Wyłącz boost",
+          "ru": "Выключить Boost",
+          "ko": "부스트 끄기",
+          "ar": "إيقاف التعزيز"
         },
         "titleFormatted": {
           "en": "Turn boost off",
-          "nl": "Boost uitschakelen"
+          "nl": "Boost uitschakelen",
+          "da": "Slå boost fra",
+          "de": "Boost ausschalten",
+          "es": "Desactivar boost",
+          "fr": "Désactiver le boost",
+          "it": "Disattiva boost",
+          "no": "Slå av boost",
+          "sv": "Stäng av boost",
+          "pl": "Wyłącz boost",
+          "ru": "Выключить Boost",
+          "ko": "부스트 끄기",
+          "ar": "إيقاف التعزيز"
         },
         "hint": {
           "en": "Cancels the thermostat boost (clears the setpoint derogation) so the normal schedule / setpoint resumes.",
-          "nl": "Annuleert de thermostaat boost zodat het normale schema / setpoint hervat wordt."
+          "nl": "Annuleert de boost van de thermostaat (wist de tijdelijke afwijking van de gewenste temperatuur), zodat het normale programma of de gewone gewenste temperatuur weer geldt.",
+          "da": "Annullerer termostatens boost (fjerner den midlertidige ændring af ønsket temperatur), så det normale program / den ønskede temperatur genoptages.",
+          "de": "Beendet den Boost des Thermostats (hebt die Abweichung von der Solltemperatur auf), sodass der normale Zeitplan bzw. die normale Solltemperatur wieder gilt.",
+          "es": "Cancela el boost del termostato (anula la derogación de la temperatura objetivo) para que se reanuden la programación / la temperatura objetivo normales.",
+          "fr": "Annule le boost du thermostat (supprime la dérogation de consigne) pour revenir à la programmation / consigne normale.",
+          "it": "Annulla il boost del termostato (elimina la deroga della temperatura impostata) così riprendono il programma / la temperatura impostata normali.",
+          "no": "Avbryter termostatens boost (fjerner det midlertidige avviket fra ønsket temperatur), slik at vanlig program / ønsket temperatur gjenopptas.",
+          "sv": "Avbryter termostatens boost (tar bort den tillfälliga avvikelsen från önskad temperatur) så att det vanliga schemat / den önskade temperaturen återupptas.",
+          "pl": "Anuluje boost termostatu (usuwa tymczasową zmianę temperatury zadanej), dzięki czemu wraca normalny harmonogram / temperatura zadana.",
+          "ru": "Отменяет Boost термостата (снимает временное изменение заданной температуры), чтобы вернуться к обычному расписанию / заданной температуре.",
+          "ko": "온도조절기 부스트를 취소하여(설정 온도 임시 변경 해제) 일반 일정 / 설정 온도로 돌아갑니다.",
+          "ar": "يلغي التعزيز في منظم الحرارة (يزيل التعديل المؤقت لدرجة الحرارة المطلوبة) ليعود الجدول / درجة الحرارة المطلوبة المعتادة."
         },
         "args": [
           {
@@ -349,15 +773,48 @@
         "id": "boost_on",
         "title": {
           "en": "Turn boost on",
-          "nl": "Boost inschakelen"
+          "nl": "Boost inschakelen",
+          "da": "Slå boost til",
+          "de": "Boost einschalten",
+          "es": "Activar boost",
+          "fr": "Activer le boost",
+          "it": "Attiva boost",
+          "no": "Slå på boost",
+          "sv": "Slå på boost",
+          "pl": "Włącz boost",
+          "ru": "Включить Boost",
+          "ko": "부스트 켜기",
+          "ar": "تشغيل التعزيز"
         },
         "titleFormatted": {
           "en": "Turn boost on",
-          "nl": "Boost inschakelen"
+          "nl": "Boost inschakelen",
+          "da": "Slå boost til",
+          "de": "Boost einschalten",
+          "es": "Activar boost",
+          "fr": "Activer le boost",
+          "it": "Attiva boost",
+          "no": "Slå på boost",
+          "sv": "Slå på boost",
+          "pl": "Włącz boost",
+          "ru": "Включить Boost",
+          "ko": "부스트 켜기",
+          "ar": "تشغيل التعزيز"
         },
         "hint": {
           "en": "Forces the thermostat to run at max (setpoint 30°C for heating, 10°C for cooling) until boost is turned off. Uses the Tydom setpoint-derogation mechanism.",
-          "nl": "Laat de thermostaat op max draaien (setpoint 30°C voor verwarmen, 10°C voor koelen) tot boost uit wordt gezet. Gebruikt het Tydom setpoint-derogation mechanisme."
+          "nl": "Laat de thermostaat op maximum draaien (gewenste temperatuur 30 °C bij verwarmen, 10 °C bij koelen) tot de boost uitgezet wordt. Gebruikt de tijdelijke afwijking van de Tydom.",
+          "da": "Lader termostaten køre på maks. (ønsket temperatur 30°C ved opvarmning, 10°C ved køling), indtil boost slås fra. Bruger Tydoms midlertidige ændring af den ønskede temperatur.",
+          "de": "Lässt das Thermostat auf Maximum laufen (Solltemperatur 30°C beim Heizen, 10°C beim Kühlen), bis der Boost ausgeschaltet wird. Nutzt die Tydom-Funktion zur vorübergehenden Abweichung von der Solltemperatur.",
+          "es": "Hace funcionar el termostato al máximo (temperatura objetivo 30°C en calefacción, 10°C en refrigeración) hasta que se desactive el boost. Usa el mecanismo de derogación de temperatura objetivo de Tydom.",
+          "fr": "Fait tourner le thermostat au maximum (consigne 30°C en chauffage, 10°C en rafraîchissement) jusqu'à la désactivation du boost. Utilise le mécanisme de dérogation de consigne de Tydom.",
+          "it": "Fa funzionare il termostato al massimo (temperatura impostata 30°C in riscaldamento, 10°C in raffrescamento) finché il boost non viene disattivato. Usa il meccanismo di deroga della temperatura impostata di Tydom.",
+          "no": "Lar termostaten gå på maks (ønsket temperatur 30°C ved oppvarming, 10°C ved kjøling) til boost slås av. Bruker Tydoms midlertidige avvik fra ønsket temperatur.",
+          "sv": "Låter termostaten gå på max (önskad temperatur 30°C vid värme, 10°C vid kyla) tills boost stängs av. Använder Tydoms funktion för tillfällig avvikelse från önskad temperatur.",
+          "pl": "Utrzymuje pracę termostatu na maksimum (temperatura zadana 30°C przy grzaniu, 10°C przy chłodzeniu) do wyłączenia boostu. Korzysta z mechanizmu tymczasowej zmiany temperatury zadanej w Tydom.",
+          "ru": "Заставляет термостат работать на максимуме (заданная температура 30°C при отоплении, 10°C при охлаждении), пока Boost не будет выключен. Использует механизм временного изменения заданной температуры Tydom.",
+          "ko": "부스트를 끌 때까지 온도조절기를 최대로 작동시킵니다(설정 온도: 난방 30°C, 냉방 10°C). Tydom의 설정 온도 임시 변경 기능을 사용합니다.",
+          "ar": "يشغّل منظم الحرارة بأقصى قدرة (درجة الحرارة المطلوبة 30°C للتدفئة و10°C للتبريد) حتى يتم إيقاف التعزيز. يستخدم آلية Tydom للتعديل المؤقت لدرجة الحرارة المطلوبة."
         },
         "args": [
           {
@@ -371,15 +828,48 @@
         "id": "boost_on_for",
         "title": {
           "en": "Turn boost on for a duration",
-          "nl": "Boost inschakelen voor een duur"
+          "nl": "Boost inschakelen voor een duur",
+          "da": "Slå boost til i en periode",
+          "de": "Boost für eine Dauer einschalten",
+          "es": "Activar boost durante un tiempo",
+          "fr": "Activer le boost pendant une durée",
+          "it": "Attiva boost per una durata",
+          "no": "Slå på boost i en periode",
+          "sv": "Slå på boost under en viss tid",
+          "pl": "Włącz boost na określony czas",
+          "ru": "Включить Boost на время",
+          "ko": "일정 시간 동안 부스트 켜기",
+          "ar": "تشغيل التعزيز لمدة محددة"
         },
         "titleFormatted": {
           "en": "Turn boost on for [[minutes]] minute(s)",
-          "nl": "Boost inschakelen voor [[minutes]] minuut(en)"
+          "nl": "Boost inschakelen voor [[minutes]] minuut(en)",
+          "da": "Slå boost til i [[minutes]] minut(ter)",
+          "de": "Boost für [[minutes]] Minute(n) einschalten",
+          "es": "Activar boost durante [[minutes]] minuto(s)",
+          "fr": "Activer le boost pendant [[minutes]] minute(s)",
+          "it": "Attiva boost per [[minutes]] minuto/i",
+          "no": "Slå på boost i [[minutes]] minutt(er)",
+          "sv": "Slå på boost i [[minutes]] minut(er)",
+          "pl": "Włącz boost na [[minutes]] min",
+          "ru": "Включить Boost на [[minutes]] мин",
+          "ko": "[[minutes]]분 동안 부스트 켜기",
+          "ar": "تشغيل التعزيز لمدة [[minutes]] دقيقة"
         },
         "hint": {
           "en": "Forces the thermostat to max (30°C heating / 10°C cooling) for a specific duration, then auto-cancels. The Tydom gateway owns the countdown — if power cycles or the app restarts, boost continues until the timer elapses.",
-          "nl": "Laat de thermostaat op max draaien (30°C verwarmen / 10°C koelen) voor een bepaalde duur, daarna stopt boost automatisch. De Tydom gateway bewaakt de countdown zelf."
+          "nl": "Laat de thermostaat een bepaalde tijd op maximum draaien (30 °C verwarmen / 10 °C koelen) en stopt daarna vanzelf. De Tydom-gateway telt zelf af: valt de stroom weg of herstart de app, dan loopt de boost door tot de tijd om is.",
+          "da": "Sætter termostaten på maks. (30°C ved opvarmning / 10°C ved køling) i en bestemt periode og annullerer derefter automatisk. Tydom-gatewayen styrer nedtællingen — hvis strømmen afbrydes eller appen genstarter, fortsætter boost, indtil timeren udløber.",
+          "de": "Stellt das Thermostat für eine bestimmte Dauer auf Maximum (30°C Heizen / 10°C Kühlen) und beendet den Boost danach automatisch. Das Tydom-Gateway führt den Countdown — nach einem Stromausfall oder Neustart der App läuft der Boost weiter, bis der Timer abgelaufen ist.",
+          "es": "Pone el termostato al máximo (30°C en calefacción / 10°C en refrigeración) durante un tiempo determinado y luego se cancela solo. La pasarela Tydom lleva la cuenta atrás: si se corta la corriente o la app se reinicia, el boost continúa hasta que termine el temporizador.",
+          "fr": "Pousse le thermostat au maximum (30°C en chauffage / 10°C en rafraîchissement) pendant une durée donnée, puis s'annule automatiquement. La passerelle Tydom gère le compte à rebours — après une coupure de courant ou un redémarrage de l'app, le boost continue jusqu'à la fin de la minuterie.",
+          "it": "Porta il termostato al massimo (30°C in riscaldamento / 10°C in raffrescamento) per una durata precisa, poi si annulla da solo. Il gateway Tydom gestisce il conto alla rovescia: se manca la corrente o l'app si riavvia, il boost continua fino allo scadere del timer.",
+          "no": "Setter termostaten på maks (30°C ved oppvarming / 10°C ved kjøling) i en bestemt periode, og avbryter deretter automatisk. Tydom-gatewayen styrer nedtellingen — hvis strømmen går eller appen starter på nytt, fortsetter boost til tidtakeren er ute.",
+          "sv": "Kör termostaten på max (30°C vid värme / 10°C vid kyla) under en bestämd tid och avbryter sedan automatiskt. Tydom-gatewayen sköter nedräkningen — om strömmen bryts eller appen startar om fortsätter boost tills timern har gått ut.",
+          "pl": "Ustawia termostat na maksimum (30°C przy grzaniu / 10°C przy chłodzeniu) na określony czas, a potem automatycznie się wyłącza. Odliczanie prowadzi bramka Tydom — po zaniku zasilania lub restarcie aplikacji boost trwa do końca odliczania.",
+          "ru": "Переводит термостат на максимум (30°C при отоплении / 10°C при охлаждении) на заданное время, затем автоматически отменяется. Отсчёт ведёт шлюз Tydom — при отключении питания или перезапуске приложения Boost продолжается до истечения таймера.",
+          "ko": "지정한 시간 동안 온도조절기를 최대(난방 30°C / 냉방 10°C)로 작동시킨 후 자동으로 취소합니다. 카운트다운은 Tydom 게이트웨이가 관리하므로 전원이 꺼지거나 앱이 다시 시작되어도 타이머가 끝날 때까지 부스트가 계속됩니다.",
+          "ar": "يشغّل منظم الحرارة بأقصى قدرة (30°C للتدفئة / 10°C للتبريد) لمدة محددة، ثم يُلغى تلقائيًا. تتولى بوابة Tydom العد التنازلي — إذا انقطع التيار أو أُعيد تشغيل التطبيق، يستمر التعزيز حتى ينتهي المؤقت."
         },
         "args": [
           {
@@ -392,10 +882,33 @@
             "type": "number",
             "title": {
               "en": "Duration (minutes)",
-              "nl": "Duur (minuten)"
+              "nl": "Duur (minuten)",
+              "da": "Varighed (minutter)",
+              "de": "Dauer (Minuten)",
+              "es": "Duración (minutos)",
+              "fr": "Durée (minutes)",
+              "it": "Durata (minuti)",
+              "no": "Varighet (minutter)",
+              "sv": "Varaktighet (minuter)",
+              "pl": "Czas trwania (minuty)",
+              "ru": "Длительность (минуты)",
+              "ko": "지속 시간(분)",
+              "ar": "المدة (بالدقائق)"
             },
             "placeholder": {
-              "en": "e.g. 60"
+              "en": "e.g. 60",
+              "nl": "bv. 60",
+              "da": "f.eks. 60",
+              "de": "z. B. 60",
+              "es": "p. ej. 60",
+              "fr": "ex. 60",
+              "it": "es. 60",
+              "no": "f.eks. 60",
+              "sv": "t.ex. 60",
+              "pl": "np. 60",
+              "ru": "напр. 60",
+              "ko": "예: 60",
+              "ar": "مثلًا 60"
             },
             "min": 1,
             "max": 65535,
@@ -407,11 +920,33 @@
         "id": "pilot_wire_set_mode",
         "title": {
           "en": "Set heating mode",
-          "nl": "Verwarmingsmodus instellen"
+          "nl": "Verwarmingsmodus instellen",
+          "da": "Indstil varmetilstand",
+          "de": "Heizmodus einstellen",
+          "es": "Ajustar modo de calefacción",
+          "fr": "Régler le mode de chauffage",
+          "it": "Imposta modalità di riscaldamento",
+          "no": "Angi varmemodus",
+          "sv": "Ställ in värmeläge",
+          "pl": "Ustaw tryb ogrzewania",
+          "ru": "Установить режим отопления",
+          "ko": "난방 모드 설정",
+          "ar": "ضبط وضع التدفئة"
         },
         "titleFormatted": {
           "en": "Set heating mode to [[mode]]",
-          "nl": "Verwarmingsmodus instellen op [[mode]]"
+          "nl": "Verwarmingsmodus instellen op [[mode]]",
+          "da": "Indstil varmetilstand til [[mode]]",
+          "de": "Heizmodus auf [[mode]] einstellen",
+          "es": "Ajustar modo de calefacción a [[mode]]",
+          "fr": "Régler le mode de chauffage sur [[mode]]",
+          "it": "Imposta modalità di riscaldamento su [[mode]]",
+          "no": "Angi varmemodus til [[mode]]",
+          "sv": "Ställ in värmeläge på [[mode]]",
+          "pl": "Ustaw tryb ogrzewania na [[mode]]",
+          "ru": "Установить режим отопления: [[mode]]",
+          "ko": "난방 모드를 [[mode]](으)로 설정",
+          "ar": "ضبط وضع التدفئة على [[mode]]"
         },
         "args": [
           {
@@ -427,49 +962,126 @@
                 "id": "comfort",
                 "label": {
                   "en": "Comfort",
-                  "nl": "Comfort"
+                  "nl": "Comfort",
+                  "da": "Komfort",
+                  "de": "Komfort",
+                  "es": "Confort",
+                  "fr": "Confort",
+                  "it": "Comfort",
+                  "no": "Komfort",
+                  "sv": "Komfort",
+                  "pl": "Komfort",
+                  "ru": "Комфорт",
+                  "ko": "쾌적",
+                  "ar": "راحة"
                 }
               },
               {
                 "id": "comfort_1",
                 "label": {
                   "en": "Comfort −1 °C",
-                  "nl": "Comfort −1 °C"
+                  "nl": "Comfort −1 °C",
+                  "da": "Komfort −1 °C",
+                  "de": "Komfort −1 °C",
+                  "es": "Confort −1 °C",
+                  "fr": "Confort −1 °C",
+                  "it": "Comfort −1 °C",
+                  "no": "Komfort −1 °C",
+                  "sv": "Komfort −1 °C",
+                  "pl": "Komfort −1 °C",
+                  "ru": "Комфорт −1 °C",
+                  "ko": "쾌적 −1 °C",
+                  "ar": "راحة −1 °C"
                 }
               },
               {
                 "id": "comfort_2",
                 "label": {
                   "en": "Comfort −2 °C",
-                  "nl": "Comfort −2 °C"
+                  "nl": "Comfort −2 °C",
+                  "da": "Komfort −2 °C",
+                  "de": "Komfort −2 °C",
+                  "es": "Confort −2 °C",
+                  "fr": "Confort −2 °C",
+                  "it": "Comfort −2 °C",
+                  "no": "Komfort −2 °C",
+                  "sv": "Komfort −2 °C",
+                  "pl": "Komfort −2 °C",
+                  "ru": "Комфорт −2 °C",
+                  "ko": "쾌적 −2 °C",
+                  "ar": "راحة −2 °C"
                 }
               },
               {
                 "id": "eco",
                 "label": {
                   "en": "Eco",
-                  "nl": "Eco"
+                  "nl": "Eco",
+                  "da": "Eco",
+                  "de": "Eco",
+                  "es": "Eco",
+                  "fr": "Éco",
+                  "it": "Eco",
+                  "no": "Eco",
+                  "sv": "Eco",
+                  "pl": "Eko",
+                  "ru": "Эко",
+                  "ko": "에코",
+                  "ar": "اقتصادي"
                 }
               },
               {
                 "id": "frost",
                 "label": {
                   "en": "Frost protection",
-                  "nl": "Vorstbeveiliging"
+                  "nl": "Vorstbeveiliging",
+                  "da": "Frostbeskyttelse",
+                  "de": "Frostschutz",
+                  "es": "Antiheladas",
+                  "fr": "Hors-gel",
+                  "it": "Antigelo",
+                  "no": "Frostbeskyttelse",
+                  "sv": "Frostskydd",
+                  "pl": "Ochrona przed zamarzaniem",
+                  "ru": "Защита от замерзания",
+                  "ko": "동파 방지",
+                  "ar": "الحماية من التجمد"
                 }
               },
               {
                 "id": "off",
                 "label": {
                   "en": "Off",
-                  "nl": "Uit"
+                  "nl": "Uit",
+                  "da": "Fra",
+                  "de": "Aus",
+                  "es": "Apagado",
+                  "fr": "Arrêt",
+                  "it": "Spento",
+                  "no": "Av",
+                  "sv": "Av",
+                  "pl": "Wyłączone",
+                  "ru": "Выкл.",
+                  "ko": "꺼짐",
+                  "ar": "إيقاف"
                 }
               },
               {
                 "id": "auto",
                 "label": {
                   "en": "Auto (schedule)",
-                  "nl": "Auto (programma)"
+                  "nl": "Auto (programma)",
+                  "da": "Auto (program)",
+                  "de": "Auto (Zeitplan)",
+                  "es": "Auto (programación)",
+                  "fr": "Auto (programmation)",
+                  "it": "Auto (programma)",
+                  "no": "Auto (program)",
+                  "sv": "Auto (schema)",
+                  "pl": "Auto (harmonogram)",
+                  "ru": "Авто (расписание)",
+                  "ko": "자동 (일정)",
+                  "ar": "تلقائي (الجدول)"
                 }
               }
             ]
@@ -481,7 +1093,19 @@
   "drivers": [
     {
       "name": {
-        "en": "Door/window sensor"
+        "en": "Door/window sensor",
+        "nl": "Deur-/raamsensor",
+        "da": "Dør-/vinduessensor",
+        "de": "Tür-/Fenstersensor",
+        "es": "Sensor de puerta/ventana",
+        "fr": "Capteur porte/fenêtre",
+        "it": "Sensore porta/finestra",
+        "no": "Dør-/vindussensor",
+        "sv": "Dörr-/fönstersensor",
+        "pl": "Czujnik drzwi/okna",
+        "ru": "Датчик двери/окна",
+        "ko": "문/창문 센서",
+        "ar": "مستشعر الباب/النافذة"
       },
       "class": "sensor",
       "capabilities": [
@@ -513,19 +1137,79 @@
           "template": "login_credentials",
           "options": {
             "title": {
-              "en": "Sign in with your Tydom app account"
+              "en": "Sign in with your Tydom app account",
+              "nl": "Log in met je Tydom-app-account",
+              "da": "Log ind med din Tydom-app-konto",
+              "de": "Mit dem Tydom-App-Konto anmelden",
+              "es": "Inicia sesión con tu cuenta de la app Tydom",
+              "fr": "Connectez-vous avec votre compte de l'app Tydom",
+              "it": "Accedi con il tuo account dell'app Tydom",
+              "no": "Logg på med Tydom-app-kontoen din",
+              "sv": "Logga in med ditt Tydom-appkonto",
+              "pl": "Zaloguj się kontem aplikacji Tydom",
+              "ru": "Войдите с учётной записью приложения Tydom",
+              "ko": "Tydom 앱 계정으로 로그인",
+              "ar": "سجّل الدخول بحساب تطبيق Tydom"
             },
             "usernameLabel": {
-              "en": "E-mail"
+              "en": "E-mail",
+              "nl": "E-mail",
+              "da": "E-mail",
+              "de": "E-Mail",
+              "es": "Correo electrónico",
+              "fr": "E-mail",
+              "it": "E-mail",
+              "no": "E-post",
+              "sv": "E-post",
+              "pl": "E-mail",
+              "ru": "Эл. почта",
+              "ko": "이메일",
+              "ar": "البريد الإلكتروني"
             },
             "usernamePlaceholder": {
-              "en": "you@example.com"
+              "en": "you@example.com",
+              "nl": "you@example.com",
+              "da": "you@example.com",
+              "de": "you@example.com",
+              "es": "you@example.com",
+              "fr": "you@example.com",
+              "it": "you@example.com",
+              "no": "you@example.com",
+              "sv": "you@example.com",
+              "pl": "you@example.com",
+              "ru": "you@example.com",
+              "ko": "you@example.com",
+              "ar": "you@example.com"
             },
             "passwordLabel": {
-              "en": "Password"
+              "en": "Password",
+              "nl": "Wachtwoord",
+              "da": "Adgangskode",
+              "de": "Passwort",
+              "es": "Contraseña",
+              "fr": "Mot de passe",
+              "it": "Password",
+              "no": "Passord",
+              "sv": "Lösenord",
+              "pl": "Hasło",
+              "ru": "Пароль",
+              "ko": "비밀번호",
+              "ar": "كلمة المرور"
             },
             "passwordPlaceholder": {
-              "en": "Tydom app password"
+              "en": "Tydom app password",
+              "nl": "Wachtwoord van de Tydom-app",
+              "da": "Adgangskode til Tydom-appen",
+              "de": "Passwort der Tydom-App",
+              "es": "Contraseña de la app Tydom",
+              "fr": "Mot de passe de l'app Tydom",
+              "it": "Password dell'app Tydom",
+              "no": "Passord til Tydom-appen",
+              "sv": "Lösenord till Tydom-appen",
+              "pl": "Hasło do aplikacji Tydom",
+              "ru": "Пароль приложения Tydom",
+              "ko": "Tydom 앱 비밀번호",
+              "ar": "كلمة مرور تطبيق Tydom"
             }
           },
           "navigation": {
@@ -549,7 +1233,19 @@
     },
     {
       "name": {
-        "en": "Pilot-wire heating"
+        "en": "Pilot-wire heating",
+        "nl": "Verwarming met stuurdraad",
+        "da": "Varme med styreledning (Fil Pilote)",
+        "de": "Heizung mit Steuerleitung (Fil Pilote)",
+        "es": "Calefacción por hilo piloto (Fil Pilote)",
+        "fr": "Chauffage fil pilote",
+        "it": "Riscaldamento a filo pilota (Fil Pilote)",
+        "no": "Oppvarming med styreledning (Fil Pilote)",
+        "sv": "Värme med styrledning (Fil Pilote)",
+        "pl": "Ogrzewanie z przewodem sterującym (Fil Pilote)",
+        "ru": "Отопление с управляющим проводом (Fil Pilote)",
+        "ko": "파일럿 와이어 난방(Fil Pilote)",
+        "ar": "تدفئة بسلك التحكم (Fil Pilote)"
       },
       "class": "heater",
       "capabilities": [
@@ -576,19 +1272,79 @@
           "template": "login_credentials",
           "options": {
             "title": {
-              "en": "Sign in with your Tydom app account"
+              "en": "Sign in with your Tydom app account",
+              "nl": "Log in met je Tydom-app-account",
+              "da": "Log ind med din Tydom-app-konto",
+              "de": "Mit dem Tydom-App-Konto anmelden",
+              "es": "Inicia sesión con tu cuenta de la app Tydom",
+              "fr": "Connectez-vous avec votre compte de l'app Tydom",
+              "it": "Accedi con il tuo account dell'app Tydom",
+              "no": "Logg på med Tydom-app-kontoen din",
+              "sv": "Logga in med ditt Tydom-appkonto",
+              "pl": "Zaloguj się kontem aplikacji Tydom",
+              "ru": "Войдите с учётной записью приложения Tydom",
+              "ko": "Tydom 앱 계정으로 로그인",
+              "ar": "سجّل الدخول بحساب تطبيق Tydom"
             },
             "usernameLabel": {
-              "en": "E-mail"
+              "en": "E-mail",
+              "nl": "E-mail",
+              "da": "E-mail",
+              "de": "E-Mail",
+              "es": "Correo electrónico",
+              "fr": "E-mail",
+              "it": "E-mail",
+              "no": "E-post",
+              "sv": "E-post",
+              "pl": "E-mail",
+              "ru": "Эл. почта",
+              "ko": "이메일",
+              "ar": "البريد الإلكتروني"
             },
             "usernamePlaceholder": {
-              "en": "you@example.com"
+              "en": "you@example.com",
+              "nl": "you@example.com",
+              "da": "you@example.com",
+              "de": "you@example.com",
+              "es": "you@example.com",
+              "fr": "you@example.com",
+              "it": "you@example.com",
+              "no": "you@example.com",
+              "sv": "you@example.com",
+              "pl": "you@example.com",
+              "ru": "you@example.com",
+              "ko": "you@example.com",
+              "ar": "you@example.com"
             },
             "passwordLabel": {
-              "en": "Password"
+              "en": "Password",
+              "nl": "Wachtwoord",
+              "da": "Adgangskode",
+              "de": "Passwort",
+              "es": "Contraseña",
+              "fr": "Mot de passe",
+              "it": "Password",
+              "no": "Passord",
+              "sv": "Lösenord",
+              "pl": "Hasło",
+              "ru": "Пароль",
+              "ko": "비밀번호",
+              "ar": "كلمة المرور"
             },
             "passwordPlaceholder": {
-              "en": "Tydom app password"
+              "en": "Tydom app password",
+              "nl": "Wachtwoord van de Tydom-app",
+              "da": "Adgangskode til Tydom-appen",
+              "de": "Passwort der Tydom-App",
+              "es": "Contraseña de la app Tydom",
+              "fr": "Mot de passe de l'app Tydom",
+              "it": "Password dell'app Tydom",
+              "no": "Passord til Tydom-appen",
+              "sv": "Lösenord till Tydom-appen",
+              "pl": "Hasło do aplikacji Tydom",
+              "ru": "Пароль приложения Tydom",
+              "ko": "Tydom 앱 비밀번호",
+              "ar": "كلمة مرور تطبيق Tydom"
             }
           },
           "navigation": {
@@ -612,7 +1368,19 @@
     },
     {
       "name": {
-        "en": "Light"
+        "en": "Light",
+        "nl": "Lamp",
+        "da": "Lys",
+        "de": "Licht",
+        "es": "Luz",
+        "fr": "Lumière",
+        "it": "Luce",
+        "no": "Lys",
+        "sv": "Lampa",
+        "pl": "Światło",
+        "ru": "Свет",
+        "ko": "조명",
+        "ar": "إضاءة"
       },
       "class": "light",
       "capabilities": [
@@ -639,19 +1407,79 @@
           "template": "login_credentials",
           "options": {
             "title": {
-              "en": "Sign in with your Tydom app account"
+              "en": "Sign in with your Tydom app account",
+              "nl": "Log in met je Tydom-app-account",
+              "da": "Log ind med din Tydom-app-konto",
+              "de": "Mit dem Tydom-App-Konto anmelden",
+              "es": "Inicia sesión con tu cuenta de la app Tydom",
+              "fr": "Connectez-vous avec votre compte de l'app Tydom",
+              "it": "Accedi con il tuo account dell'app Tydom",
+              "no": "Logg på med Tydom-app-kontoen din",
+              "sv": "Logga in med ditt Tydom-appkonto",
+              "pl": "Zaloguj się kontem aplikacji Tydom",
+              "ru": "Войдите с учётной записью приложения Tydom",
+              "ko": "Tydom 앱 계정으로 로그인",
+              "ar": "سجّل الدخول بحساب تطبيق Tydom"
             },
             "usernameLabel": {
-              "en": "E-mail"
+              "en": "E-mail",
+              "nl": "E-mail",
+              "da": "E-mail",
+              "de": "E-Mail",
+              "es": "Correo electrónico",
+              "fr": "E-mail",
+              "it": "E-mail",
+              "no": "E-post",
+              "sv": "E-post",
+              "pl": "E-mail",
+              "ru": "Эл. почта",
+              "ko": "이메일",
+              "ar": "البريد الإلكتروني"
             },
             "usernamePlaceholder": {
-              "en": "you@example.com"
+              "en": "you@example.com",
+              "nl": "you@example.com",
+              "da": "you@example.com",
+              "de": "you@example.com",
+              "es": "you@example.com",
+              "fr": "you@example.com",
+              "it": "you@example.com",
+              "no": "you@example.com",
+              "sv": "you@example.com",
+              "pl": "you@example.com",
+              "ru": "you@example.com",
+              "ko": "you@example.com",
+              "ar": "you@example.com"
             },
             "passwordLabel": {
-              "en": "Password"
+              "en": "Password",
+              "nl": "Wachtwoord",
+              "da": "Adgangskode",
+              "de": "Passwort",
+              "es": "Contraseña",
+              "fr": "Mot de passe",
+              "it": "Password",
+              "no": "Passord",
+              "sv": "Lösenord",
+              "pl": "Hasło",
+              "ru": "Пароль",
+              "ko": "비밀번호",
+              "ar": "كلمة المرور"
             },
             "passwordPlaceholder": {
-              "en": "Tydom app password"
+              "en": "Tydom app password",
+              "nl": "Wachtwoord van de Tydom-app",
+              "da": "Adgangskode til Tydom-appen",
+              "de": "Passwort der Tydom-App",
+              "es": "Contraseña de la app Tydom",
+              "fr": "Mot de passe de l'app Tydom",
+              "it": "Password dell'app Tydom",
+              "no": "Passord til Tydom-appen",
+              "sv": "Lösenord till Tydom-appen",
+              "pl": "Hasło do aplikacji Tydom",
+              "ru": "Пароль приложения Tydom",
+              "ko": "Tydom 앱 비밀번호",
+              "ar": "كلمة مرور تطبيق Tydom"
             }
           },
           "navigation": {
@@ -675,7 +1503,19 @@
     },
     {
       "name": {
-        "en": "Shutter"
+        "en": "Shutter",
+        "nl": "Rolluik",
+        "da": "Rulleskodde",
+        "de": "Rollladen",
+        "es": "Persiana",
+        "fr": "Volet roulant",
+        "it": "Tapparella",
+        "no": "Rulleskodde",
+        "sv": "Rulljalusi",
+        "pl": "Roleta",
+        "ru": "Рольставни",
+        "ko": "셔터",
+        "ar": "مصراع"
       },
       "class": "windowcoverings",
       "capabilities": [
@@ -702,19 +1542,79 @@
           "template": "login_credentials",
           "options": {
             "title": {
-              "en": "Sign in with your Tydom app account"
+              "en": "Sign in with your Tydom app account",
+              "nl": "Log in met je Tydom-app-account",
+              "da": "Log ind med din Tydom-app-konto",
+              "de": "Mit dem Tydom-App-Konto anmelden",
+              "es": "Inicia sesión con tu cuenta de la app Tydom",
+              "fr": "Connectez-vous avec votre compte de l'app Tydom",
+              "it": "Accedi con il tuo account dell'app Tydom",
+              "no": "Logg på med Tydom-app-kontoen din",
+              "sv": "Logga in med ditt Tydom-appkonto",
+              "pl": "Zaloguj się kontem aplikacji Tydom",
+              "ru": "Войдите с учётной записью приложения Tydom",
+              "ko": "Tydom 앱 계정으로 로그인",
+              "ar": "سجّل الدخول بحساب تطبيق Tydom"
             },
             "usernameLabel": {
-              "en": "E-mail"
+              "en": "E-mail",
+              "nl": "E-mail",
+              "da": "E-mail",
+              "de": "E-Mail",
+              "es": "Correo electrónico",
+              "fr": "E-mail",
+              "it": "E-mail",
+              "no": "E-post",
+              "sv": "E-post",
+              "pl": "E-mail",
+              "ru": "Эл. почта",
+              "ko": "이메일",
+              "ar": "البريد الإلكتروني"
             },
             "usernamePlaceholder": {
-              "en": "you@example.com"
+              "en": "you@example.com",
+              "nl": "you@example.com",
+              "da": "you@example.com",
+              "de": "you@example.com",
+              "es": "you@example.com",
+              "fr": "you@example.com",
+              "it": "you@example.com",
+              "no": "you@example.com",
+              "sv": "you@example.com",
+              "pl": "you@example.com",
+              "ru": "you@example.com",
+              "ko": "you@example.com",
+              "ar": "you@example.com"
             },
             "passwordLabel": {
-              "en": "Password"
+              "en": "Password",
+              "nl": "Wachtwoord",
+              "da": "Adgangskode",
+              "de": "Passwort",
+              "es": "Contraseña",
+              "fr": "Mot de passe",
+              "it": "Password",
+              "no": "Passord",
+              "sv": "Lösenord",
+              "pl": "Hasło",
+              "ru": "Пароль",
+              "ko": "비밀번호",
+              "ar": "كلمة المرور"
             },
             "passwordPlaceholder": {
-              "en": "Tydom app password"
+              "en": "Tydom app password",
+              "nl": "Wachtwoord van de Tydom-app",
+              "da": "Adgangskode til Tydom-appen",
+              "de": "Passwort der Tydom-App",
+              "es": "Contraseña de la app Tydom",
+              "fr": "Mot de passe de l'app Tydom",
+              "it": "Password dell'app Tydom",
+              "no": "Passord til Tydom-appen",
+              "sv": "Lösenord till Tydom-appen",
+              "pl": "Hasło do aplikacji Tydom",
+              "ru": "Пароль приложения Tydom",
+              "ko": "Tydom 앱 비밀번호",
+              "ar": "كلمة مرور تطبيق Tydom"
             }
           },
           "navigation": {
@@ -738,7 +1638,19 @@
     },
     {
       "name": {
-        "en": "Smoke detector"
+        "en": "Smoke detector",
+        "nl": "Rookmelder",
+        "da": "Røgalarm",
+        "de": "Rauchmelder",
+        "es": "Detector de humo",
+        "fr": "Détecteur de fumée",
+        "it": "Rilevatore di fumo",
+        "no": "Røykvarsler",
+        "sv": "Brandvarnare",
+        "pl": "Czujnik dymu",
+        "ru": "Датчик дыма",
+        "ko": "연기 감지기",
+        "ar": "كاشف الدخان"
       },
       "class": "sensor",
       "capabilities": [
@@ -770,19 +1682,79 @@
           "template": "login_credentials",
           "options": {
             "title": {
-              "en": "Sign in with your Tydom app account"
+              "en": "Sign in with your Tydom app account",
+              "nl": "Log in met je Tydom-app-account",
+              "da": "Log ind med din Tydom-app-konto",
+              "de": "Mit dem Tydom-App-Konto anmelden",
+              "es": "Inicia sesión con tu cuenta de la app Tydom",
+              "fr": "Connectez-vous avec votre compte de l'app Tydom",
+              "it": "Accedi con il tuo account dell'app Tydom",
+              "no": "Logg på med Tydom-app-kontoen din",
+              "sv": "Logga in med ditt Tydom-appkonto",
+              "pl": "Zaloguj się kontem aplikacji Tydom",
+              "ru": "Войдите с учётной записью приложения Tydom",
+              "ko": "Tydom 앱 계정으로 로그인",
+              "ar": "سجّل الدخول بحساب تطبيق Tydom"
             },
             "usernameLabel": {
-              "en": "E-mail"
+              "en": "E-mail",
+              "nl": "E-mail",
+              "da": "E-mail",
+              "de": "E-Mail",
+              "es": "Correo electrónico",
+              "fr": "E-mail",
+              "it": "E-mail",
+              "no": "E-post",
+              "sv": "E-post",
+              "pl": "E-mail",
+              "ru": "Эл. почта",
+              "ko": "이메일",
+              "ar": "البريد الإلكتروني"
             },
             "usernamePlaceholder": {
-              "en": "you@example.com"
+              "en": "you@example.com",
+              "nl": "you@example.com",
+              "da": "you@example.com",
+              "de": "you@example.com",
+              "es": "you@example.com",
+              "fr": "you@example.com",
+              "it": "you@example.com",
+              "no": "you@example.com",
+              "sv": "you@example.com",
+              "pl": "you@example.com",
+              "ru": "you@example.com",
+              "ko": "you@example.com",
+              "ar": "you@example.com"
             },
             "passwordLabel": {
-              "en": "Password"
+              "en": "Password",
+              "nl": "Wachtwoord",
+              "da": "Adgangskode",
+              "de": "Passwort",
+              "es": "Contraseña",
+              "fr": "Mot de passe",
+              "it": "Password",
+              "no": "Passord",
+              "sv": "Lösenord",
+              "pl": "Hasło",
+              "ru": "Пароль",
+              "ko": "비밀번호",
+              "ar": "كلمة المرور"
             },
             "passwordPlaceholder": {
-              "en": "Tydom app password"
+              "en": "Tydom app password",
+              "nl": "Wachtwoord van de Tydom-app",
+              "da": "Adgangskode til Tydom-appen",
+              "de": "Passwort der Tydom-App",
+              "es": "Contraseña de la app Tydom",
+              "fr": "Mot de passe de l'app Tydom",
+              "it": "Password dell'app Tydom",
+              "no": "Passord til Tydom-appen",
+              "sv": "Lösenord till Tydom-appen",
+              "pl": "Hasło do aplikacji Tydom",
+              "ru": "Пароль приложения Tydom",
+              "ko": "Tydom 앱 비밀번호",
+              "ar": "كلمة مرور تطبيق Tydom"
             }
           },
           "navigation": {
@@ -806,7 +1778,19 @@
     },
     {
       "name": {
-        "en": "Temperature sensor"
+        "en": "Temperature sensor",
+        "nl": "Temperatuursensor",
+        "da": "Temperatursensor",
+        "de": "Temperatursensor",
+        "es": "Sensor de temperatura",
+        "fr": "Capteur de température",
+        "it": "Sensore di temperatura",
+        "no": "Temperatursensor",
+        "sv": "Temperatursensor",
+        "pl": "Czujnik temperatury",
+        "ru": "Датчик температуры",
+        "ko": "온도 센서",
+        "ar": "مستشعر درجة الحرارة"
       },
       "class": "sensor",
       "capabilities": [
@@ -838,19 +1822,79 @@
           "template": "login_credentials",
           "options": {
             "title": {
-              "en": "Sign in with your Tydom app account"
+              "en": "Sign in with your Tydom app account",
+              "nl": "Log in met je Tydom-app-account",
+              "da": "Log ind med din Tydom-app-konto",
+              "de": "Mit dem Tydom-App-Konto anmelden",
+              "es": "Inicia sesión con tu cuenta de la app Tydom",
+              "fr": "Connectez-vous avec votre compte de l'app Tydom",
+              "it": "Accedi con il tuo account dell'app Tydom",
+              "no": "Logg på med Tydom-app-kontoen din",
+              "sv": "Logga in med ditt Tydom-appkonto",
+              "pl": "Zaloguj się kontem aplikacji Tydom",
+              "ru": "Войдите с учётной записью приложения Tydom",
+              "ko": "Tydom 앱 계정으로 로그인",
+              "ar": "سجّل الدخول بحساب تطبيق Tydom"
             },
             "usernameLabel": {
-              "en": "E-mail"
+              "en": "E-mail",
+              "nl": "E-mail",
+              "da": "E-mail",
+              "de": "E-Mail",
+              "es": "Correo electrónico",
+              "fr": "E-mail",
+              "it": "E-mail",
+              "no": "E-post",
+              "sv": "E-post",
+              "pl": "E-mail",
+              "ru": "Эл. почта",
+              "ko": "이메일",
+              "ar": "البريد الإلكتروني"
             },
             "usernamePlaceholder": {
-              "en": "you@example.com"
+              "en": "you@example.com",
+              "nl": "you@example.com",
+              "da": "you@example.com",
+              "de": "you@example.com",
+              "es": "you@example.com",
+              "fr": "you@example.com",
+              "it": "you@example.com",
+              "no": "you@example.com",
+              "sv": "you@example.com",
+              "pl": "you@example.com",
+              "ru": "you@example.com",
+              "ko": "you@example.com",
+              "ar": "you@example.com"
             },
             "passwordLabel": {
-              "en": "Password"
+              "en": "Password",
+              "nl": "Wachtwoord",
+              "da": "Adgangskode",
+              "de": "Passwort",
+              "es": "Contraseña",
+              "fr": "Mot de passe",
+              "it": "Password",
+              "no": "Passord",
+              "sv": "Lösenord",
+              "pl": "Hasło",
+              "ru": "Пароль",
+              "ko": "비밀번호",
+              "ar": "كلمة المرور"
             },
             "passwordPlaceholder": {
-              "en": "Tydom app password"
+              "en": "Tydom app password",
+              "nl": "Wachtwoord van de Tydom-app",
+              "da": "Adgangskode til Tydom-appen",
+              "de": "Passwort der Tydom-App",
+              "es": "Contraseña de la app Tydom",
+              "fr": "Mot de passe de l'app Tydom",
+              "it": "Password dell'app Tydom",
+              "no": "Passord til Tydom-appen",
+              "sv": "Lösenord till Tydom-appen",
+              "pl": "Hasło do aplikacji Tydom",
+              "ru": "Пароль приложения Tydom",
+              "ko": "Tydom 앱 비밀번호",
+              "ar": "كلمة مرور تطبيق Tydom"
             }
           },
           "navigation": {
@@ -874,7 +1918,19 @@
     },
     {
       "name": {
-        "en": "Thermostat"
+        "en": "Thermostat",
+        "nl": "Thermostaat",
+        "da": "Termostat",
+        "de": "Thermostat",
+        "es": "Termostato",
+        "fr": "Thermostat",
+        "it": "Termostato",
+        "no": "Termostat",
+        "sv": "Termostat",
+        "pl": "Termostat",
+        "ru": "Термостат",
+        "ko": "온도조절기",
+        "ar": "منظم الحرارة"
       },
       "class": "thermostat",
       "capabilities": [
@@ -891,18 +1947,52 @@
         "measure_temperature": {
           "title": {
             "en": "Temperature",
-            "nl": "Temperatuur"
+            "nl": "Temperatuur",
+            "da": "Temperatur",
+            "de": "Temperatur",
+            "es": "Temperatura",
+            "fr": "Température",
+            "it": "Temperatura",
+            "no": "Temperatur",
+            "sv": "Temperatur",
+            "pl": "Temperatura",
+            "ru": "Температура",
+            "ko": "온도",
+            "ar": "درجة الحرارة"
           },
           "insights": true,
           "preventInsights": false,
           "units": {
-            "en": "°C"
+            "en": "°C",
+            "nl": "°C",
+            "da": "°C",
+            "de": "°C",
+            "es": "°C",
+            "fr": "°C",
+            "it": "°C",
+            "no": "°C",
+            "sv": "°C",
+            "pl": "°C",
+            "ru": "°C",
+            "ko": "°C",
+            "ar": "°C"
           }
         },
         "target_temperature": {
           "title": {
             "en": "Setpoint",
-            "nl": "Gewenste temperatuur"
+            "nl": "Gewenste temperatuur",
+            "da": "Ønsket temperatur",
+            "de": "Solltemperatur",
+            "es": "Temperatura objetivo",
+            "fr": "Consigne",
+            "it": "Temperatura impostata",
+            "no": "Ønsket temperatur",
+            "sv": "Önskad temperatur",
+            "pl": "Temperatura zadana",
+            "ru": "Заданная температура",
+            "ko": "설정 온도",
+            "ar": "درجة الحرارة المطلوبة"
           },
           "insights": true,
           "preventInsights": false,
@@ -910,19 +2000,66 @@
           "max": 30,
           "step": 0.5,
           "units": {
-            "en": "°C"
+            "en": "°C",
+            "nl": "°C",
+            "da": "°C",
+            "de": "°C",
+            "es": "°C",
+            "fr": "°C",
+            "it": "°C",
+            "no": "°C",
+            "sv": "°C",
+            "pl": "°C",
+            "ru": "°C",
+            "ko": "°C",
+            "ar": "°C"
           }
         },
         "onoff.boost": {
           "title": {
             "en": "Boost",
-            "nl": "Boost"
+            "nl": "Boost",
+            "da": "Boost",
+            "de": "Boost",
+            "es": "Boost",
+            "fr": "Boost",
+            "it": "Boost",
+            "no": "Boost",
+            "sv": "Boost",
+            "pl": "Boost",
+            "ru": "Boost",
+            "ko": "부스트",
+            "ar": "التعزيز"
           },
           "insightsTitleTrue": {
-            "en": "Boost turned on"
+            "en": "Boost turned on",
+            "nl": "Boost ingeschakeld",
+            "da": "Boost slået til",
+            "de": "Boost eingeschaltet",
+            "es": "Boost activado",
+            "fr": "Boost activé",
+            "it": "Boost attivato",
+            "no": "Boost slått på",
+            "sv": "Boost påslagen",
+            "pl": "Boost włączony",
+            "ru": "Boost включён",
+            "ko": "부스트 켜짐",
+            "ar": "تم تشغيل التعزيز"
           },
           "insightsTitleFalse": {
-            "en": "Boost turned off"
+            "en": "Boost turned off",
+            "nl": "Boost uitgeschakeld",
+            "da": "Boost slået fra",
+            "de": "Boost ausgeschaltet",
+            "es": "Boost desactivado",
+            "fr": "Boost désactivé",
+            "it": "Boost disattivato",
+            "no": "Boost slått av",
+            "sv": "Boost avstängd",
+            "pl": "Boost wyłączony",
+            "ru": "Boost выключен",
+            "ko": "부스트 꺼짐",
+            "ar": "تم إيقاف التعزيز"
           },
           "uiComponent": "toggle",
           "uiQuickAction": true,
@@ -931,13 +2068,35 @@
         "alarm_generic.production": {
           "title": {
             "en": "Production fault",
-            "nl": "Productiestoring"
+            "nl": "Productiestoring",
+            "da": "Produktionsfejl",
+            "de": "Erzeugerstörung",
+            "es": "Fallo de producción",
+            "fr": "Défaut de production",
+            "it": "Guasto di produzione",
+            "no": "Produksjonsfeil",
+            "sv": "Produktionsfel",
+            "pl": "Awaria wytwarzania",
+            "ru": "Неисправность генерации",
+            "ko": "생산 장치 고장",
+            "ar": "عطل في وحدة الإنتاج"
           }
         },
         "alarm_generic.sensor": {
           "title": {
             "en": "Sensor fault",
-            "nl": "Sensorstoring"
+            "nl": "Sensorstoring",
+            "da": "Sensorfejl",
+            "de": "Sensorstörung",
+            "es": "Fallo del sensor",
+            "fr": "Défaut capteur",
+            "it": "Guasto sensore",
+            "no": "Sensorfeil",
+            "sv": "Sensorfel",
+            "pl": "Awaria czujnika",
+            "ru": "Неисправность датчика",
+            "ko": "센서 고장",
+            "ar": "عطل في المستشعر"
           }
         }
       },
@@ -967,19 +2126,79 @@
           "template": "login_credentials",
           "options": {
             "title": {
-              "en": "Sign in with your Tydom app account"
+              "en": "Sign in with your Tydom app account",
+              "nl": "Log in met je Tydom-app-account",
+              "da": "Log ind med din Tydom-app-konto",
+              "de": "Mit dem Tydom-App-Konto anmelden",
+              "es": "Inicia sesión con tu cuenta de la app Tydom",
+              "fr": "Connectez-vous avec votre compte de l'app Tydom",
+              "it": "Accedi con il tuo account dell'app Tydom",
+              "no": "Logg på med Tydom-app-kontoen din",
+              "sv": "Logga in med ditt Tydom-appkonto",
+              "pl": "Zaloguj się kontem aplikacji Tydom",
+              "ru": "Войдите с учётной записью приложения Tydom",
+              "ko": "Tydom 앱 계정으로 로그인",
+              "ar": "سجّل الدخول بحساب تطبيق Tydom"
             },
             "usernameLabel": {
-              "en": "E-mail"
+              "en": "E-mail",
+              "nl": "E-mail",
+              "da": "E-mail",
+              "de": "E-Mail",
+              "es": "Correo electrónico",
+              "fr": "E-mail",
+              "it": "E-mail",
+              "no": "E-post",
+              "sv": "E-post",
+              "pl": "E-mail",
+              "ru": "Эл. почта",
+              "ko": "이메일",
+              "ar": "البريد الإلكتروني"
             },
             "usernamePlaceholder": {
-              "en": "you@example.com"
+              "en": "you@example.com",
+              "nl": "you@example.com",
+              "da": "you@example.com",
+              "de": "you@example.com",
+              "es": "you@example.com",
+              "fr": "you@example.com",
+              "it": "you@example.com",
+              "no": "you@example.com",
+              "sv": "you@example.com",
+              "pl": "you@example.com",
+              "ru": "you@example.com",
+              "ko": "you@example.com",
+              "ar": "you@example.com"
             },
             "passwordLabel": {
-              "en": "Password"
+              "en": "Password",
+              "nl": "Wachtwoord",
+              "da": "Adgangskode",
+              "de": "Passwort",
+              "es": "Contraseña",
+              "fr": "Mot de passe",
+              "it": "Password",
+              "no": "Passord",
+              "sv": "Lösenord",
+              "pl": "Hasło",
+              "ru": "Пароль",
+              "ko": "비밀번호",
+              "ar": "كلمة المرور"
             },
             "passwordPlaceholder": {
-              "en": "Tydom app password"
+              "en": "Tydom app password",
+              "nl": "Wachtwoord van de Tydom-app",
+              "da": "Adgangskode til Tydom-appen",
+              "de": "Passwort der Tydom-App",
+              "es": "Contraseña de la app Tydom",
+              "fr": "Mot de passe de l'app Tydom",
+              "it": "Password dell'app Tydom",
+              "no": "Passord til Tydom-appen",
+              "sv": "Lösenord till Tydom-appen",
+              "pl": "Hasło do aplikacji Tydom",
+              "ru": "Пароль приложения Tydom",
+              "ko": "Tydom 앱 비밀번호",
+              "ar": "كلمة مرور تطبيق Tydom"
             }
           },
           "navigation": {
@@ -1006,11 +2225,33 @@
           "type": "dropdown",
           "label": {
             "en": "Use as on/off switch",
-            "nl": "Gebruiken als aan/uit-schakelaar"
+            "nl": "Gebruiken als aan/uit-schakelaar",
+            "da": "Brug som tænd/sluk-kontakt",
+            "de": "Als Ein/Aus-Schalter verwenden",
+            "es": "Usar como interruptor de encendido/apagado",
+            "fr": "Utiliser comme interrupteur marche/arrêt",
+            "it": "Usa come interruttore on/off",
+            "no": "Bruk som av/på-bryter",
+            "sv": "Använd som på/av-brytare",
+            "pl": "Używaj jako włącznika/wyłącznika",
+            "ru": "Использовать как выключатель",
+            "ko": "켜기/끄기 스위치로 사용",
+            "ar": "استخدام كمفتاح تشغيل/إيقاف"
           },
           "hint": {
             "en": "For a thermostat that only opens a valve, e.g. the air inlet of an air conditioner. On = the thermostat always asks for cooling (setpoint 10 °C) or heating (setpoint 30 °C), so the valve opens; off = the thermostat is off. Setpoint, mode and boost are then hidden.",
-            "nl": "Voor een thermostaat die alleen een klep opent, bv. de luchttoevoer van een airco. Aan = de thermostaat vraagt altijd om koeling (instelpunt 10 °C) of verwarming (instelpunt 30 °C), zodat de klep opent; uit = de thermostaat staat uit. Instelpunt, stand en boost worden dan verborgen."
+            "nl": "Voor een thermostaat die alleen een klep opent, bv. de luchttoevoer van een airco. Aan = de thermostaat vraagt altijd om koeling (gewenste temperatuur 10 °C) of verwarming (30 °C), zodat de klep opent; uit = de thermostaat staat uit. Gewenste temperatuur, stand en boost worden dan verborgen.",
+            "da": "Til en termostat, der kun åbner en ventil, f.eks. luftindtaget på et klimaanlæg. Til = termostaten beder altid om køling (ønsket temperatur 10 °C) eller opvarmning (ønsket temperatur 30 °C), så ventilen åbner; fra = termostaten er slukket. Ønsket temperatur, tilstand og boost skjules så.",
+            "de": "Für ein Thermostat, das nur ein Ventil öffnet, z. B. die Luftzufuhr einer Klimaanlage. Ein = das Thermostat fordert immer Kühlen (Solltemperatur 10 °C) oder Heizen (Solltemperatur 30 °C) an, sodass das Ventil öffnet; Aus = das Thermostat ist aus. Solltemperatur, Modus und Boost werden dann ausgeblendet.",
+            "es": "Para un termostato que solo abre una válvula, p. ej. la entrada de aire de un aire acondicionado. Encendido = el termostato siempre pide refrigeración (temperatura objetivo 10 °C) o calefacción (temperatura objetivo 30 °C), así que la válvula se abre; apagado = el termostato está apagado. La temperatura objetivo, el modo y el boost se ocultan.",
+            "fr": "Pour un thermostat qui ne fait qu'ouvrir une vanne, p. ex. l'arrivée d'air d'un climatiseur. Marche = le thermostat demande toujours du rafraîchissement (consigne 10 °C) ou du chauffage (consigne 30 °C), donc la vanne s'ouvre ; arrêt = le thermostat est éteint. La consigne, le mode et le boost sont alors masqués.",
+            "it": "Per un termostato che apre solo una valvola, ad es. l'ingresso d'aria di un condizionatore. Acceso = il termostato chiede sempre raffrescamento (temperatura impostata 10 °C) o riscaldamento (temperatura impostata 30 °C), così la valvola si apre; spento = il termostato è spento. Temperatura impostata, modalità e boost vengono quindi nascosti.",
+            "no": "For en termostat som bare åpner en ventil, f.eks. luftinntaket på et klimaanlegg. På = termostaten ber alltid om kjøling (ønsket temperatur 10 °C) eller oppvarming (ønsket temperatur 30 °C), slik at ventilen åpner; av = termostaten er av. Ønsket temperatur, modus og boost skjules da.",
+            "sv": "För en termostat som bara öppnar en ventil, t.ex. luftintaget på en luftkonditionering. På = termostaten begär alltid kyla (önskad temperatur 10 °C) eller värme (önskad temperatur 30 °C), så att ventilen öppnas; av = termostaten är avstängd. Önskad temperatur, läge och boost döljs då.",
+            "pl": "Dla termostatu, który tylko otwiera zawór, np. wlot powietrza klimatyzatora. Wł. = termostat zawsze żąda chłodzenia (temperatura zadana 10 °C) lub grzania (temperatura zadana 30 °C), więc zawór się otwiera; wył. = termostat jest wyłączony. Temperatura zadana, tryb i boost są wtedy ukryte.",
+            "ru": "Для термостата, который только открывает клапан, например подачу воздуха кондиционера. Вкл. = термостат всегда запрашивает охлаждение (заданная температура 10 °C) или отопление (заданная температура 30 °C), поэтому клапан открывается; выкл. = термостат выключен. Заданная температура, режим и Boost при этом скрыты.",
+            "ko": "밸브만 여는 온도조절기용입니다(예: 에어컨의 공기 흡입구). 켜기 = 온도조절기가 항상 냉방(설정 온도 10 °C) 또는 난방(설정 온도 30 °C)을 요청하여 밸브가 열립니다. 끄기 = 온도조절기가 꺼집니다. 이 경우 설정 온도, 모드, 부스트는 숨겨집니다.",
+            "ar": "لمنظم حرارة يفتح صمامًا فقط، مثل مدخل الهواء في مكيف الهواء. تشغيل = يطلب منظم الحرارة دائمًا التبريد (درجة الحرارة المطلوبة 10 °C) أو التدفئة (درجة الحرارة المطلوبة 30 °C) فيُفتح الصمام؛ إيقاف = منظم الحرارة متوقف. تُخفى عندها درجة الحرارة المطلوبة والوضع والتعزيز."
           },
           "value": "no",
           "values": [
@@ -1018,21 +2259,54 @@
               "id": "no",
               "label": {
                 "en": "No",
-                "nl": "Nee"
+                "nl": "Nee",
+                "da": "Nej",
+                "de": "Nein",
+                "es": "No",
+                "fr": "Non",
+                "it": "No",
+                "no": "Nei",
+                "sv": "Nej",
+                "pl": "Nie",
+                "ru": "Нет",
+                "ko": "아니요",
+                "ar": "لا"
               }
             },
             {
               "id": "cool",
               "label": {
                 "en": "Yes — on means cooling",
-                "nl": "Ja — aan betekent koelen"
+                "nl": "Ja — aan betekent koelen",
+                "da": "Ja — til betyder køling",
+                "de": "Ja — Ein bedeutet Kühlen",
+                "es": "Sí — encendido significa refrigeración",
+                "fr": "Oui — marche = rafraîchissement",
+                "it": "Sì — acceso significa raffrescamento",
+                "no": "Ja — på betyr kjøling",
+                "sv": "Ja — på betyder kyla",
+                "pl": "Tak — wł. oznacza chłodzenie",
+                "ru": "Да — вкл. означает охлаждение",
+                "ko": "예 — 켜기는 냉방",
+                "ar": "نعم — التشغيل يعني التبريد"
               }
             },
             {
               "id": "heat",
               "label": {
                 "en": "Yes — on means heating",
-                "nl": "Ja — aan betekent verwarmen"
+                "nl": "Ja — aan betekent verwarmen",
+                "da": "Ja — til betyder opvarmning",
+                "de": "Ja — Ein bedeutet Heizen",
+                "es": "Sí — encendido significa calefacción",
+                "fr": "Oui — marche = chauffage",
+                "it": "Sì — acceso significa riscaldamento",
+                "no": "Ja — på betyr oppvarming",
+                "sv": "Ja — på betyder värme",
+                "pl": "Tak — wł. oznacza grzanie",
+                "ru": "Да — вкл. означает отопление",
+                "ko": "예 — 켜기는 난방",
+                "ar": "نعم — التشغيل يعني التدفئة"
               }
             }
           ]
@@ -1045,7 +2319,18 @@
       "type": "enum",
       "title": {
         "en": "Heating mode",
-        "nl": "Verwarmingsmodus"
+        "nl": "Verwarmingsmodus",
+        "da": "Varmetilstand",
+        "de": "Heizmodus",
+        "es": "Modo de calefacción",
+        "fr": "Mode de chauffage",
+        "it": "Modalità di riscaldamento",
+        "no": "Varmemodus",
+        "sv": "Värmeläge",
+        "pl": "Tryb ogrzewania",
+        "ru": "Режим отопления",
+        "ko": "난방 모드",
+        "ar": "وضع التدفئة"
       },
       "getable": true,
       "setable": true,
@@ -1056,49 +2341,126 @@
           "id": "comfort",
           "title": {
             "en": "Comfort",
-            "nl": "Comfort"
+            "nl": "Comfort",
+            "da": "Komfort",
+            "de": "Komfort",
+            "es": "Confort",
+            "fr": "Confort",
+            "it": "Comfort",
+            "no": "Komfort",
+            "sv": "Komfort",
+            "pl": "Komfort",
+            "ru": "Комфорт",
+            "ko": "쾌적",
+            "ar": "راحة"
           }
         },
         {
           "id": "comfort_1",
           "title": {
             "en": "Comfort −1 °C",
-            "nl": "Comfort −1 °C"
+            "nl": "Comfort −1 °C",
+            "da": "Komfort −1 °C",
+            "de": "Komfort −1 °C",
+            "es": "Confort −1 °C",
+            "fr": "Confort −1 °C",
+            "it": "Comfort −1 °C",
+            "no": "Komfort −1 °C",
+            "sv": "Komfort −1 °C",
+            "pl": "Komfort −1 °C",
+            "ru": "Комфорт −1 °C",
+            "ko": "쾌적 −1 °C",
+            "ar": "راحة −1 °C"
           }
         },
         {
           "id": "comfort_2",
           "title": {
             "en": "Comfort −2 °C",
-            "nl": "Comfort −2 °C"
+            "nl": "Comfort −2 °C",
+            "da": "Komfort −2 °C",
+            "de": "Komfort −2 °C",
+            "es": "Confort −2 °C",
+            "fr": "Confort −2 °C",
+            "it": "Comfort −2 °C",
+            "no": "Komfort −2 °C",
+            "sv": "Komfort −2 °C",
+            "pl": "Komfort −2 °C",
+            "ru": "Комфорт −2 °C",
+            "ko": "쾌적 −2 °C",
+            "ar": "راحة −2 °C"
           }
         },
         {
           "id": "eco",
           "title": {
             "en": "Eco",
-            "nl": "Eco"
+            "nl": "Eco",
+            "da": "Eco",
+            "de": "Eco",
+            "es": "Eco",
+            "fr": "Éco",
+            "it": "Eco",
+            "no": "Eco",
+            "sv": "Eco",
+            "pl": "Eko",
+            "ru": "Эко",
+            "ko": "에코",
+            "ar": "اقتصادي"
           }
         },
         {
           "id": "frost",
           "title": {
             "en": "Frost protection",
-            "nl": "Vorstbeveiliging"
+            "nl": "Vorstbeveiliging",
+            "da": "Frostbeskyttelse",
+            "de": "Frostschutz",
+            "es": "Antiheladas",
+            "fr": "Hors-gel",
+            "it": "Antigelo",
+            "no": "Frostbeskyttelse",
+            "sv": "Frostskydd",
+            "pl": "Ochrona przed zamarzaniem",
+            "ru": "Защита от замерзания",
+            "ko": "동파 방지",
+            "ar": "الحماية من التجمد"
           }
         },
         {
           "id": "off",
           "title": {
             "en": "Off",
-            "nl": "Uit"
+            "nl": "Uit",
+            "da": "Fra",
+            "de": "Aus",
+            "es": "Apagado",
+            "fr": "Arrêt",
+            "it": "Spento",
+            "no": "Av",
+            "sv": "Av",
+            "pl": "Wyłączone",
+            "ru": "Выкл.",
+            "ko": "꺼짐",
+            "ar": "إيقاف"
           }
         },
         {
           "id": "auto",
           "title": {
             "en": "Auto (schedule)",
-            "nl": "Auto (programma)"
+            "nl": "Auto (programma)",
+            "da": "Auto (program)",
+            "de": "Auto (Zeitplan)",
+            "es": "Auto (programación)",
+            "fr": "Auto (programmation)",
+            "it": "Auto (programma)",
+            "no": "Auto (program)",
+            "sv": "Auto (schema)",
+            "pl": "Auto (harmonogram)",
+            "ru": "Авто (расписание)",
+            "ko": "자동 (일정)",
+            "ar": "تلقائي (الجدول)"
           }
         }
       ]

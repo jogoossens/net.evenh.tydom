@@ -1,4 +1,5 @@
 import type Gateways from './tydom/gateways';
+import { t } from './tydom/i18n';
 
 const gatewaysOf = (homey: any) =>
   (homey.app as { gateways: Gateways }).gateways;
@@ -9,7 +10,8 @@ module.exports = {
   // to the gateway list and connect right away.
   async cloudLogin({ homey, body }: { homey: any; body: any }) {
     const { email, password } = body || {};
-    if (!email || !password) throw new Error('Email and password are required');
+    if (!email || !password)
+      throw new Error(t('errors.email_password_required'));
 
     const controllers = await gatewaysOf(homey).addFromCloud(email, password);
     return { gateways: controllers.map((c) => c.config.username) };
@@ -19,7 +21,7 @@ module.exports = {
   // the gateway's button.
   async buttonTry({ homey, body }: { homey: any; body: any }) {
     const { mac, hostname } = body || {};
-    if (!mac || !hostname) throw new Error('MAC and IP address are required');
+    if (!mac || !hostname) throw new Error(t('errors.mac_ip_required'));
     return { paired: await gatewaysOf(homey).pairWithButton(mac, hostname) };
   },
 

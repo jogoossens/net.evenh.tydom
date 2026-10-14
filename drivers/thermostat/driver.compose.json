@@ -1,6 +1,18 @@
 {
   "name": {
-    "en": "Thermostat"
+    "en": "Thermostat",
+    "nl": "Thermostaat",
+    "da": "Termostat",
+    "de": "Thermostat",
+    "es": "Termostato",
+    "fr": "Thermostat",
+    "it": "Termostato",
+    "no": "Termostat",
+    "sv": "Termostat",
+    "pl": "Termostat",
+    "ru": "Термостат",
+    "ko": "온도조절기",
+    "ar": "منظم الحرارة"
   },
   "class": "thermostat",
   "capabilities": [
@@ -15,33 +27,33 @@
   ],
   "capabilitiesOptions": {
     "measure_temperature": {
-      "title": { "en": "Temperature", "nl": "Temperatuur" },
+      "title": { "en": "Temperature", "nl": "Temperatuur", "da": "Temperatur", "de": "Temperatur", "es": "Temperatura", "fr": "Température", "it": "Temperatura", "no": "Temperatur", "sv": "Temperatur", "pl": "Temperatura", "ru": "Температура", "ko": "온도", "ar": "درجة الحرارة" },
       "insights": true,
       "preventInsights": false,
-      "units": { "en": "°C" }
+      "units": { "en": "°C", "nl": "°C", "da": "°C", "de": "°C", "es": "°C", "fr": "°C", "it": "°C", "no": "°C", "sv": "°C", "pl": "°C", "ru": "°C", "ko": "°C", "ar": "°C" }
     },
     "target_temperature": {
-      "title": { "en": "Setpoint", "nl": "Gewenste temperatuur" },
+      "title": { "en": "Setpoint", "nl": "Gewenste temperatuur", "da": "Ønsket temperatur", "de": "Solltemperatur", "es": "Temperatura objetivo", "fr": "Consigne", "it": "Temperatura impostata", "no": "Ønsket temperatur", "sv": "Önskad temperatur", "pl": "Temperatura zadana", "ru": "Заданная температура", "ko": "설정 온도", "ar": "درجة الحرارة المطلوبة" },
       "insights": true,
       "preventInsights": false,
       "min": 10,
       "max": 30,
       "step": 0.5,
-      "units": { "en": "°C" }
+      "units": { "en": "°C", "nl": "°C", "da": "°C", "de": "°C", "es": "°C", "fr": "°C", "it": "°C", "no": "°C", "sv": "°C", "pl": "°C", "ru": "°C", "ko": "°C", "ar": "°C" }
     },
     "onoff.boost": {
-      "title": { "en": "Boost", "nl": "Boost" },
-      "insightsTitleTrue": { "en": "Boost turned on" },
-      "insightsTitleFalse": { "en": "Boost turned off" },
+      "title": { "en": "Boost", "nl": "Boost", "da": "Boost", "de": "Boost", "es": "Boost", "fr": "Boost", "it": "Boost", "no": "Boost", "sv": "Boost", "pl": "Boost", "ru": "Boost", "ko": "부스트", "ar": "التعزيز" },
+      "insightsTitleTrue": { "en": "Boost turned on", "nl": "Boost ingeschakeld", "da": "Boost slået til", "de": "Boost eingeschaltet", "es": "Boost activado", "fr": "Boost activé", "it": "Boost attivato", "no": "Boost slått på", "sv": "Boost påslagen", "pl": "Boost włączony", "ru": "Boost включён", "ko": "부스트 켜짐", "ar": "تم تشغيل التعزيز" },
+      "insightsTitleFalse": { "en": "Boost turned off", "nl": "Boost uitgeschakeld", "da": "Boost slået fra", "de": "Boost ausgeschaltet", "es": "Boost desactivado", "fr": "Boost désactivé", "it": "Boost disattivato", "no": "Boost slått av", "sv": "Boost avstängd", "pl": "Boost wyłączony", "ru": "Boost выключен", "ko": "부스트 꺼짐", "ar": "تم إيقاف التعزيز" },
       "uiComponent": "toggle",
       "uiQuickAction": true,
       "preventInsights": false
     },
     "alarm_generic.production": {
-      "title": { "en": "Production fault", "nl": "Productiestoring" }
+      "title": { "en": "Production fault", "nl": "Productiestoring", "da": "Produktionsfejl", "de": "Erzeugerstörung", "es": "Fallo de producción", "fr": "Défaut de production", "it": "Guasto di produzione", "no": "Produksjonsfeil", "sv": "Produktionsfel", "pl": "Awaria wytwarzania", "ru": "Неисправность генерации", "ko": "생산 장치 고장", "ar": "عطل في وحدة الإنتاج" }
     },
     "alarm_generic.sensor": {
-      "title": { "en": "Sensor fault", "nl": "Sensorstoring" }
+      "title": { "en": "Sensor fault", "nl": "Sensorstoring", "da": "Sensorfejl", "de": "Sensorstörung", "es": "Fallo del sensor", "fr": "Défaut capteur", "it": "Guasto sensore", "no": "Sensorfeil", "sv": "Sensorfel", "pl": "Awaria czujnika", "ru": "Неисправность датчика", "ko": "센서 고장", "ar": "عطل في المستشعر" }
     }
   },
   "platforms": [
@@ -67,19 +79,79 @@
       "template": "login_credentials",
       "options": {
         "title": {
-          "en": "Sign in with your Tydom app account"
+          "en": "Sign in with your Tydom app account",
+          "nl": "Log in met je Tydom-app-account",
+          "da": "Log ind med din Tydom-app-konto",
+          "de": "Mit dem Tydom-App-Konto anmelden",
+          "es": "Inicia sesión con tu cuenta de la app Tydom",
+          "fr": "Connectez-vous avec votre compte de l'app Tydom",
+          "it": "Accedi con il tuo account dell'app Tydom",
+          "no": "Logg på med Tydom-app-kontoen din",
+          "sv": "Logga in med ditt Tydom-appkonto",
+          "pl": "Zaloguj się kontem aplikacji Tydom",
+          "ru": "Войдите с учётной записью приложения Tydom",
+          "ko": "Tydom 앱 계정으로 로그인",
+          "ar": "سجّل الدخول بحساب تطبيق Tydom"
         },
         "usernameLabel": {
-          "en": "E-mail"
+          "en": "E-mail",
+          "nl": "E-mail",
+          "da": "E-mail",
+          "de": "E-Mail",
+          "es": "Correo electrónico",
+          "fr": "E-mail",
+          "it": "E-mail",
+          "no": "E-post",
+          "sv": "E-post",
+          "pl": "E-mail",
+          "ru": "Эл. почта",
+          "ko": "이메일",
+          "ar": "البريد الإلكتروني"
         },
         "usernamePlaceholder": {
-          "en": "you@example.com"
+          "en": "you@example.com",
+          "nl": "you@example.com",
+          "da": "you@example.com",
+          "de": "you@example.com",
+          "es": "you@example.com",
+          "fr": "you@example.com",
+          "it": "you@example.com",
+          "no": "you@example.com",
+          "sv": "you@example.com",
+          "pl": "you@example.com",
+          "ru": "you@example.com",
+          "ko": "you@example.com",
+          "ar": "you@example.com"
         },
         "passwordLabel": {
-          "en": "Password"
+          "en": "Password",
+          "nl": "Wachtwoord",
+          "da": "Adgangskode",
+          "de": "Passwort",
+          "es": "Contraseña",
+          "fr": "Mot de passe",
+          "it": "Password",
+          "no": "Passord",
+          "sv": "Lösenord",
+          "pl": "Hasło",
+          "ru": "Пароль",
+          "ko": "비밀번호",
+          "ar": "كلمة المرور"
         },
         "passwordPlaceholder": {
-          "en": "Tydom app password"
+          "en": "Tydom app password",
+          "nl": "Wachtwoord van de Tydom-app",
+          "da": "Adgangskode til Tydom-appen",
+          "de": "Passwort der Tydom-App",
+          "es": "Contraseña de la app Tydom",
+          "fr": "Mot de passe de l'app Tydom",
+          "it": "Password dell'app Tydom",
+          "no": "Passord til Tydom-appen",
+          "sv": "Lösenord till Tydom-appen",
+          "pl": "Hasło do aplikacji Tydom",
+          "ru": "Пароль приложения Tydom",
+          "ko": "Tydom 앱 비밀번호",
+          "ar": "كلمة مرور تطبيق Tydom"
         }
       },
       "navigation": {

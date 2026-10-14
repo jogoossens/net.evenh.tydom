@@ -26,6 +26,7 @@ import {
   getTydomDeviceData,
   resolveEndpointCategory,
 } from './helpers';
+import { t } from './i18n';
 
 const DEFAULT_REFRESH_INTERVAL_SEC = 4 * 60 * 60; // 4 hours
 const CONNECT_TIMEOUT_MS = 20 * 1000;
@@ -60,12 +61,11 @@ const UNREACHABLE = [
 // only one local client at a time.
 export const describeConnectionError = (err: any, hostname: string) => {
   const message = err instanceof Error ? err.message : String(err);
-  if (!hostname) return 'Looking for this gateway on your network…';
-  if (/\b401\b/.test(message)) return 'Wrong gateway password';
+  if (!hostname) return t('errors.looking');
+  if (/\b401\b/.test(message)) return t('errors.wrong_password');
   if (UNREACHABLE.includes(err?.code))
-    return `Can't reach ${hostname} — is the gateway powered on and on the same network as Homey?`;
-  if (/No answer/.test(message))
-    return `The gateway at ${hostname} didn't answer. Check the gateway password, and close the Tydom app on this network (the gateway serves one connection at a time)`;
+    return t('errors.unreachable', { hostname });
+  if (/No answer/.test(message)) return t('errors.no_answer', { hostname });
   return message;
 };
 
@@ -156,7 +156,7 @@ export default class TydomController extends EventEmitter {
   }
 
   private get client(): TydomClient {
-    if (!this.apiClient) throw new Error('Not connected to the Tydom gateway');
+    if (!this.apiClient) throw new Error(t('errors.not_connected'));
     return this.apiClient;
   }
 
@@ -246,7 +246,7 @@ export default class TydomController extends EventEmitter {
       if (client !== this.apiClient || this.stopped) return;
       if (this.state !== 'connected') return; // connect failure, handled above
       this.apiClient = undefined;
-      this.fail(new Error('Connection to the gateway was lost'));
+      this.fail(new Error(t('errors.connection_lost')));
     });
     client.on('message', (message: TydomHttpMessage) => {
       try {

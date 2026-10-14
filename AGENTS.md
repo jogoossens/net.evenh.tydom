@@ -98,7 +98,7 @@ Proxy your phone through mitmproxy / Proxyman, install the CA cert, open the Tyd
 
 #### Option C — factory reset
 
-Hold the button next to the Tydom's power cable for ~15 s until the LED flashes fast violet, then set a new password from the Tydom mobile app. This may force re-pairing of Tydom-side devices.
+Tydom Home (installation guide 05/22): hold the button on the back for more than 30 s; more than 3 s switches a static IP to DHCP, more than 15 s is a reserved function. Older Tydoms: hold the button next to the power cable for ~15 s until the LED flashes fast violet. Then set a new password from the Tydom mobile app. This may force re-pairing of Tydom-side devices.
 
 ## Pairing devices in Homey
 
@@ -130,7 +130,7 @@ Supported device classes: **light** and **thermostat** only. Shutters, alarms, D
   - **`authorization` lags:** a zone's `authorization` can report a system change ~1 min late — even on the written zone (seen 2026-10-14). `thermicLevel` reflects zone and system stops at once; the gateway's push for other zones can also lag ~1 min, while a GET of their data is current.
   - **Not used: `PUT /home/hvac/data {"mode": ...}`** — the gateway-wide general stop: it also stops stand-alone thermostats, which then can't be turned back on until the mode returns.
   - **Which thermostats form the system:** `/configs/file` → `widget_behavior.tutorial_id` ("6b_Delta8000" = zone, "5_Tybox_serie5000" = stand-alone Tybox, same registers). The Master (thermostat setting CF05) isn't visible.
-  - The thermostat driver detects all this from the gateway metadata (`thermostatControl()` in `mappings.ts`) and judges every command by the zone's `thermicLevel`: on = `localMode` NORMAL if needed → setpoint (`resumeSetpoint` store) → if still stopped, the system's mode (last one first, store `systemMode`, then the other); a mode = `comfortMode`, confirmed by the zone running, a refused one undone and reported (`locales/*.json`, `thermostat.*`). Other zones are re-read 10 s and 90 s after a mode change. The mode list comes from the metadata too (`thermostatModes()`): a zone offers heat/cool only (its on/off is `onoff`; a system stop never shows as a mode), other thermostats their writable `authorization` values.
+  - The thermostat driver detects all this from the gateway metadata (`thermostatControl()` in `mappings.ts`) and judges every command by the zone's `thermicLevel`: on = `localMode` NORMAL if needed → setpoint (`resumeSetpoint` store) → if still stopped, the system's mode (last one first, store `systemMode`, then the other); a mode = `comfortMode`, confirmed by the zone running, a refused one undone and reported (`locales/*.json`, `thermostat.*`). Other zones are re-read 10 s and 90 s after a mode change. The mode list comes from the metadata too (`thermostatModes()`): off is never a mode where the thermostat has its own on/off (a zone's `thermicLevel`, a Tybox's `hvacMode`); a zone offers heat/cool only (a system stop never shows as a mode), other thermostats their writable `authorization` values. A Tybox's onoff shows off for `authorization` STOP too, and on puts its last mode back.
   - Scripts: `tydom-test/test-dump-config.js` (all gateway files), `test-hvac-zones.js` (registers), `test-zone-read.js`, `test-zone-stop.js`, `test-zone-resume.js`, `test-off-registers.js`, `test-comfort-zone.js`, `test-zone-seq.js` (write steps + fast polling; stop the Homey app first).
 
 ## Past bugs fixed

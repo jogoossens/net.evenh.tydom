@@ -2,15 +2,48 @@
   "id": "setpoint_reached",
   "title": {
     "en": "Setpoint reached (mode-aware)",
-    "nl": "Setpoint bereikt (modus-afhankelijk)"
+    "nl": "Gewenste temperatuur bereikt (volgens stand)",
+    "da": "Ønsket temperatur nået (tilstandsafhængig)",
+    "de": "Solltemperatur erreicht (modusabhängig)",
+    "es": "Temperatura objetivo alcanzada (según el modo)",
+    "fr": "Consigne atteinte (selon le mode)",
+    "it": "Temperatura impostata raggiunta (in base alla modalità)",
+    "no": "Ønsket temperatur nådd (modusavhengig)",
+    "sv": "Önskad temperatur uppnådd (lägesberoende)",
+    "pl": "Osiągnięto temperaturę zadaną (zależnie od trybu)",
+    "ru": "Заданная температура достигнута (с учётом режима)",
+    "ko": "설정 온도 도달(모드 기준)",
+    "ar": "تم بلوغ درجة الحرارة المطلوبة (حسب الوضع)"
   },
   "titleFormatted": {
     "en": "Setpoint reached — within [[tolerance]]°C tolerance",
-    "nl": "Setpoint bereikt — binnen [[tolerance]]°C tolerantie"
+    "nl": "Gewenste temperatuur bereikt — binnen [[tolerance]] °C",
+    "da": "Ønsket temperatur nået — inden for [[tolerance]]°C tolerance",
+    "de": "Solltemperatur erreicht — innerhalb von [[tolerance]]°C Toleranz",
+    "es": "Temperatura objetivo alcanzada — con [[tolerance]]°C de tolerancia",
+    "fr": "Consigne atteinte — à [[tolerance]]°C près",
+    "it": "Temperatura impostata raggiunta — entro [[tolerance]]°C di tolleranza",
+    "no": "Ønsket temperatur nådd — innenfor [[tolerance]]°C toleranse",
+    "sv": "Önskad temperatur uppnådd — inom [[tolerance]]°C tolerans",
+    "pl": "Osiągnięto temperaturę zadaną — z tolerancją [[tolerance]]°C",
+    "ru": "Заданная температура достигнута — с допуском [[tolerance]]°C",
+    "ko": "설정 온도 도달 — 허용 오차 [[tolerance]]°C 이내",
+    "ar": "تم بلوغ درجة الحرارة المطلوبة — ضمن هامش [[tolerance]]°C"
   },
   "hint": {
     "en": "MODE-AWARE. Fires when the room temperature has hit or passed the setpoint, within [tolerance]°C margin.\n\n• In HEATING mode: fires when the room has warmed up to at least (setpoint − tolerance).\n• In COOLING mode: fires when the room has cooled down to at most (setpoint + tolerance).\n• In AUTO / OFF: does NOT fire (unclear which direction is 'reached').\n\nTypical use: trigger 'Turn boost off' once the target is reached, regardless of season. Set tolerance to 0 for exact match, or e.g. 0.2°C to end boost slightly before hitting setpoint.",
-    "nl": "MODUS-AFHANKELIJK. Activeert wanneer de kamertemperatuur het setpoint heeft bereikt of gepasseerd, binnen [tolerance]°C marge."
+    "nl": "VOLGENS DE STAND. Gaat af wanneer de kamertemperatuur de gewenste temperatuur bereikt of voorbij is, binnen een marge van [tolerance] °C.\n\n• Bij VERWARMEN: wanneer de kamer opgewarmd is tot minstens (gewenste temperatuur − tolerantie).\n• Bij KOELEN: wanneer de kamer afgekoeld is tot hoogstens (gewenste temperatuur + tolerantie).\n• Bij AUTO / UIT: gaat NIET af (niet duidelijk welke richting 'bereikt' is).\n\nTypisch gebruik: 'Boost uitschakelen' zodra het doel bereikt is, in elk seizoen. Tolerantie 0 voor exact, of bv. 0,2 °C om de boost net vóór de gewenste temperatuur te stoppen.",
+    "da": "TILSTANDSAFHÆNGIG. Udløses, når rumtemperaturen har nået eller passeret den ønskede temperatur, inden for en margin på [tolerance]°C.\n\n• I tilstanden OPVARMNING: udløses, når rummet er varmet op til mindst (ønsket temperatur − tolerance).\n• I tilstanden KØLING: udløses, når rummet er kølet ned til højst (ønsket temperatur + tolerance).\n• Ved AUTO / FRA: udløses IKKE (uklart, i hvilken retning den er 'nået').\n\nTypisk brug: kør 'Slå boost fra', når målet er nået, uanset årstid. Sæt tolerancen til 0 for et præcist match, eller f.eks. 0,2°C for at stoppe boost lidt før den ønskede temperatur nås.",
+    "de": "MODUSABHÄNGIG. Wird ausgelöst, wenn die Raumtemperatur die Solltemperatur erreicht oder überschritten hat, mit [tolerance]°C Spielraum.\n\n• Im Modus HEIZEN: wird ausgelöst, wenn sich der Raum auf mindestens (Solltemperatur − Toleranz) erwärmt hat.\n• Im Modus KÜHLEN: wird ausgelöst, wenn sich der Raum auf höchstens (Solltemperatur + Toleranz) abgekühlt hat.\n• Bei AUTO / AUS: wird NICHT ausgelöst (unklar, in welche Richtung „erreicht“ gilt).\n\nTypische Verwendung: „Boost ausschalten“ auslösen, sobald das Ziel erreicht ist, unabhängig von der Jahreszeit. Toleranz 0 für eine exakte Übereinstimmung, oder z. B. 0,2°C, um den Boost kurz vor Erreichen der Solltemperatur zu beenden.",
+    "es": "SEGÚN EL MODO. Se activa cuando la temperatura de la habitación ha alcanzado o superado la temperatura objetivo, con un margen de [tolerance]°C.\n\n• En modo CALEFACCIÓN: se activa cuando la habitación se ha calentado hasta al menos (temperatura objetivo − tolerancia).\n• En modo REFRIGERACIÓN: se activa cuando la habitación se ha enfriado hasta como máximo (temperatura objetivo + tolerancia).\n• En AUTO / APAGADO: NO se activa (no está claro en qué dirección se 'alcanza').\n\nUso típico: ejecutar 'Desactivar boost' en cuanto se alcanza el objetivo, sea cual sea la estación. Pon la tolerancia en 0 para una coincidencia exacta, o p. ej. 0,2°C para terminar el boost justo antes de llegar a la temperatura objetivo.",
+    "fr": "SELON LE MODE. Se déclenche quand la température de la pièce a atteint ou dépassé la consigne, à [tolerance]°C près.\n\n• En mode CHAUFFAGE : se déclenche quand la pièce s'est réchauffée jusqu'à au moins (consigne − tolérance).\n• En mode RAFRAÎCHISSEMENT : se déclenche quand la pièce s'est rafraîchie jusqu'à au plus (consigne + tolérance).\n• En AUTO / ARRÊT : ne se déclenche PAS (le sens « atteint » n'est pas clair).\n\nUsage typique : lancer « Désactiver le boost » dès que l'objectif est atteint, quelle que soit la saison. Tolérance à 0 pour une correspondance exacte, ou p. ex. 0,2°C pour arrêter le boost juste avant d'atteindre la consigne.",
+    "it": "IN BASE ALLA MODALITÀ. Si attiva quando la temperatura della stanza ha raggiunto o superato la temperatura impostata, con un margine di [tolerance]°C.\n\n• In modalità RISCALDAMENTO: si attiva quando la stanza si è scaldata almeno fino a (temperatura impostata − tolleranza).\n• In modalità RAFFRESCAMENTO: si attiva quando la stanza si è raffreddata al massimo fino a (temperatura impostata + tolleranza).\n• In AUTO / SPENTO: NON si attiva (non è chiaro in quale direzione sia 'raggiunta').\n\nUso tipico: avviare 'Disattiva boost' appena l'obiettivo è raggiunto, in qualsiasi stagione. Imposta la tolleranza a 0 per una corrispondenza esatta, o ad es. 0,2°C per terminare il boost poco prima di raggiungere la temperatura impostata.",
+    "no": "MODUSAVHENGIG. Utløses når romtemperaturen har nådd eller passert ønsket temperatur, innenfor en margin på [tolerance]°C.\n\n• I modus OPPVARMING: utløses når rommet er varmet opp til minst (ønsket temperatur − toleranse).\n• I modus KJØLING: utløses når rommet er kjølt ned til høyst (ønsket temperatur + toleranse).\n• I AUTO / AV: utløses IKKE (uklart i hvilken retning den er 'nådd').\n\nTypisk bruk: kjør 'Slå av boost' når målet er nådd, uansett årstid. Sett toleransen til 0 for nøyaktig treff, eller f.eks. 0,2°C for å avslutte boost litt før ønsket temperatur nås.",
+    "sv": "LÄGESBEROENDE. Utlöses när rumstemperaturen har nått eller passerat önskad temperatur, inom en marginal på [tolerance]°C.\n\n• I läget VÄRME: utlöses när rummet har värmts upp till minst (önskad temperatur − tolerans).\n• I läget KYLA: utlöses när rummet har kylts ned till högst (önskad temperatur + tolerans).\n• I AUTO / AV: utlöses INTE (oklart i vilken riktning den är 'nådd').\n\nTypisk användning: kör 'Stäng av boost' när målet är nått, oavsett årstid. Sätt toleransen till 0 för exakt träff, eller t.ex. 0,2°C för att avsluta boost strax innan önskad temperatur nås.",
+    "pl": "ZALEŻNIE OD TRYBU. Uruchamia się, gdy temperatura w pomieszczeniu osiągnęła lub przekroczyła temperaturę zadaną, z marginesem [tolerance]°C.\n\n• W trybie GRZANIE: uruchamia się, gdy pomieszczenie nagrzało się do co najmniej (temperatura zadana − tolerancja).\n• W trybie CHŁODZENIE: uruchamia się, gdy pomieszczenie schłodziło się do najwyżej (temperatura zadana + tolerancja).\n• W trybie AUTO / WYŁĄCZONE: NIE uruchamia się (nie wiadomo, w którym kierunku temperatura jest 'osiągnięta').\n\nTypowe użycie: uruchom 'Wyłącz boost' po osiągnięciu celu, niezależnie od pory roku. Ustaw tolerancję na 0, aby uzyskać dokładne dopasowanie, lub np. 0,2°C, aby zakończyć boost tuż przed osiągnięciem temperatury zadanej.",
+    "ru": "С УЧЁТОМ РЕЖИМА. Срабатывает, когда температура в помещении достигла заданной температуры или прошла её, с допуском [tolerance]°C.\n\n• В режиме ОТОПЛЕНИЕ: срабатывает, когда помещение прогрелось как минимум до (заданная температура − допуск).\n• В режиме ОХЛАЖДЕНИЕ: срабатывает, когда помещение остыло как максимум до (заданная температура + допуск).\n• В режиме АВТО / ВЫКЛ.: НЕ срабатывает (неясно, в каком направлении температура «достигнута»).\n\nТипичное использование: запускать «Выключить Boost», как только цель достигнута, в любое время года. Допуск 0 — точное совпадение; например, 0,2°C — Boost завершится чуть раньше достижения заданной температуры.",
+    "ko": "모드 기준. 실내 온도가 허용 오차 [tolerance]°C 이내로 설정 온도에 도달하거나 넘어서면 실행됩니다.\n\n• 난방 모드: 실내가 최소 (설정 온도 − 허용 오차)까지 따뜻해지면 실행됩니다.\n• 냉방 모드: 실내가 최대 (설정 온도 + 허용 오차)까지 시원해지면 실행됩니다.\n• 자동 / 꺼짐: 실행되지 않습니다('도달' 방향이 불분명하기 때문).\n\n일반적인 사용: 계절과 관계없이 목표에 도달하면 '부스트 끄기'를 실행합니다. 정확히 일치시키려면 허용 오차를 0으로, 설정 온도에 도달하기 직전에 부스트를 끝내려면 예를 들어 0.2°C로 설정하세요.",
+    "ar": "حسب الوضع. يُفعَّل عندما تبلغ درجة حرارة الغرفة درجة الحرارة المطلوبة أو تتجاوزها، ضمن هامش [tolerance]°C.\n\n• في وضع التدفئة: يُفعَّل عندما تدفأ الغرفة إلى (درجة الحرارة المطلوبة − الهامش) على الأقل.\n• في وضع التبريد: يُفعَّل عندما تبرد الغرفة إلى (درجة الحرارة المطلوبة + الهامش) على الأكثر.\n• في وضع تلقائي / إيقاف: لا يُفعَّل (لأن اتجاه «البلوغ» غير واضح).\n\nالاستخدام المعتاد: تشغيل «إيقاف التعزيز» عند بلوغ الهدف، أيًّا كان الفصل. اضبط الهامش على 0 للتطابق التام، أو مثلًا 0.2°C لإنهاء التعزيز قبل بلوغ درجة الحرارة المطلوبة بقليل."
   },
   "args": [
     {
@@ -21,8 +54,36 @@
     {
       "name": "tolerance",
       "type": "number",
-      "title": { "en": "Tolerance", "nl": "Tolerantie" },
-      "placeholder": { "en": "e.g. 0.1" },
+      "title": {
+        "en": "Tolerance",
+        "nl": "Tolerantie",
+        "da": "Tolerance",
+        "de": "Toleranz",
+        "es": "Tolerancia",
+        "fr": "Tolérance",
+        "it": "Tolleranza",
+        "no": "Toleranse",
+        "sv": "Tolerans",
+        "pl": "Tolerancja",
+        "ru": "Допуск",
+        "ko": "허용 오차",
+        "ar": "الهامش"
+      },
+      "placeholder": {
+        "en": "e.g. 0.1",
+        "nl": "bv. 0.1",
+        "da": "f.eks. 0.1",
+        "de": "z. B. 0.1",
+        "es": "p. ej. 0.1",
+        "fr": "ex. 0.1",
+        "it": "es. 0.1",
+        "no": "f.eks. 0.1",
+        "sv": "t.ex. 0.1",
+        "pl": "np. 0.1",
+        "ru": "напр. 0.1",
+        "ko": "예: 0.1",
+        "ar": "مثلًا 0.1"
+      },
       "min": 0,
       "max": 5,
       "step": 0.1
@@ -32,19 +93,61 @@
     {
       "name": "measured",
       "type": "number",
-      "title": { "en": "Measured temperature", "nl": "Gemeten temperatuur" },
+      "title": {
+        "en": "Measured temperature",
+        "nl": "Gemeten temperatuur",
+        "da": "Målt temperatur",
+        "de": "Gemessene Temperatur",
+        "es": "Temperatura medida",
+        "fr": "Température mesurée",
+        "it": "Temperatura misurata",
+        "no": "Målt temperatur",
+        "sv": "Uppmätt temperatur",
+        "pl": "Zmierzona temperatura",
+        "ru": "Измеренная температура",
+        "ko": "측정 온도",
+        "ar": "درجة الحرارة المقاسة"
+      },
       "example": 20.1
     },
     {
       "name": "setpoint",
       "type": "number",
-      "title": { "en": "Setpoint", "nl": "Setpoint" },
+      "title": {
+        "en": "Setpoint",
+        "nl": "Gewenste temperatuur",
+        "da": "Ønsket temperatur",
+        "de": "Solltemperatur",
+        "es": "Temperatura objetivo",
+        "fr": "Consigne",
+        "it": "Temperatura impostata",
+        "no": "Ønsket temperatur",
+        "sv": "Önskad temperatur",
+        "pl": "Temperatura zadana",
+        "ru": "Заданная температура",
+        "ko": "설정 온도",
+        "ar": "درجة الحرارة المطلوبة"
+      },
       "example": 20.0
     },
     {
       "name": "mode",
       "type": "string",
-      "title": { "en": "HVAC mode", "nl": "HVAC modus" },
+      "title": {
+        "en": "HVAC mode",
+        "nl": "HVAC-stand",
+        "da": "HVAC-tilstand",
+        "de": "HVAC-Modus",
+        "es": "Modo de climatización",
+        "fr": "Mode de climatisation",
+        "it": "Modalità di climatizzazione",
+        "no": "HVAC-modus",
+        "sv": "HVAC-läge",
+        "pl": "Tryb HVAC",
+        "ru": "Режим HVAC",
+        "ko": "HVAC 모드",
+        "ar": "وضع التكييف"
+      },
       "example": "HEATING"
     }
   ]

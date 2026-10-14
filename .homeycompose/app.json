@@ -7,10 +7,34 @@
     "local"
   ],
   "name": {
-    "en": "Delta Dore Tydom"
+    "en": "Delta Dore Tydom",
+    "nl": "Delta Dore Tydom",
+    "da": "Delta Dore Tydom",
+    "de": "Delta Dore Tydom",
+    "es": "Delta Dore Tydom",
+    "fr": "Delta Dore Tydom",
+    "it": "Delta Dore Tydom",
+    "no": "Delta Dore Tydom",
+    "sv": "Delta Dore Tydom",
+    "pl": "Delta Dore Tydom",
+    "ru": "Delta Dore Tydom",
+    "ko": "Delta Dore Tydom",
+    "ar": "Delta Dore Tydom"
   },
   "description": {
-    "en": "Local Tydom heating and lighting, set up with one button press."
+    "en": "Local Tydom heating and lighting, set up with one button press.",
+    "nl": "Lokale Tydom-verwarming en -verlichting, ingesteld met één druk op de knop.",
+    "da": "Lokal Tydom-varme og -belysning, sat op med ét tryk på en knap.",
+    "de": "Lokale Tydom-Heizung und -Beleuchtung, eingerichtet mit einem Knopfdruck.",
+    "es": "Calefacción e iluminación Tydom en local, configuradas con solo pulsar un botón.",
+    "fr": "Chauffage et éclairage Tydom en local, configurés d'une simple pression sur un bouton.",
+    "it": "Riscaldamento e illuminazione Tydom in locale, configurati premendo un solo pulsante.",
+    "no": "Lokal Tydom-varme og -belysning, satt opp med ett trykk på en knapp.",
+    "sv": "Lokal Tydom-värme och -belysning, konfigurerad med ett enda knapptryck.",
+    "pl": "Lokalne ogrzewanie i oświetlenie Tydom, konfigurowane jednym naciśnięciem przycisku.",
+    "ru": "Локальное отопление и освещение Tydom, настройка одним нажатием кнопки.",
+    "ko": "버튼 한 번으로 설정하는 로컬 Tydom 난방 및 조명.",
+    "ar": "تدفئة وإضاءة Tydom محليًا، تُعدّ بضغطة زر واحدة."
   },
   "category": [
     "climate"

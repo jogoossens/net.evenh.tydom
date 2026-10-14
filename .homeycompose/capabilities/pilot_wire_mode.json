@@ -2,7 +2,18 @@
   "type": "enum",
   "title": {
     "en": "Heating mode",
-    "nl": "Verwarmingsmodus"
+    "nl": "Verwarmingsmodus",
+    "da": "Varmetilstand",
+    "de": "Heizmodus",
+    "es": "Modo de calefacción",
+    "fr": "Mode de chauffage",
+    "it": "Modalità di riscaldamento",
+    "no": "Varmemodus",
+    "sv": "Värmeläge",
+    "pl": "Tryb ogrzewania",
+    "ru": "Режим отопления",
+    "ko": "난방 모드",
+    "ar": "وضع التدفئة"
   },
   "getable": true,
   "setable": true,
@@ -13,49 +24,126 @@
       "id": "comfort",
       "title": {
         "en": "Comfort",
-        "nl": "Comfort"
+        "nl": "Comfort",
+        "da": "Komfort",
+        "de": "Komfort",
+        "es": "Confort",
+        "fr": "Confort",
+        "it": "Comfort",
+        "no": "Komfort",
+        "sv": "Komfort",
+        "pl": "Komfort",
+        "ru": "Комфорт",
+        "ko": "쾌적",
+        "ar": "راحة"
       }
     },
     {
       "id": "comfort_1",
       "title": {
         "en": "Comfort −1 °C",
-        "nl": "Comfort −1 °C"
+        "nl": "Comfort −1 °C",
+        "da": "Komfort −1 °C",
+        "de": "Komfort −1 °C",
+        "es": "Confort −1 °C",
+        "fr": "Confort −1 °C",
+        "it": "Comfort −1 °C",
+        "no": "Komfort −1 °C",
+        "sv": "Komfort −1 °C",
+        "pl": "Komfort −1 °C",
+        "ru": "Комфорт −1 °C",
+        "ko": "쾌적 −1 °C",
+        "ar": "راحة −1 °C"
       }
     },
     {
       "id": "comfort_2",
       "title": {
         "en": "Comfort −2 °C",
-        "nl": "Comfort −2 °C"
+        "nl": "Comfort −2 °C",
+        "da": "Komfort −2 °C",
+        "de": "Komfort −2 °C",
+        "es": "Confort −2 °C",
+        "fr": "Confort −2 °C",
+        "it": "Comfort −2 °C",
+        "no": "Komfort −2 °C",
+        "sv": "Komfort −2 °C",
+        "pl": "Komfort −2 °C",
+        "ru": "Комфорт −2 °C",
+        "ko": "쾌적 −2 °C",
+        "ar": "راحة −2 °C"
       }
     },
     {
       "id": "eco",
       "title": {
         "en": "Eco",
-        "nl": "Eco"
+        "nl": "Eco",
+        "da": "Eco",
+        "de": "Eco",
+        "es": "Eco",
+        "fr": "Éco",
+        "it": "Eco",
+        "no": "Eco",
+        "sv": "Eco",
+        "pl": "Eko",
+        "ru": "Эко",
+        "ko": "에코",
+        "ar": "اقتصادي"
       }
     },
     {
       "id": "frost",
       "title": {
         "en": "Frost protection",
-        "nl": "Vorstbeveiliging"
+        "nl": "Vorstbeveiliging",
+        "da": "Frostbeskyttelse",
+        "de": "Frostschutz",
+        "es": "Antiheladas",
+        "fr": "Hors-gel",
+        "it": "Antigelo",
+        "no": "Frostbeskyttelse",
+        "sv": "Frostskydd",
+        "pl": "Ochrona przed zamarzaniem",
+        "ru": "Защита от замерзания",
+        "ko": "동파 방지",
+        "ar": "الحماية من التجمد"
       }
     },
     {
       "id": "off",
       "title": {
         "en": "Off",
-        "nl": "Uit"
+        "nl": "Uit",
+        "da": "Fra",
+        "de": "Aus",
+        "es": "Apagado",
+        "fr": "Arrêt",
+        "it": "Spento",
+        "no": "Av",
+        "sv": "Av",
+        "pl": "Wyłączone",
+        "ru": "Выкл.",
+        "ko": "꺼짐",
+        "ar": "إيقاف"
       }
     },
     {
       "id": "auto",
       "title": {
         "en": "Auto (schedule)",
-        "nl": "Auto (programma)"
+        "nl": "Auto (programma)",
+        "da": "Auto (program)",
+        "de": "Auto (Zeitplan)",
+        "es": "Auto (programación)",
+        "fr": "Auto (programmation)",
+        "it": "Auto (programma)",
+        "no": "Auto (program)",
+        "sv": "Auto (schema)",
+        "pl": "Auto (harmonogram)",
+        "ru": "Авто (расписание)",
+        "ko": "자동 (일정)",
+        "ar": "تلقائي (الجدول)"
       }
     }
   ]

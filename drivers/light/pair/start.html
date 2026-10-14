@@ -1,4 +1,4 @@
-<!-- Shared pair view: keep drivers/*/pair/start.html identical. -->
+<!-- Shared pair view: keep drivers/*/pair/start.html identical. Texts: locales/*.json (common.*, pair.*). -->
 <style>
   .tydom-option { border-top: 1px solid rgba(128, 128, 128, 0.3); padding: 1em 0; }
   .tydom-option h2 { font-size: 1.05em; margin: 0 0 0.3em; }
@@ -9,47 +9,47 @@
 </style>
 
 <header class="homey-header">
-  <h1 class="homey-title">Connect your Tydom</h1>
-  <p class="homey-subtitle" id="tydom-found">Looking for your Tydom on your network…</p>
+  <h1 class="homey-title" data-i18n="pair.title"></h1>
+  <p class="homey-subtitle" id="tydom-found" data-i18n="pair.looking"></p>
 </header>
 
 <div id="tydom-pick" style="display: none;">
-  <label class="homey-form-label" for="tydom-gateway">Gateway</label>
+  <label class="homey-form-label" for="tydom-gateway" data-i18n="common.gateway"></label>
   <select class="homey-form-select" id="tydom-gateway"></select>
 </div>
 
 <div id="tydom-address" style="display: none;">
-  <p>Your Tydom wasn't found automatically. Check it's powered on and connected to the same network as Homey, or enter its details (router DHCP list, MAC on the sticker):</p>
+  <p data-i18n="pair.not_found_help"></p>
   <div class="homey-form-group">
-    <label class="homey-form-label" for="tydom-ip">IP address</label>
+    <label class="homey-form-label" for="tydom-ip" data-i18n="common.ip"></label>
     <input class="homey-form-input" id="tydom-ip" type="text" placeholder="192.168.1.50" />
   </div>
   <div class="homey-form-group">
-    <label class="homey-form-label" for="tydom-mac">MAC address</label>
+    <label class="homey-form-label" for="tydom-mac" data-i18n="common.mac"></label>
     <input class="homey-form-input" id="tydom-mac" type="text" placeholder="001A25XXXXXX" />
   </div>
 </div>
 
 <div class="tydom-option">
-  <h2>Press the button on your Tydom</h2>
-  <p>No account needed. Tap <b>Start</b>, then briefly press the button next to the power cable of your Tydom (about half a second).</p>
-  <p class="tydom-warning">Don't hold the button — holding it for 15 seconds resets the gateway.</p>
-  <button class="homey-button-primary-full" id="tydom-button">Start</button>
+  <h2 data-i18n="pair.button_title"></h2>
+  <p data-i18n="common.button_help"></p>
+  <p class="tydom-warning" data-i18n="common.button_warning"></p>
+  <button class="homey-button-primary-full" id="tydom-button" data-i18n="common.start"></button>
   <p class="tydom-status" id="tydom-button-status"></p>
 </div>
 
 <div class="tydom-option">
-  <h2>Sign in with your Tydom app account</h2>
-  <p>The email and password you use in the Tydom mobile app. Used once to fetch your gateway's password, never stored.</p>
-  <button class="homey-button-secondary-full" id="tydom-login">Sign in</button>
+  <h2 data-i18n="pair.account_title"></h2>
+  <p data-i18n="pair.account_help"></p>
+  <button class="homey-button-secondary-full" id="tydom-login" data-i18n="pair.sign_in"></button>
 </div>
 
 <div class="tydom-option">
-  <h2>Use the password from the sticker</h2>
+  <h2 data-i18n="pair.sticker_title"></h2>
   <div class="homey-form-group">
-    <input class="homey-form-input" id="tydom-password" type="password" placeholder="Password on the back of your Tydom" />
+    <input class="homey-form-input" id="tydom-password" type="password" data-i18n-placeholder="pair.sticker_placeholder" />
   </div>
-  <button class="homey-button-secondary-full" id="tydom-manual">Connect</button>
+  <button class="homey-button-secondary-full" id="tydom-manual" data-i18n="pair.connect"></button>
 </div>
 
 <script type="text/javascript">
@@ -57,6 +57,13 @@
     const $ = (id) => document.getElementById(id);
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const message = (err) => (err && err.message) || String(err);
+    const __ = (key, tokens) => Homey.__(key, tokens);
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      el.textContent = __(el.dataset.i18n);
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      el.placeholder = __(el.dataset.i18nPlaceholder);
+    });
     let discovered = [];
 
     // The gateway to connect: picked from discovery, or typed in.
@@ -68,7 +75,7 @@
       const mac = $('tydom-mac').value.replace(/[^0-9a-f]/gi, '').toUpperCase();
       const hostname = $('tydom-ip').value.trim();
       if (!/^[0-9A-F]{12}$/.test(mac) || !hostname) {
-        Homey.alert('Enter the IP address and the 12-character MAC address of your Tydom first.');
+        Homey.alert(__('common.enter_ip_mac'));
         return null;
       }
       return { mac, hostname };
@@ -85,10 +92,10 @@
       $('tydom-address').style.display = discovered.length ? 'none' : '';
       const broken = status.gateways.find((g) => g.state === 'error');
       $('tydom-found').textContent = discovered.length === 1
-        ? `Found your Tydom on your network (${discovered[0].address}).`
+        ? __('pair.found_one', { address: discovered[0].address })
         : discovered.length > 1
-          ? `Found ${discovered.length} Tydom gateways on your network.`
-          : broken ? broken.error : 'No Tydom found on your network yet.';
+          ? __('pair.found_many', { count: discovered.length })
+          : broken ? broken.error : __('pair.none_found');
     };
 
     // Discovery can take a few seconds after the app starts.
@@ -115,16 +122,16 @@
       try {
         while (Date.now() < deadline) {
           const left = Math.ceil((deadline - Date.now()) / 1000);
-          $('tydom-button-status').textContent = `Now briefly press the button on your Tydom… (${left}s)`;
+          $('tydom-button-status').textContent = __('common.press_now', { seconds: left });
           const result = await Homey.emit('button_try', gw);
           if (result && result.paired) {
-            $('tydom-button-status').textContent = 'Connected!';
+            $('tydom-button-status').textContent = __('pair.connected');
             Homey.showView('list_devices');
             return;
           }
           await sleep(1000);
         }
-        $('tydom-button-status').textContent = 'No button press detected. Tap Start and try again.';
+        $('tydom-button-status').textContent = __('common.no_press');
       } catch (err) {
         $('tydom-button-status').textContent = '';
         Homey.alert(message(err));
@@ -141,7 +148,7 @@
       const password = $('tydom-password').value;
       if (!gw) return;
       if (!password) {
-        Homey.alert('Enter the password from the sticker on your Tydom.');
+        Homey.alert(__('pair.enter_password'));
         return;
       }
       Homey.showLoadingOverlay();
