@@ -4,7 +4,13 @@
     "mode_refused_cool": "Systemet kan ikke køle lige nu: i denne installation vælger varmepumpen mellem varme og køling (omskifterindgang). Systemet beholder sin tidligere tilstand.",
     "mode_refused_off": "Systemet slukkede ikke. Prøv igen om et minut.",
     "system_refused": "Systemet kom ikke tilbage i varme eller køling. Kontrollér Master-termostaten.",
-    "no_system": "Denne termostat er ikke en del af et flerzonesystem: brug dens egen til/fra."
+    "no_system": "Denne termostat er ikke en del af et flerzonesystem: brug dens egen til/fra.",
+    "zone_onoff_title": "Zone til/fra",
+    "system_mode_title": "Tilstand (alle zoner)",
+    "mode_heat": "Varme",
+    "mode_cool": "Køling",
+    "mode_auto": "Automatisk",
+    "mode_off": "Fra"
   },
   "common": {
     "gateway": "Gateway",

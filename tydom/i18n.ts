@@ -13,10 +13,11 @@ export const setTranslator = (fn: Translator) => {
 };
 
 // The app's locales, next to the compiled code; the source tree's when run from a build.
-const ENGLISH_FILES = [
-  path.join(__dirname, '..', '..', 'locales', 'en.json'),
-  path.join(__dirname, '..', 'locales', 'en.json'),
+const LOCALE_DIRS = [
+  path.join(__dirname, '..', '..', 'locales'),
+  path.join(__dirname, '..', 'locales'),
 ];
+const ENGLISH_FILES = LOCALE_DIRS.map((dir) => path.join(dir, 'en.json'));
 const lookup = (file: string, key: string) => {
   try {
     return key
@@ -42,3 +43,18 @@ const fromEnglish = (key: string, tokens: Tokens = {}) => {
 
 export const t = (key: string, tokens?: Tokens) =>
   translator ? translator(key, tokens) : fromEnglish(key, tokens);
+
+/**
+ * A text in every language the app has (`{ en: …, nl: … }`), e.g. for capability titles,
+ * which Homey takes as such an object rather than in one language.
+ */
+export const localized = (key: string): Record<string, string> => {
+  const dir = LOCALE_DIRS.find((d) => fs.existsSync(path.join(d, 'en.json')));
+  if (!dir) return { en: key };
+  const texts: Record<string, string> = {};
+  for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+    const text = lookup(path.join(dir, file), key);
+    if (typeof text === 'string') texts[path.basename(file, '.json')] = text;
+  }
+  return texts.en ? texts : { en: key };
+};

@@ -888,6 +888,170 @@ async function run(driver, caps, values, steps) {
       check('system on/off: no errors', false, dev.errors.join('; '));
   }
   {
+    // Code review 2026-10-15: one scenario per fix, on the measured gateway behaviour.
+    const Klass = require(`${B}/drivers/thermostat/device.js`);
+    const zone = async (extra = {}, onPut = null, settings = {}) => {
+      const values = {
+        temperature: 24,
+        setpoint: 20,
+        authorization: 'COOLING',
+        thermicLevel: null,
+        localMode: 'NORMAL',
+        ...extra,
+      };
+      const gateway = delta8000(values, 'COOLING');
+      const ctl = fakeController(
+        values,
+        ZONE_META,
+        '6b_Delta8000',
+        onPut ? (n, v) => onPut(n, v, gateway) : gateway,
+      );
+      const dev = new Klass(
+        { id: 'r', mac: 'M', deviceId: 5, endpointId: 5 },
+        {},
+        [...THERMO_CAPS],
+        settings,
+      );
+      await dev.onInit();
+      await tick();
+      ctl.puts.splice(0);
+      return { dev, ctl, values, gateway };
+    };
+    const message = (p) =>
+      p.then(
+        () => null,
+        (err) => err.message,
+      );
+
+    // 1. A late report of the old mode doesn't undo a confirmed one.
+    {
+      const { dev } = await zone();
+      await dev.listeners.thermostat_mode('cool');
+      dev.modeWrittenAt = 0; // past the echo window
+      await dev.onTydomStateChange({ name: 'authorization', value: 'HEATING' });
+      check(
+        'review 1: late report after a confirmed mode → mode and memory kept',
+        dev.getStoreValue('systemMode') === 'COOLING' &&
+          dev.caps.get('thermostat_mode') === 'cool',
+        `${dev.getStoreValue('systemMode')} ${dev.caps.get('thermostat_mode')}`,
+      );
+    }
+    // 2. A refused stop writes no other mode.
+    {
+      const { dev, ctl } = await zone({}, (n, v, gw) => {
+        if (!(n === 'comfortMode' && v === 'STOP')) gw(n, v);
+      });
+      const error = await message(dev.setThermostatMode('off'));
+      check(
+        'review 2: refused off → only the stop written, reported',
+        error === 'thermostat.mode_refused_off' &&
+          JSON.stringify(ctl.puts) ===
+            '[{"name":"comfortMode","value":"STOP"}]',
+        `${error} ${JSON.stringify(ctl.puts)}`,
+      );
+    }
+    // 3. System cards only use zones of this gateway; one whose gateway is down is skipped.
+    {
+      const { dev, ctl } = await zone();
+      const other = new Klass(
+        { id: 'x', mac: 'OTHER', deviceId: 5, endpointId: 5 },
+        {},
+        [...THERMO_CAPS],
+        {},
+      );
+      const down = new Klass(
+        { id: 'y', mac: 'M', deviceId: 6, endpointId: 6 },
+        {},
+        [...THERMO_CAPS],
+        {},
+      ); // never initialised: no gateway link
+      dev.driver = { getDevices: () => [other, down, dev] };
+      const zones = dev.systemZones();
+      const error = await message(dev.setSystemOn(false));
+      check(
+        'review 3: other gateway and unreachable zones left out of the system cards',
+        zones.length === 1 &&
+          zones[0] === dev &&
+          error === null &&
+          JSON.stringify(ctl.puts) ===
+            '[{"name":"comfortMode","value":"STOP"}]',
+        `${zones.length} ${error}`,
+      );
+    }
+    // 4. Back from switch mode: the mode list is the zone's again.
+    {
+      const { dev } = await zone({}, null, { switch_mode: 'heat' });
+      await dev.onSettings({
+        newSettings: { switch_mode: 'no' },
+        changedKeys: ['switch_mode'],
+      });
+      check(
+        'review 4: switch mode back to no → heat/cool only again',
+        (dev.options?.thermostat_mode?.values ?? []).map((v) => v.id).join() ===
+          'heat,cool',
+      );
+    }
+    // 5. A boost's setpoint is not remembered to resume with.
+    {
+      const { dev } = await zone();
+      dev.caps.set('onoff.boost', true);
+      await dev.onTydomStateChange({ name: 'setpoint', value: 30 });
+      check(
+        'review 5: boost setpoint (30 °C) not remembered',
+        dev.getStoreValue('resumeSetpoint') === 20,
+        String(dev.getStoreValue('resumeSetpoint')),
+      );
+    }
+    // 6. Two zones switched on together: the system is brought back once.
+    {
+      const { dev, ctl, gateway } = await zone();
+      gateway('comfortMode', 'STOP');
+      ctl.puts.splice(0);
+      await Promise.all([dev.listeners.onoff(true), dev.listeners.onoff(true)]);
+      const modes = ctl.puts.filter((w) => w.name === 'comfortMode');
+      check(
+        'review 6: two "on" at once → one system mode written',
+        modes.length === 1 && dev.caps.get('onoff') === true,
+        JSON.stringify(ctl.puts),
+      );
+    }
+    // 7. Switched off here, on again at the thermostat: no longer "off by the user".
+    {
+      const { dev } = await zone();
+      await dev.listeners.onoff(false);
+      dev.zoneOffAt = 0; // later on
+      await dev.onTydomStateChange({ name: 'thermicLevel', value: null });
+      check(
+        'review 7: zone running again → zoneOff cleared',
+        dev.getStoreValue('zoneOff') === false,
+      );
+    }
+    // 8. System off through a zone already off on its own: judged by authorization.
+    {
+      const { dev } = await zone({}, (n, v, gw) => {
+        if (!(n === 'comfortMode' && v === 'STOP')) gw(n, v);
+      });
+      await dev.listeners.onoff(false);
+      const error = await message(dev.setSystemOn(false));
+      check(
+        'review 8: stop ignored, written through a stopped zone → not reported as done',
+        error === 'thermostat.mode_refused_off',
+        String(error),
+      );
+    }
+    // 9. Boost checks the zone's fresh state, not the cached one.
+    {
+      const { dev, ctl, values } = await zone();
+      values.thermicLevel = 'ANTI_FROST'; // stopped, the push missed
+      await dev.applyBoost(true);
+      check(
+        'review 9: boost refused on a zone that is stopped (fresh read)',
+        ctl.puts.length === 0 && dev.caps.get('onoff.boost') === false,
+        JSON.stringify(ctl.puts),
+      );
+    }
+  }
+  {
     // The same zone used as a valve switch (switch_mode cool, e.g. an air inlet).
     const Klass = require(`${B}/drivers/thermostat/device.js`);
     const ctl = fakeController(

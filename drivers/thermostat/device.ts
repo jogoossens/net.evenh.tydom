@@ -1,6 +1,7 @@
 import { Device } from 'homey';
 import _ from 'lodash';
 import TydomController from '../../tydom/controller';
+import { localized } from '../../tydom/i18n';
 import DeviceLink from '../../tydom/device-link';
 import { TydomDataElement } from '../../tydom/typings';
 import {
@@ -44,100 +45,6 @@ const BOOST_SETPOINT_COOLING = 10;
 //   "5_Tybox_serie5000". Which zone is the Master (thermostat setting CF05) isn't visible.
 //   Without `comfortMode`, a thermostat with these registers can only stop and resume.
 const ZONE_RESUME_FALLBACK_SETPOINT = 20;
-// Titles on a zone, where on/off is the zone and the mode the whole system.
-const ZONE_ONOFF_TITLE = {
-  en: 'Zone on/off',
-  nl: 'Zone aan/uit',
-  da: 'Zone til/fra',
-  de: 'Zone ein/aus',
-  es: 'Zona encendida/apagada',
-  fr: 'Zone marche/arrêt',
-  it: 'Zona acceso/spento',
-  no: 'Sone på/av',
-  sv: 'Zon på/av',
-  pl: 'Strefa wł./wył.',
-  ru: 'Зона вкл./выкл.',
-  ko: '구역 켜기/끄기',
-  ar: 'تشغيل/إيقاف المنطقة',
-};
-const SYSTEM_MODE_TITLE = {
-  en: 'Mode (all zones)',
-  nl: 'Stand (alle zones)',
-  da: 'Tilstand (alle zoner)',
-  de: 'Modus (alle Zonen)',
-  es: 'Modo (todas las zonas)',
-  fr: 'Mode (toutes les zones)',
-  it: 'Modalità (tutte le zone)',
-  no: 'Modus (alle soner)',
-  sv: 'Läge (alla zoner)',
-  pl: 'Tryb (wszystkie strefy)',
-  ru: 'Режим (все зоны)',
-  ko: '모드 (모든 구역)',
-  ar: 'الوضع (كل المناطق)',
-};
-// Titles of the thermostat modes offered (only those the endpoint has: thermostatModes).
-const MODE_TITLES: Record<string, Record<string, string>> = {
-  heat: {
-    en: 'Heat',
-    nl: 'Verwarmen',
-    da: 'Varme',
-    de: 'Heizen',
-    es: 'Calefacción',
-    fr: 'Chauffage',
-    it: 'Riscaldamento',
-    no: 'Varme',
-    sv: 'Värme',
-    pl: 'Grzanie',
-    ru: 'Обогрев',
-    ko: '난방',
-    ar: 'تدفئة',
-  },
-  cool: {
-    en: 'Cool',
-    nl: 'Koelen',
-    da: 'Køling',
-    de: 'Kühlen',
-    es: 'Refrigeración',
-    fr: 'Rafraîchissement',
-    it: 'Raffrescamento',
-    no: 'Kjøling',
-    sv: 'Kyla',
-    pl: 'Chłodzenie',
-    ru: 'Охлаждение',
-    ko: '냉방',
-    ar: 'تبريد',
-  },
-  auto: {
-    en: 'Auto',
-    nl: 'Automatisch',
-    da: 'Automatisk',
-    de: 'Automatisch',
-    es: 'Automático',
-    fr: 'Automatique',
-    it: 'Automatico',
-    no: 'Automatisk',
-    sv: 'Automatisk',
-    pl: 'Automatyczny',
-    ru: 'Авто',
-    ko: '자동',
-    ar: 'تلقائي',
-  },
-  off: {
-    en: 'Off',
-    nl: 'Uit',
-    da: 'Fra',
-    de: 'Aus',
-    es: 'Apagado',
-    fr: 'Arrêt',
-    it: 'Spento',
-    no: 'Av',
-    sv: 'Av',
-    pl: 'Wył.',
-    ru: 'Выкл.',
-    ko: '꺼짐',
-    ar: 'إيقاف',
-  },
-};
 const RECONCILE_DELAY_MS = 10_000;
 // A written zone reports a command within ~2 s (seen on a Tydom Home with Delta 8000). The
 // gateway echoes a written mode at once (~0.7 s); the thermostat's own answer — STOP when it
@@ -146,6 +53,9 @@ const CONFIRM_SETTLE_MS = 3_000;
 const CONFIRM_TIMEOUT_MS = 8_000;
 const CONFIRM_POLL_MS = 1_000;
 const OTHER_ZONES_REREAD_MS = [10_000, 90_000];
+// After a confirmed mode, reports of another mode are taken as late for this long (a zone's
+// authorization can lag ~1 min).
+const MODE_HOLD_MS = 90_000;
 type SwitchMode = 'no' | 'cool' | 'heat';
 const THERMOSTAT_ONLY_CAPABILITIES = [
   'target_temperature',
@@ -166,6 +76,13 @@ class Thermostat extends Device {
   // Last comfortMode write: the gateway first echoes the written mode (~0.7 s), before the
   // thermostat answers — not a mode to show or to remember.
   private modeWrittenAt = 0;
+  // The system's mode as last confirmed here, held against late reports until heldUntil.
+  private heldMode: string | null = null;
+  private heldUntil = 0;
+  // When the user last switched this zone off (a late "running" report doesn't undo it).
+  private zoneOffAt = 0;
+  // One system-mode change at a time per gateway: zones share the system.
+  private static systemLocks = new Map<string, Promise<unknown>>();
   private sensorFaults: {
     defect: boolean;
     shortCut: boolean;
@@ -293,14 +210,20 @@ class Thermostat extends Device {
     const system = this.isSystemZone();
     if (this.hasCapability('thermostat_mode') && this.offeredModes.length) {
       await this.setCapabilityOptions('thermostat_mode', {
-        values: this.offeredModes.map((id) => ({ id, title: MODE_TITLES[id] })),
+        values: this.offeredModes.map((id) => ({
+          id,
+          title: localized(`thermostat.mode_${id}`),
+        })),
         ...(system && this.usesComfortMode()
-          ? { title: SYSTEM_MODE_TITLE }
+          ? { title: localized('thermostat.system_mode_title') }
           : {}),
       });
     }
-    if (system && this.hasCapability('onoff'))
-      await this.setCapabilityOptions('onoff', { title: ZONE_ONOFF_TITLE });
+    if (system && this.hasCapability('onoff')) {
+      await this.setCapabilityOptions('onoff', {
+        title: localized('thermostat.zone_onoff_title'),
+      });
+    }
   }
 
   /** How this thermostat is driven, from the gateway's metadata (mappings.ts). */
@@ -382,6 +305,50 @@ class Thermostat extends Device {
     return thermicLevel === 'STOP' || thermicLevel === 'ANTI_FROST';
   }
 
+  /** A mode confirmed here: later reports of another one are taken as late for a while. */
+  private holdMode(mode: string) {
+    this.heldMode = mode;
+    this.heldUntil = Date.now() + MODE_HOLD_MS;
+  }
+
+  /** Runs `fn` after any system-mode change on this gateway that is still going on. */
+  private withSystemLock<T>(fn: () => Promise<T>): Promise<T> {
+    const key = String(this.getData().mac ?? '');
+    const before = Thermostat.systemLocks.get(key) ?? Promise.resolve();
+    const run = before.catch(() => undefined).then(fn);
+    Thermostat.systemLocks.set(
+      key,
+      run.catch(() => undefined),
+    );
+    return run;
+  }
+
+  /** The system's modes to try, the last one it had first. */
+  private systemModeOrder(): string[] {
+    return this.getStoreValue('systemMode') === 'HEATING'
+      ? ['HEATING', 'COOLING']
+      : ['COOLING', 'HEATING'];
+  }
+
+  /** The zones of this thermostat's system on the same gateway (this one first). */
+  private systemZones(): Thermostat[] {
+    const { mac } = this.getData();
+    const safely = (fn: () => boolean) => {
+      try {
+        return fn();
+      } catch {
+        return false; // e.g. its gateway is down
+      }
+    };
+    return [this, ...(this.driver?.getDevices() ?? [])].filter(
+      (d, i, all): d is Thermostat =>
+        d instanceof Thermostat &&
+        all.indexOf(d) === i &&
+        d.getData().mac === mac &&
+        safely(() => d.usesComfortMode() && (d === this || d.isSystemZone())),
+    );
+  }
+
   /**
    * Writes the setpoint (or, without a writable setpoint, the level) a stopped zone comes
    * back with: the last one it had, since the gateway clears it on stop.
@@ -436,18 +403,22 @@ class Thermostat extends Device {
     resumeZone = true,
   ): Promise<boolean> {
     const { deviceId, endpointId } = this.getData();
+    // A zone already stopped on its own can't show a system stop: then its authorization.
+    const wasRunning = !Thermostat.stopped(
+      (await this.readState()).thermicLevel,
+    );
     this.log(`Mode ${mode} (comfortMode, the whole system)`);
     this.modeWrittenAt = Date.now();
     await this.api.putData(deviceId, endpointId, 'comfortMode', mode);
     await this.pause(CONFIRM_SETTLE_MS);
     this.refreshOtherThermostats();
     if (mode === 'STOP') {
-      const state = await this.waitFor(
-        (s) => s.authorization === 'STOP' || Thermostat.stopped(s.thermicLevel),
-      );
-      return (
-        state.authorization === 'STOP' || Thermostat.stopped(state.thermicLevel)
-      );
+      const stopped = (s: Record<string, unknown>) =>
+        s.authorization === 'STOP' ||
+        (wasRunning && Thermostat.stopped(s.thermicLevel));
+      const state = await this.waitFor(stopped);
+      if (stopped(state)) this.holdMode('STOP');
+      return stopped(state);
     }
     const state = resumeZone
       ? await this.readState()
@@ -459,6 +430,7 @@ class Thermostat extends Device {
         ? await this.resumeAndConfirm(setpoint)
         : state.authorization === mode);
     if (accepted) {
+      this.holdMode(mode);
       await this.setStoreValue('systemMode', mode);
       const shown = tydomAuthorizationToHomeyMode(mode);
       if (shown && this.offeredModes.includes(shown))
@@ -479,35 +451,31 @@ class Thermostat extends Device {
     if (!this.usesComfortMode())
       // eslint-disable-next-line no-underscore-dangle -- Homey's i18n
       throw new Error(this.homey.__('thermostat.no_system'));
-    if (!on) {
-      if (!(await this.writeSystemMode('STOP')))
-        // eslint-disable-next-line no-underscore-dangle -- Homey's i18n
-        throw new Error(this.homey.__('thermostat.mode_refused_off'));
-      return;
-    }
-    const zone =
-      [this, ...(this.driver?.getDevices() ?? [])].find(
-        (d): d is Thermostat =>
-          d instanceof Thermostat &&
-          d.usesComfortMode() &&
-          !d.getStoreValue('zoneOff') &&
-          (d === this || d.isSystemZone()),
-      ) ?? this;
-    // Already running (e.g. the heat pump switched heat/cool while on): its change-over
-    // input sets the mode; writing one could be refused mid-switch.
-    const now = await zone.readState();
-    if (now.authorization !== 'STOP' && !Thermostat.stopped(now.thermicLevel))
-      return;
-    const last = this.getStoreValue('systemMode') as string | null;
-    const modes =
-      last === 'HEATING' ? ['HEATING', 'COOLING'] : ['COOLING', 'HEATING'];
-    const resumeZone = zone.getStoreValue('zoneOff') !== true;
-    for (const mode of modes) {
-      // eslint-disable-next-line no-await-in-loop -- one after the other
-      if (await zone.writeSystemMode(mode, undefined, resumeZone)) return;
-    }
-    // eslint-disable-next-line no-underscore-dangle -- Homey's i18n
-    throw new Error(this.homey.__('thermostat.system_refused'));
+    await this.withSystemLock(async () => {
+      const zones = this.systemZones();
+      if (!on) {
+        // Written through a running zone, so the stop shows on it.
+        const zone =
+          zones.find((d) => !Thermostat.stopped(d.lastThermicLevel)) ?? this;
+        if (!(await zone.writeSystemMode('STOP')))
+          // eslint-disable-next-line no-underscore-dangle -- Homey's i18n
+          throw new Error(this.homey.__('thermostat.mode_refused_off'));
+        return;
+      }
+      const zone = zones.find((d) => !d.getStoreValue('zoneOff')) ?? this;
+      // Already running (e.g. the heat pump switched heat/cool while on): its change-over
+      // input sets the mode; writing one could be refused mid-switch.
+      const now = await zone.readState();
+      if (now.authorization !== 'STOP' && !Thermostat.stopped(now.thermicLevel))
+        return;
+      const resumeZone = zone.getStoreValue('zoneOff') !== true;
+      for (const mode of this.systemModeOrder()) {
+        // eslint-disable-next-line no-await-in-loop -- one after the other
+        if (await zone.writeSystemMode(mode, undefined, resumeZone)) return;
+      }
+      // eslint-disable-next-line no-underscore-dangle -- Homey's i18n
+      throw new Error(this.homey.__('thermostat.system_refused'));
+    });
   }
 
   /**
@@ -523,6 +491,7 @@ class Thermostat extends Device {
     // Switched off by the user: stays off when the whole system comes back on.
     await this.setStoreValue('zoneOff', !on);
     if (!on) {
+      this.zoneOffAt = Date.now();
       this.log('Zone off: thermicLevel STOP');
       await this.api.putData(deviceId, endpointId, 'thermicLevel', 'STOP');
       return;
@@ -550,15 +519,22 @@ class Thermostat extends Device {
     )
       return;
     if (!control.comfortMode) return;
-    const last = this.getStoreValue('systemMode') as string | null;
-    const modes =
-      last === 'HEATING' ? ['HEATING', 'COOLING'] : ['COOLING', 'HEATING'];
-    for (const mode of modes) {
-      // eslint-disable-next-line no-await-in-loop -- one after the other
-      if (await this.writeSystemMode(mode, setpoint)) return;
-    }
-    // eslint-disable-next-line no-underscore-dangle -- Homey's i18n
-    throw new Error(this.homey.__('thermostat.system_refused'));
+    await this.withSystemLock(async () => {
+      // Another zone may have brought the system back meanwhile.
+      const now = await this.readState();
+      if (!Thermostat.stopped(now.thermicLevel)) return;
+      if (
+        now.authorization !== 'STOP' &&
+        (await this.resumeAndConfirm(setpoint))
+      )
+        return;
+      for (const mode of this.systemModeOrder()) {
+        // eslint-disable-next-line no-await-in-loop -- one after the other
+        if (await this.writeSystemMode(mode, setpoint)) return;
+      }
+      // eslint-disable-next-line no-underscore-dangle -- Homey's i18n
+      throw new Error(this.homey.__('thermostat.system_refused'));
+    });
   }
 
   /**
@@ -760,21 +736,26 @@ class Thermostat extends Device {
         tydomValue === 'HEATING' ||
         tydomValue === 'COOLING';
       if (settable && this.usesComfortMode()) {
-        const was = await this.readState();
-        if (await this.writeSystemMode(tydomValue)) return;
-        // Refused: the system stopped. If it ran, bring it back in the mode it accepts (the
-        // other one: authorization may lag or echo the refused one) and say why.
-        const ran =
-          was.authorization !== 'STOP' || !Thermostat.stopped(was.thermicLevel);
-        const others = this.offeredModes
-          .map((id) => homeyModeToTydomAuthorization(id))
-          .filter((m) => m && m !== tydomValue && m !== 'STOP');
-        for (const other of ran ? others : []) {
-          // eslint-disable-next-line no-await-in-loop -- one after the other
-          if (await this.writeSystemMode(other as string)) break;
-        }
-        // eslint-disable-next-line no-underscore-dangle -- Homey's i18n
-        throw new Error(this.homey.__(`thermostat.mode_refused_${value}`));
+        await this.withSystemLock(async () => {
+          const was = await this.readState();
+          if (await this.writeSystemMode(tydomValue)) return;
+          // Refused heat/cool: the system stopped. If it ran, bring it back in the mode it
+          // accepts (the other one: authorization may lag or echo the refused one). A refused
+          // stop changes nothing: no other mode is written.
+          const ran =
+            tydomValue !== 'STOP' &&
+            (was.authorization !== 'STOP' ||
+              !Thermostat.stopped(was.thermicLevel));
+          const others = this.offeredModes
+            .map((id) => homeyModeToTydomAuthorization(id))
+            .filter((m) => m && m !== tydomValue && m !== 'STOP');
+          for (const other of ran ? others : []) {
+            // eslint-disable-next-line no-await-in-loop -- one after the other
+            if (await this.writeSystemMode(other as string)) break;
+          }
+          // eslint-disable-next-line no-underscore-dangle -- Homey's i18n
+          throw new Error(this.homey.__(`thermostat.mode_refused_${value}`));
+        });
       } else if (tydomValue === 'STOP') {
         await this.setZoneOn(false);
       } else if (settable) {
@@ -828,14 +809,16 @@ class Thermostat extends Device {
             authorization = <string>element.value;
             this.lastAuthorization = authorization;
           }
+          if (element.name === 'thermicLevel') {
+            this.lastThermicLevel =
+              element.value === null ? null : <string>element.value;
+          }
         }
       } catch (err) {
         this.error('applyBoost: failed to refresh state, using cached:', err);
       }
 
-      const zoneStopped =
-        this.lastThermicLevel === 'STOP' ||
-        this.lastThermicLevel === 'ANTI_FROST';
+      const zoneStopped = Thermostat.stopped(this.lastThermicLevel);
       if (hvacMode !== 'NORMAL' || authorization === 'STOP' || zoneStopped) {
         this.log(
           `Refusing boost: thermostat is not active (hvacMode=${hvacMode} authorization=${authorization} thermicLevel=${this.lastThermicLevel}). Turn the thermostat on first.`,
@@ -902,8 +885,14 @@ class Thermostat extends Device {
 
           this.lastSetpoint = sp;
           // Remembered to turn a zone back on: the gateway clears the setpoint on stop. Not
-          // while stopped, and not below the setpoint range (a system stop reports 7 °C).
+          // while stopped, not below the setpoint range (a system stop reports 7 °C), and not
+          // a boost's or the valve switch's extreme setpoint.
+          const boosting =
+            this.hasCapability('onoff.boost') &&
+            this.getCapabilityValue('onoff.boost') === true;
           if (
+            this.switchMode === 'no' &&
+            !boosting &&
             this.zoneIsOn() &&
             sp >= this.minSetpoint() &&
             sp !== this.getStoreValue('resumeSetpoint')
@@ -924,12 +913,16 @@ class Thermostat extends Device {
       case 'thermicLevel':
         this.lastThermicLevel =
           newRemoteState.value === null ? null : <string>newRemoteState.value;
-        if (
-          this.lastThermicLevel &&
-          this.lastThermicLevel !== 'STOP' &&
-          this.lastThermicLevel !== 'ANTI_FROST'
-        )
+        if (this.lastThermicLevel && !Thermostat.stopped(this.lastThermicLevel))
           this.lastActiveThermicLevel = this.lastThermicLevel;
+        // Running again (turned on elsewhere, e.g. on the thermostat): no longer "off by the
+        // user" — unless it's a late report right after switching it off here.
+        if (
+          !Thermostat.stopped(this.lastThermicLevel) &&
+          this.getStoreValue('zoneOff') === true &&
+          Date.now() - this.zoneOffAt > RECONCILE_DELAY_MS
+        )
+          await this.setStoreValue('zoneOff', false);
         await this.refreshOnOff();
         await this.showSystemMode();
         break;
@@ -939,7 +932,11 @@ class Thermostat extends Device {
           const mode = tydomAuthorizationToHomeyMode(
             <string>newRemoteState.value,
           );
-          const echo = Date.now() - this.modeWrittenAt < CONFIRM_SETTLE_MS;
+          // The gateway's echo of a write, or a late report against a confirmed mode.
+          const echo =
+            Date.now() - this.modeWrittenAt < CONFIRM_SETTLE_MS ||
+            (Date.now() < this.heldUntil &&
+              this.lastAuthorization !== this.heldMode);
           // The mode to bring a stopped system (or thermostat) back with.
           if (
             !echo &&
@@ -1026,6 +1023,13 @@ class Thermostat extends Device {
     await this.applySwitchMode();
     this.registerListeners();
     await this.refreshOnOff();
+    // A re-added mode capability has Homey's default list again.
+    try {
+      await this.labelControls();
+      await this.showSystemMode();
+    } catch (err) {
+      this.error('Failed to label the controls:', err);
+    }
   }
 
   async onRenamed(name: string) {

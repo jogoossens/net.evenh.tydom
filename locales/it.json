@@ -4,7 +4,13 @@
     "mode_refused_cool": "Il sistema ora non può raffrescare: in questo impianto la pompa di calore sceglie tra riscaldamento e raffrescamento (ingresso change-over). Il sistema mantiene la modalità precedente.",
     "mode_refused_off": "Il sistema non si è spento. Riprova tra un minuto.",
     "system_refused": "Il sistema non si è riacceso né in riscaldamento né in raffrescamento. Controlla il termostato Master.",
-    "no_system": "Questo termostato non fa parte di un sistema multizona: usa il suo acceso/spento."
+    "no_system": "Questo termostato non fa parte di un sistema multizona: usa il suo acceso/spento.",
+    "zone_onoff_title": "Zona acceso/spento",
+    "system_mode_title": "Modalità (tutte le zone)",
+    "mode_heat": "Riscaldamento",
+    "mode_cool": "Raffrescamento",
+    "mode_auto": "Automatico",
+    "mode_off": "Spento"
   },
   "common": {
     "gateway": "Gateway",

@@ -4,7 +4,13 @@
     "mode_refused_cool": "Het systeem kan nu niet koelen: bij deze installatie kiest de warmtepomp tussen verwarmen en koelen (omschakelingang). Het systeem houdt zijn vorige stand.",
     "mode_refused_off": "Het systeem ging niet uit. Probeer het over een minuut opnieuw.",
     "system_refused": "Het systeem kwam niet terug aan in verwarmen of koelen. Kijk de Master-thermostaat na.",
-    "no_system": "Deze thermostaat hoort niet bij een multizonesysteem: gebruik zijn eigen aan/uit."
+    "no_system": "Deze thermostaat hoort niet bij een multizonesysteem: gebruik zijn eigen aan/uit.",
+    "zone_onoff_title": "Zone aan/uit",
+    "system_mode_title": "Stand (alle zones)",
+    "mode_heat": "Verwarmen",
+    "mode_cool": "Koelen",
+    "mode_auto": "Automatisch",
+    "mode_off": "Uit"
   },
   "common": {
     "gateway": "Gateway",

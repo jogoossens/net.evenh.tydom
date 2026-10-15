@@ -4,7 +4,13 @@
     "mode_refused_cool": "Systemet kan ikke kjøle nå: i denne installasjonen velger varmepumpen mellom varme og kjøling (omkoblingsinngang). Systemet beholder forrige modus.",
     "mode_refused_off": "Systemet slo seg ikke av. Prøv igjen om et minutt.",
     "system_refused": "Systemet kom ikke på igjen i varme eller kjøling. Sjekk Master-termostaten.",
-    "no_system": "Denne termostaten er ikke en del av et flersonesystem: bruk dens egen på/av."
+    "no_system": "Denne termostaten er ikke en del av et flersonesystem: bruk dens egen på/av.",
+    "zone_onoff_title": "Sone på/av",
+    "system_mode_title": "Modus (alle soner)",
+    "mode_heat": "Varme",
+    "mode_cool": "Kjøling",
+    "mode_auto": "Automatisk",
+    "mode_off": "Av"
   },
   "common": {
     "gateway": "Gateway",

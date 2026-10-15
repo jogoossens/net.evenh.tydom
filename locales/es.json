@@ -4,7 +4,13 @@
     "mode_refused_cool": "El sistema no puede enfriar ahora: en esta instalación la bomba de calor elige entre calefacción y refrigeración (entrada de conmutación). El sistema mantiene su modo anterior.",
     "mode_refused_off": "El sistema no se apagó. Inténtalo de nuevo en un minuto.",
     "system_refused": "El sistema no volvió a encenderse ni en calefacción ni en refrigeración. Revisa el termostato maestro.",
-    "no_system": "Este termostato no forma parte de un sistema multizona: usa su propio encendido/apagado."
+    "no_system": "Este termostato no forma parte de un sistema multizona: usa su propio encendido/apagado.",
+    "zone_onoff_title": "Zona encendida/apagada",
+    "system_mode_title": "Modo (todas las zonas)",
+    "mode_heat": "Calefacción",
+    "mode_cool": "Refrigeración",
+    "mode_auto": "Automático",
+    "mode_off": "Apagado"
   },
   "common": {
     "gateway": "Pasarela",

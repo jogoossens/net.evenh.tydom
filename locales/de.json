@@ -4,7 +4,13 @@
     "mode_refused_cool": "Das System kann gerade nicht kühlen: In dieser Anlage wählt die Wärmepumpe zwischen Heizen und Kühlen (Umschalteingang). Das System behält seinen vorherigen Modus.",
     "mode_refused_off": "Das System hat sich nicht ausgeschaltet. Versuche es in einer Minute erneut.",
     "system_refused": "Das System ist weder im Heiz- noch im Kühlmodus wieder angegangen. Prüfe den Master-Thermostat.",
-    "no_system": "Dieser Thermostat gehört zu keinem Mehrzonensystem: nutze seinen eigenen Ein/Aus-Schalter."
+    "no_system": "Dieser Thermostat gehört zu keinem Mehrzonensystem: nutze seinen eigenen Ein/Aus-Schalter.",
+    "zone_onoff_title": "Zone ein/aus",
+    "system_mode_title": "Modus (alle Zonen)",
+    "mode_heat": "Heizen",
+    "mode_cool": "Kühlen",
+    "mode_auto": "Automatisch",
+    "mode_off": "Aus"
   },
   "common": {
     "gateway": "Gateway",

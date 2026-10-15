@@ -4,7 +4,13 @@
     "mode_refused_cool": "Le système ne peut pas rafraîchir maintenant : dans cette installation, la pompe à chaleur choisit entre chauffage et rafraîchissement (entrée change-over). Le système garde son mode précédent.",
     "mode_refused_off": "Le système ne s'est pas arrêté. Réessayez dans une minute.",
     "system_refused": "Le système n'a redémarré ni en chauffage ni en rafraîchissement. Vérifiez le thermostat Maître.",
-    "no_system": "Ce thermostat ne fait pas partie d'un système multizone : utilisez sa propre marche/arrêt."
+    "no_system": "Ce thermostat ne fait pas partie d'un système multizone : utilisez sa propre marche/arrêt.",
+    "zone_onoff_title": "Zone marche/arrêt",
+    "system_mode_title": "Mode (toutes les zones)",
+    "mode_heat": "Chauffage",
+    "mode_cool": "Rafraîchissement",
+    "mode_auto": "Automatique",
+    "mode_off": "Arrêt"
   },
   "common": {
     "gateway": "Passerelle",

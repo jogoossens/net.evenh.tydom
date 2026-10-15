@@ -4,7 +4,13 @@
     "mode_refused_cool": "Systemet kan inte kyla just nu: i den här installationen väljer värmepumpen mellan värme och kyla (omkopplingsingång). Systemet behåller sitt tidigare läge.",
     "mode_refused_off": "Systemet stängdes inte av. Försök igen om en minut.",
     "system_refused": "Systemet startade inte igen i värme eller kyla. Kontrollera Master-termostaten.",
-    "no_system": "Den här termostaten ingår inte i ett flerzonssystem: använd dess egen på/av."
+    "no_system": "Den här termostaten ingår inte i ett flerzonssystem: använd dess egen på/av.",
+    "zone_onoff_title": "Zon på/av",
+    "system_mode_title": "Läge (alla zoner)",
+    "mode_heat": "Värme",
+    "mode_cool": "Kyla",
+    "mode_auto": "Automatisk",
+    "mode_off": "Av"
   },
   "common": {
     "gateway": "Gateway",
