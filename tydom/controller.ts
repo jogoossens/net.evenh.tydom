@@ -1,7 +1,10 @@
 import EventEmitter from 'events';
 import { debounce, get } from 'lodash';
-import { TydomHttpMessage, TydomResponse } from 'tydom-client/lib/utils/tydom';
-import TydomClient, { createClient } from 'tydom-client';
+import TydomClient, {
+  createClient,
+  TydomHttpMessage,
+  TydomResponse,
+} from 'tydom-client';
 import { Logger, stringIncludes } from './util';
 import { invalidHostnameMessage, normalizeHostname } from './hostname';
 import {

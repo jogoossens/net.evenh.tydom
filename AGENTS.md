@@ -120,6 +120,8 @@ Supported device classes: **light** and **thermostat** only. Shutters, alarms, D
 - Multi-gateway: devices store the gateway `mac` in their data and find their controller with `TydomController.find(mac)`; devices paired before multi-gateway support have no `mac` and fall back to the first gateway.
 - `tydom-client`'s `close()` does **not** stop its `retryOnClose` auto-reconnect, so a closed client keeps reconnecting and hogs the gateway's single connection. Controllers therefore create clients with `retryOnClose: false` and reconnect themselves.
 - `app.json` is generated — edit `.homeycompose/app.json` instead.
+- `tydom-client` ≥ 0.16 (needed: older versions crash with unhandled keep-alive pings after a dropped connection) requires Node 22, so `compatibility` is `>=12.9.0` (Node 22 on every Homey from v12.9.0). Its login uses Node's `fetch`; the legacy-TLS patch in `app.ts` still applies to it.
+- `tydom-test/driver-tests.js` and `replay-traces.js` load `.homeybuild/`, which resolves `.homeybuild/node_modules` first — a copy from the last `homey app build`/`install`. Rebuild after changing dependencies, or the tests run against the old packages.
 - A Tydom gateway serves **one local connection at a time**: a second client gets no answer (the first is unaffected). The Tydom mobile app on the LAN, another Homey, or a `tydom-test/` script all compete for it. The button-pairing websocket route is separate and works while the app is connected.
 - A wrong gateway password gets either a `401` or silence, and the gateway can stay silent for ~a minute afterwards — wait before retrying when testing. The **username/MAC is not checked** locally (any value connects), so a successful connection only proves IP + password.
 
