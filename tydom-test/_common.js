@@ -26,15 +26,22 @@ tls.createSecureContext = (o = {}) =>
   });
 
 // Since a gateway firmware update (seen 2026-12-17 on a Tydom Home) the login GET on
-// /mediation/client is only answered with `Upgrade: websocket`; Node's fetch refuses
-// that header, so the login goes through https.request. Same as tydom/login-fetch.ts.
+// /mediation/client is only answered as a websocket handshake (what Home Assistant has
+// always sent); Node's fetch refuses those headers, so the login goes through
+// https.request. Same as tydom/login-fetch.ts.
 const https = require('https');
 const origFetch = globalThis.fetch;
 globalThis.fetch = (input, init) => {
   const url = typeof input === 'string' ? input : input.href || input.url;
   if (!url.includes('/mediation/client')) return origFetch(input, init);
   return new Promise((resolve, reject) => {
-    const headers = { ...(init && init.headers), Upgrade: 'websocket' };
+    const headers = {
+      ...(init && init.headers),
+      Connection: 'Upgrade',
+      Upgrade: 'websocket',
+      'Sec-WebSocket-Key': require('crypto').randomBytes(16).toString('base64'),
+      'Sec-WebSocket-Version': '13',
+    };
     const req = https.request(url, { method: 'GET', headers, rejectUnauthorized: false }, (res) => {
       const responseHeaders = {};
       Object.entries(res.headers).forEach(([key, value]) => {
