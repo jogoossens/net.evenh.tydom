@@ -5,6 +5,7 @@ import TydomController from './tydom/controller';
 import Gateways from './tydom/gateways';
 import { DefaultLogger } from './tydom/util';
 import { setTranslator } from './tydom/i18n';
+import { installLoginFetch } from './tydom/login-fetch';
 
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
 
@@ -18,6 +19,9 @@ tls.createSecureContext = (options: tls.SecureContextOptions = {}) =>
       // eslint-disable-next-line no-bitwise -- OpenSSL option flags
       (options.secureOptions || 0) | constants.SSL_OP_LEGACY_SERVER_CONNECT,
   });
+
+// The gateway answers the login GET only with `Upgrade: websocket` (see login-fetch.ts).
+installLoginFetch();
 
 class TydomApp extends App {
   private debug = false;

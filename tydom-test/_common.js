@@ -25,6 +25,30 @@ tls.createSecureContext = (o = {}) =>
       (o.secureOptions || 0) | constants.SSL_OP_LEGACY_SERVER_CONNECT,
   });
 
+// Since a gateway firmware update (seen 2026-12-17 on a Tydom Home) the login GET on
+// /mediation/client is only answered with `Upgrade: websocket`; Node's fetch refuses
+// that header, so the login goes through https.request. Same as tydom/login-fetch.ts.
+const https = require('https');
+const origFetch = globalThis.fetch;
+globalThis.fetch = (input, init) => {
+  const url = typeof input === 'string' ? input : input.href || input.url;
+  if (!url.includes('/mediation/client')) return origFetch(input, init);
+  return new Promise((resolve, reject) => {
+    const headers = { ...(init && init.headers), Upgrade: 'websocket' };
+    const req = https.request(url, { method: 'GET', headers, rejectUnauthorized: false }, (res) => {
+      const responseHeaders = {};
+      Object.entries(res.headers).forEach(([key, value]) => {
+        if (typeof value === 'string') responseHeaders[key] = value;
+      });
+      res.resume();
+      res.on('end', () => resolve(new Response(null, { status: res.statusCode || 0, headers: responseHeaders })));
+    });
+    req.setTimeout(10000, () => req.destroy(new Error(`No answer from ${url} within 10 s`)));
+    req.on('error', reject);
+    req.end();
+  });
+};
+
 function loadCreds() {
   const envFile = path.join(__dirname, '.env.json');
   let fileCreds = {};
